@@ -349,3 +349,4 @@ body.cmb-mod #compare_price_display{display:none!important}
 .cmb-dn{background:#faf7f2;border:1px solid #e6ddd0;border-radius:10px;padding:10px 12px}.cmb-dn a{color:inherit;text-decoration:underline}
 
 .cx-ah .js-cart-quantity-container,.cx-ah .form-quantity,.cx-ah [class*="quantity"],.cx-ah .js-cart-item-delete,.cx-ah [onclick*="removeItem"]{display:none!important}.cx-ah .cart-item-name{color:#1f6b3a}
+.cx-ah .ief{display:none!important}
