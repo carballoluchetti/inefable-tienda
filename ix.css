@@ -347,3 +347,5 @@ body.cmb-mod #compare_price_display{display:none!important}
 .cmb-c .cmb-nt{display:block;margin-top:4px;color:#7a6a5a;font:500 12px/1.4 Manrope,sans-serif}
 .cmb-pr{margin:-4px 0 10px;display:flex;flex-direction:column;gap:3px;align-items:flex-start}.cmb-pr:empty{display:none}.cmb-pr .cmb-ah{display:inline-block;padding:3px 10px;border-radius:999px;background:#e9f4ec;color:#1f6b3a;font:700 13px Manrope,sans-serif}.cmb-pr small{font:500 12.5px/1.4 Manrope,sans-serif;color:#666}
 .cmb-dn{background:#faf7f2;border:1px solid #e6ddd0;border-radius:10px;padding:10px 12px}.cmb-dn a{color:inherit;text-decoration:underline}
+
+.cx-ah .js-cart-quantity-container,.cx-ah .form-quantity,.cx-ah [class*="quantity"],.cx-ah .js-cart-item-delete,.cx-ah [onclick*="removeItem"]{display:none!important}.cx-ah .cart-item-name{color:#1f6b3a}
