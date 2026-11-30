@@ -481,7 +481,7 @@ footer.ftx>.social-footer,footer.ftx>.ftn+.container{display:none!important}
 .csr-k{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9a7b55;font-weight:600;margin-bottom:12px}
 .csr-tx h3{font-size:40px;font-weight:700;margin:0 0 14px;color:#2b2a29;line-height:1.12}
 .csr-tx p{margin:0;color:#6f655a;font-size:16px;line-height:1.6;max-width:420px}
-.csr-nv{display:flex;align-items:center;gap:16px;margin-top:32px}
+.csr-nv{display:flex;align-items:center;gap:12px;margin-top:32px}
 .csr-ar2{width:52px;height:52px;border-radius:50%;border:1.5px solid #2b2a29;background:transparent;color:#2b2a29;font-size:20px;cursor:pointer;transition:background .2s,color .2s}
 .csr-ar2:hover{background:#2b2a29;color:#fff}
 .csr-ct{font-size:15px;font-weight:600;color:#2b2a29;min-width:54px;text-align:center}
