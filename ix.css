@@ -404,3 +404,27 @@ body.cmb-mod #compare_price_display{display:none!important}
 @media (max-width:767px){.v3m{padding:0}.v3m-bx{border-radius:0;height:100%;max-height:none;padding:12px 12px 16px}.v3m-wr{width:min(100%,calc((100dvh - 170px)/.82))}.v3m-bt button,.v3m-bs button{font-size:12.5px;padding:8px 12px}}
 .cmb-mc .cmb-up-b{display:block;text-align:center;text-decoration:none!important;color:#fff!important}
 .cmb-mc .cmb-up-t strong{color:#8a5f30}
+/* pie de pagina (30/11) */
+footer.ftx>.social-footer,footer.ftx>.ftn+.container{display:none!important}
+.ftn{color:#d9d4cc;padding:44px 0 28px}
+.ftn-g{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:32px}
+.ftn h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c9a063;font-weight:700;margin:0 0 16px}
+.ftn ul{list-style:none;margin:0;padding:0}
+.ftn li{margin:0 0 11px;font-size:14px;line-height:1.35}
+.ftn li a,.ftn li span{color:#e9e5df!important;text-decoration:none;display:inline-flex;align-items:center;gap:9px;transition:color .15s}
+.ftn li a:hover{color:#c9a063!important}
+.ftn li svg{width:15px;height:15px;fill:#c9a063;flex:none}
+.ftn-lg img{width:118px;height:auto;display:block;margin:-22px 0 2px -10px}
+.ftn-b p{font-size:14px;line-height:1.55;color:#bdb6ab;max-width:300px;margin:0 0 18px}
+.ftn-so{display:flex;gap:10px;flex-wrap:wrap}
+.ftn-s{width:40px;height:40px;border-radius:50%;background:#444140;display:flex;align-items:center;justify-content:center;transition:background .15s,transform .15s}
+.ftn-s svg{width:18px;height:18px;fill:#fff}
+.ftn-s:hover{background:#bf935e;transform:translateY(-2px)}
+.ftn-nw{margin-top:24px}
+.ftn-nw h4{margin-bottom:10px}
+.ftn-nw .form-control{background:#444140!important;border:0!important;color:#fff!important;height:42px;font-size:14px;border-radius:4px}
+.ftn-nw .form-control::placeholder{color:#a8a197}
+.ftn-nw .btn{background:#bf935e!important;border:0!important;color:#fff!important;height:42px;border-radius:4px;font-size:12px;padding:0 16px}
+.ftn-nw .btn:hover{background:#a67c4e!important}
+@media(max-width:991px){.ftn-g{grid-template-columns:1fr 1fr}.ftn-b{grid-column:1/-1}.ftn-k{grid-column:1/-1}}
+@media(max-width:575px){.ftn{padding:34px 0 18px}.ftn-g{gap:26px 18px}.ftn-b{text-align:center}.ftn-b p{margin-left:auto;margin-right:auto}.ftn-so{justify-content:center}.ftn-lg img{margin:-16px auto 0}}
