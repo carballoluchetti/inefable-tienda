@@ -463,7 +463,7 @@ footer.ftx>.social-footer,footer.ftx>.ftn+.container{display:none!important}
 .prv-qt{height:280px;flex:none;background:#f3e9dc;padding:22px 22px 16px;display:flex;flex-direction:column;overflow:hidden}
 .prv-qt span{font-family:Georgia,serif;font-size:60px;line-height:.6;color:#bf935e;height:30px}
 .prv-qt p{margin:0;font-size:16px;line-height:1.5;color:#3a3836;display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
-.prv-q{background:#f3e9dc;border-color:#eadfce}
+.prv .prv-c.prv-q{background:#f3e9dc;border-color:#eadfce}
 .prv-q .prv-qt{height:auto;flex:1;padding-bottom:0}
 .prv-q .prv-qt p{-webkit-line-clamp:14;font-size:16.5px}
 .prv-q .prv-bd{flex:none;background:transparent;padding-top:10px}
