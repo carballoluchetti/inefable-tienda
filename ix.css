@@ -437,15 +437,15 @@ footer.ftx>.social-footer,footer.ftx>.ftn+.container{display:none!important}
 .prv-g b{font-size:28px;line-height:1}
 .prv-g span{display:flex;flex-direction:column;font-size:12px;color:#7a7065}
 .prv-g i{font-style:normal;color:#e6a23c;font-size:15px;letter-spacing:1px}
-.prv-row{display:flex;gap:14px;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;-webkit-overflow-scrolling:touch}
-.prv-c{flex:0 0 270px;height:530px;scroll-snap-align:start;background:#fff;border:1px solid #eee4d6;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.prv-im{position:relative;border:0;padding:0;background:#f1ece5;display:block;width:100%;height:280px;flex:none;cursor:zoom-in}
-.prv-im img{width:100%;height:100%;object-fit:contain;display:block}
+.prv-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;-webkit-overflow-scrolling:touch}
+.prv-c{flex:0 0 270px;scroll-snap-align:start;background:#fff;border:1px solid #eee4d6;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.prv-im{position:relative;border:0;padding:0;background:#eee;display:block;width:100%;aspect-ratio:1/1;flex:none;cursor:zoom-in;overflow:hidden}
+.prv-im img{width:100%;height:100%;object-fit:cover;object-position:50% 72%;display:block}
 .prv-im span{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;border-radius:20px;padding:2px 8px}
-.prv-bd{padding:12px 16px 14px;display:flex;flex-direction:column;gap:6px;flex:1;min-height:0}
+.prv-bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .prv-st{color:#e6a23c;letter-spacing:1px;font-size:16px}
-.prv-tx{margin:0;font-size:14px;line-height:1.5;color:#3a3836;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
-.prv-tx.on{-webkit-line-clamp:unset;display:block;overflow:auto;max-height:150px}
+.prv-tx{margin:0;font-size:14px;line-height:1.5;color:#3a3836;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.prv-tx.on{-webkit-line-clamp:unset;display:block}
 .prv-mo{border:0;background:none;padding:0;color:#8a5f30;font-size:13px;font-weight:600;text-align:left;cursor:pointer}
 .prv-ft{margin-top:auto;display:flex;flex-direction:column}
 .prv-ft b{font-size:14px;color:#2b2a29}
