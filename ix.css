@@ -39,7 +39,7 @@
 .md-in label{display:flex;flex-direction:column;gap:4px;position:relative}
 .md-in span{font:700 11px/1.2 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#9d7e62}
 .md-in input{width:100%;border:1.5px solid #d9c9b4;border-radius:10px;padding:10px 34px 10px 10px;font:700 16px/1 Manrope,sans-serif}
-.md-in em{position:absolute;right:10px;bottom:12px;font:600 12px Manrope,sans-serif;color:#9d7e62;font-style:normal}
+.md-in em{position:absolute;right:10px;bottom:30px;font:600 12px Manrope,sans-serif;color:#9d7e62;font-style:normal}
 .md-go{margin-top:10px;width:100%;border:0;border-radius:999px;background:#c9a063;color:#fff;font:800 14px/1 Manrope,sans-serif;padding:13px}
 .md-r{margin-top:12px;display:flex;flex-direction:column;gap:10px}
 .md-p{background:#fbf7f1;border-radius:12px;padding:12px}.md-p small{display:block;font:600 12px Manrope,sans-serif;color:#7a6a5a}.md-p b{display:block;font:800 26px/1.15 Manrope,sans-serif;color:#1f1f1f}.md-p span{font:600 12.5px Manrope,sans-serif;color:#7a6a5a}
@@ -258,7 +258,7 @@ body.dsb-on .wa-fl{bottom:100px!important;transition:bottom .3s}
 
 .fancybox__content.product-video{background:#000}.fancybox__content .js-external-video-iframe-container{width:100%;max-width:calc((100vh - 140px)*var(--vr,1.78));margin:0 auto}
 .js-product-slide.product-native-video-slide{background:#000}.js-product-slide.product-native-video-slide img.video-image{object-fit:contain!important;background:#000}.js-product-slide.product-native-video-slide .js-external-video-iframe-container{max-width:calc(100% * .5625 * var(--vr,1.78));margin:0 auto}@media (min-width:768px){.js-product-slide.product-native-video-slide .product-video-container,.js-product-slide.product-native-video-slide .product-video,.js-product-slide.product-native-video-slide .product-native-video-container{height:min(75vh,680px)!important}.js-product-slide.product-native-video-slide .js-video-native-image,.js-product-slide.product-native-video-slide img.video-image{height:100%!important}.js-product-slide.product-native-video-slide .js-external-video-iframe-container{max-width:calc(min(75vh,680px) * var(--vr,1.78))!important}}
-.md-lm{font-size:11px;line-height:1.2;color:#8a8178}
+.md-lm{font-size:11px;line-height:14px;height:14px;white-space:nowrap;color:#8a8178}
 .alt-s{display:flex;flex-direction:column;gap:4px;margin:0 0 12px;padding:12px 14px;border:1px solid #c79f6b;border-radius:10px;background:#fbf6ef;font-size:14px;line-height:1.35;color:#3d3328}.alt-s b{font-weight:700}.alt-s strong{font-weight:700}.alt-s a,.alt-s .alt-go{align-self:flex-start;margin-top:4px;padding:0;border:0;background:none;color:#8a6a43;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 [data-store="home-institutional-message"]::after{content:none!important;display:none!important}
 .ivh{font:700 20px Manrope,sans-serif;text-align:center;text-transform:uppercase;margin:44px 16px 18px;color:#1e1e1e;letter-spacing:.02em}
