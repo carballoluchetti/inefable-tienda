@@ -518,18 +518,26 @@ footer.ftx>.social-footer,footer.ftx>.ftn+.container{display:none!important}
 .flc{display:inline-flex;align-items:center;gap:5px;perspective:300px}
 .fl-b{display:inline-flex;align-items:baseline;gap:2px}
 .fl-b small{font-size:.7em;font-weight:700;opacity:.85}
-.fl-w{position:relative;display:inline-block;overflow:hidden;height:1.35em;line-height:1.35em;min-width:1.7em;text-align:center;border-radius:5px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff;background:linear-gradient(#ef2a31 50%,#d0111a 50%);box-shadow:0 2px 4px rgba(0,0,0,.35)}
-.fl-w:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.15);z-index:2}
-.fl-n{display:block;transform-origin:50% 0}
-.fl-in{animation:flIn .5s cubic-bezier(.2,.8,.3,1)}
-.fl-out{position:absolute;left:0;right:0;top:0;animation:flOut .5s ease-in forwards}
-@keyframes flIn{from{transform:translateY(-100%) rotateX(80deg);opacity:.3}to{transform:none;opacity:1}}
-@keyframes flOut{to{transform:translateY(100%) rotateX(-80deg);opacity:0}}
+.fl-w{--t:#ef2a31;--b:#d0111a;position:relative;display:inline-block;height:1.35em;line-height:1.35em;min-width:1.7em;text-align:center;border-radius:5px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff;box-shadow:0 2px 4px rgba(0,0,0,.35);perspective:200px}
+.fl-sz{visibility:hidden;padding:0 .15em}
+.fl-h{position:absolute;left:0;right:0;height:50%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fl-h i{position:absolute;left:0;right:0;height:200%;font-style:normal;line-height:1.35em;text-align:center}
+.fl-u,.fl-fu{top:0;background:var(--t);border-radius:5px 5px 0 0}
+.fl-d,.fl-fd{top:50%;background:var(--b);border-radius:0 0 5px 5px}
+.fl-u i,.fl-fu i{top:0}.fl-d i,.fl-fd i{top:-100%}
+.fl-fu{transform-origin:50% 100%;z-index:3;visibility:hidden}
+.fl-fd{transform-origin:50% 0;z-index:3;visibility:hidden}
+.fl-w.go .fl-fu{visibility:visible;animation:flTop .28s ease-in forwards}
+.fl-w.go .fl-fd{visibility:visible;animation:flBot .28s ease-out .28s both}
+.fl-w.go .fl-fu{box-shadow:inset 0 -6px 8px rgba(0,0,0,.12)}
+.fl-w:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;background:rgba(0,0,0,.28);z-index:4}
+@keyframes flTop{from{transform:rotateX(0)}to{transform:rotateX(-90deg)}}
+@keyframes flBot{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
 .bfb-c .fl-w{font-size:15px}
 .bfp-c .fl-w{font-size:20px}
 .bfl-c .flc{gap:6px}
-.bfl-c .fl-w{font-size:32px;min-width:1.6em;color:#1e1e1e;background:linear-gradient(#fff 50%,#e9e9e9 50%);border-radius:8px}
+.bfl-c .fl-w{--t:#fff;--b:#e9e9e9;font-size:32px;min-width:1.6em;color:#1e1e1e;border-radius:8px}
 .bfl-c .fl-sep{color:#e3141c;font-size:28px}
 .th-tag{position:absolute;top:38px;left:8px;z-index:3;background:#e3141c;color:#fff;font:800 10px/1 Montserrat,Arial,sans-serif;letter-spacing:.06em;padding:5px 8px;border-radius:4px;animation:bflP 1s ease-in-out infinite alternate}
-@media(prefers-reduced-motion:reduce){.fl-in,.fl-out{animation-duration:.01s}}
+
 @media(max-width:767px){.bfl-c .fl-w{font-size:26px}}
