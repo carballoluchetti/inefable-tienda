@@ -508,9 +508,9 @@ footer.ftx>.social-footer,footer.ftx>.ftn+.container{display:none!important}
 
 .ahr{display:inline-block;margin-top:4px;background:#eaf6ec;color:#1d7a35;font:700 12px/1.2 Manrope,sans-serif;border-radius:20px;padding:3px 9px}
 .js-price-container .ahr{font-size:14px;padding:4px 11px;margin:6px 0 2px}
-.prv-st{position:absolute;left:12px;bottom:12px;z-index:5;display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.94);border-radius:20px;padding:6px 11px;box-shadow:0 2px 8px rgba(0,0,0,.15);font:600 13px/1 Manrope,sans-serif;color:#2b2a29;text-decoration:none}
-.prv-st:hover{text-decoration:underline;color:#2b2a29}
-.prv-st-s{color:#f2a900;font-size:15px}
+.ix-stars{position:absolute;left:12px;top:12px;z-index:5;display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.94);border-radius:20px;padding:6px 11px;box-shadow:0 2px 8px rgba(0,0,0,.15);font:600 13px/1 Manrope,sans-serif;color:#2b2a29;text-decoration:none}
+.ix-stars:hover{text-decoration:underline;color:#2b2a29}
+.ix-stars-s{color:#f2a900;font-size:15px}
 .ent5{display:flex;align-items:center;gap:6px;margin:10px 0 4px;color:#5d5348;font:500 13px/1.3 Manrope,sans-serif}
 .ent5 svg{color:#1d7a35;flex:none}
 
@@ -519,7 +519,7 @@ footer.ftx>.social-footer,footer.ftx>.ftn+.container{display:none!important}
 .fl-b{display:inline-flex;align-items:baseline;gap:2px}
 .fl-b small{font-size:.7em;font-weight:700;opacity:.85}
 .fl-w{position:relative;display:inline-block;overflow:hidden;height:1.35em;line-height:1.35em;min-width:1.7em;text-align:center;border-radius:5px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff;background:linear-gradient(#ef2a31 50%,#d0111a 50%);box-shadow:0 2px 4px rgba(0,0,0,.35)}
-.fl-w:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.35);z-index:2}
+.fl-w:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.15);z-index:2}
 .fl-n{display:block;transform-origin:50% 0}
 .fl-in{animation:flIn .5s cubic-bezier(.2,.8,.3,1)}
 .fl-out{position:absolute;left:0;right:0;top:0;animation:flOut .5s ease-in forwards}
