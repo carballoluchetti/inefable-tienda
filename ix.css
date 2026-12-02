@@ -542,3 +542,17 @@ footer.ftx>.social-footer,footer.ftx>.ftn+.container{display:none!important}
 
 @media(max-width:767px){.bfl-c .fl-w{font-size:26px}}
 .bf-pd{display:none!important}
+/* Ficha más compacta (2/12) */
+.page-header .breadcrumbs{margin-bottom:8px}
+.page-header .mvb{margin-bottom:8px}
+h1.js-product-name.mb-3{margin-bottom:8px!important}
+.price-container .js-price-container.mb-3{margin-bottom:2px!important}
+.price-container .js-payment-discount-price-product-container{margin-bottom:2px!important}
+.price-container .ahr{margin:4px 0 2px}
+.price-container>.js-modal-open{margin-bottom:6px!important}
+.price-container .js-max-installments-container{margin-bottom:2px!important}
+.ix-res{margin-top:4px!important}
+.ix-res p{margin-bottom:0!important}
+.bfp{margin-top:8px!important;padding-top:10px!important;padding-bottom:10px!important}
+.bfp>p{margin:2px 0 6px!important}
+form.js-product-form.mt-4{margin-top:14px!important}
