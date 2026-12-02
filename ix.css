@@ -541,3 +541,4 @@ footer.ftx>.social-footer,footer.ftx>.ftn+.container{display:none!important}
 .th-tag{position:absolute;top:38px;left:8px;z-index:3;background:#e3141c;color:#fff;font:800 10px/1 Montserrat,Arial,sans-serif;letter-spacing:.06em;padding:5px 8px;border-radius:4px;animation:bflP 1s ease-in-out infinite alternate}
 
 @media(max-width:767px){.bfl-c .fl-w{font-size:26px}}
+.bf-pd{display:none!important}
