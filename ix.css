@@ -661,3 +661,12 @@ form.js-product-form.mt-4{margin-top:14px!important}
 .a3-it .a3-nm{display:block;font:700 13px/1.25 Montserrat,sans-serif;color:#1e1e1e!important;text-decoration:none!important}
 .a3-it .a3-nm u{display:block;text-decoration:none;font:600 11px Montserrat,sans-serif;color:#a8834f;margin-top:1px}
 .a3-it .a3-nm:hover{color:#a8834f!important}
+
+.ixt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.ixt-b{display:flex;flex-direction:column;gap:3px;text-align:left;border:1.5px solid #e2d6c4;background:#fff;border-radius:12px;padding:12px 14px;cursor:pointer;transition:border-color .15s,transform .15s}
+.ixt-b:hover{border-color:#bf935e;transform:translateY(-1px)}
+.ixt-b b{font:700 14px Montserrat,sans-serif;color:#1e1e1e}.ixt-b b:after{content:" →";color:#bf935e}.ixt-b span{font:500 12px/1.35 Montserrat,sans-serif;color:#8a7a66}
+@media(max-width:600px){.ixt{grid-template-columns:1fr}}
+.dz-pills{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.dz-pills .dz-pill{margin:0}
+button.dz-pill{cursor:pointer;font-family:inherit}
+.v3m-amb{display:block;border:0;background:none;padding:0;margin-top:6px;cursor:pointer;text-align:left}
