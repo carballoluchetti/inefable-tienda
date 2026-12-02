@@ -577,3 +577,34 @@ form.js-product-form.mt-4{margin-top:14px!important}
 .arq-c{display:inline-block;background:#fff;padding:10px;border-radius:8px}
 .ar-go{margin:10px 0 4px;border:0;background:#1e1e1e;color:#fff;border-radius:999px;padding:12px 20px;font:700 14px Montserrat,sans-serif}
 .ar-h{font:500 13px/1.4 Montserrat,sans-serif;color:#555;margin:6px 0 0}
+
+.qzb{position:fixed;left:16px;bottom:18px;z-index:9980;border:0;background:#1e1e1e;color:#fff;border-radius:14px;padding:10px 14px;text-align:left;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;max-width:250px}
+.qzb b{display:block;font:700 13px Montserrat,sans-serif}.qzb span{font:500 12px Montserrat,sans-serif;color:#e8d6bd}
+.qzm{position:fixed;inset:0;z-index:10000;background:rgba(20,16,12,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.qzm.on{display:flex}
+.qzm-bx{position:relative;background:#fbf8f3;border-radius:18px;width:100%;max-width:760px;max-height:92vh;overflow:auto;padding:26px 26px 22px}
+.qzm-x{position:absolute;right:12px;top:10px;border:0;background:#eee6da;width:36px;height:36px;border-radius:50%;font-size:22px;cursor:pointer}
+.qzm-hd{font:700 12px Montserrat,sans-serif;letter-spacing:.14em;color:#a8834f;margin-bottom:10px}
+.qz-pr{height:4px;background:#eadfcf;border-radius:4px;overflow:hidden;margin-bottom:14px}.qz-pr i{display:block;height:100%;background:#bf935e;transition:width .35s}
+.qz-n{font:600 12px Montserrat,sans-serif;color:#8a7a66;margin-bottom:4px}
+.qzm-b h3{font:700 24px/1.2 Montserrat,sans-serif;margin:0 0 6px;color:#1e1e1e}
+.qz-s{font:500 14px/1.45 Montserrat,sans-serif;color:#6b5e4f;margin:0 0 14px}
+.qz-o{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:8px}
+.qz-o button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1.5px solid #e2d6c4;background:#fff;border-radius:12px;padding:14px 16px;cursor:pointer;transition:border-color .15s,transform .15s}
+.qz-o button:hover{border-color:#bf935e;transform:translateY(-1px)}
+.qz-o b{font:700 15px Montserrat,sans-serif;color:#1e1e1e}.qz-o span{font:500 13px Montserrat,sans-serif;color:#8a7a66}
+.qz-sw{width:34px;height:34px;border-radius:50%;border:1px solid #d9cdbb;margin-bottom:6px}
+.qz-bk{margin-top:14px;border:0;background:none;font:600 13px Montserrat,sans-serif;color:#8a7a66;cursor:pointer;padding:0}
+.qz-ld{padding:50px 0;text-align:center;font:600 15px Montserrat,sans-serif;color:#6b5e4f}
+.qz-r{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.qz-c{position:relative;display:flex;flex-direction:column;gap:4px;background:#fff;border:1.5px solid #e2d6c4;border-radius:12px;padding:10px;color:#1e1e1e;text-decoration:none!important}
+.qz-c:first-child{border-color:#bf935e}
+.qz-c em{position:absolute;left:16px;top:16px;background:#bf935e;color:#fff;font:700 11px Montserrat,sans-serif;font-style:normal;padding:4px 8px;border-radius:4px}
+.qz-c img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;background:#f4f1ec;margin-bottom:4px}
+.qz-c b{font:700 14px/1.25 Montserrat,sans-serif}.qz-c small{font:500 12px Montserrat,sans-serif;color:#8a7a66}
+.qz-c span{font:800 16px Montserrat,sans-serif}.qz-c span i{font:500 12px Montserrat,sans-serif;font-style:normal;color:#6b5e4f}
+.qz-c u{font:700 13px Montserrat,sans-serif;color:#a8834f;text-decoration:none;margin-top:2px}
+.qz-ft{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:16px}
+.qz-re{border:1.5px solid #1e1e1e;background:#fff;border-radius:999px;padding:10px 16px;font:700 13px Montserrat,sans-serif;cursor:pointer}
+.qz-wa{font:600 13px Montserrat,sans-serif;color:#1d8f4e}
+@media(max-width:767px){.qzm{padding:0;align-items:flex-end}.qzm-bx{border-radius:18px 18px 0 0;max-height:94vh;padding:22px 16px 18px}.qzm-b h3{font-size:20px}.qz-o{grid-template-columns:1fr}.qz-o2{grid-template-columns:1fr 1fr}.qz-r{grid-template-columns:1fr;gap:10px}.qz-c{flex-direction:row;flex-wrap:wrap;align-items:center}.qz-c img{width:96px;margin:0 10px 0 0}.qz-c>b,.qz-c>small,.qz-c>span,.qz-c>u{width:calc(100% - 110px);margin-left:auto}.qz-c em{left:14px;top:14px;font-size:10px}.qzb{bottom:86px}}
