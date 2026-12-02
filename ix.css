@@ -657,3 +657,7 @@ form.js-product-form.mt-4{margin-top:14px!important}
 .a3-tw{position:relative;display:block}.a3-tw i{position:absolute;left:-6px;top:-6px;font-style:normal;width:20px;height:20px;border-radius:50%;background:#bf935e;color:#fff;font:800 11px/20px Montserrat,sans-serif;text-align:center;border:2px solid #fff}
 .a3-g>.a3-sd{grid-column:2;grid-row:1/span 2}
 @media(max-width:900px){.a3-g>.a3-sd{grid-column:auto;grid-row:auto}.a3-g>.a3-lg{margin-top:0}}
+
+.a3-it .a3-nm{display:block;font:700 13px/1.25 Montserrat,sans-serif;color:#1e1e1e!important;text-decoration:none!important}
+.a3-it .a3-nm u{display:block;text-decoration:none;font:600 11px Montserrat,sans-serif;color:#a8834f;margin-top:1px}
+.a3-it .a3-nm:hover{color:#a8834f!important}
