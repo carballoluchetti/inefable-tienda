@@ -521,10 +521,10 @@ footer.ftx>.social-footer,footer.ftx>.ftn+.container{display:none!important}
 .fl-w{--t:#ef2a31;--b:#d0111a;position:relative;display:inline-block;height:1.35em;line-height:1.35em;min-width:1.7em;text-align:center;border-radius:5px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff;box-shadow:0 2px 4px rgba(0,0,0,.35);perspective:200px}
 .fl-sz{visibility:hidden;padding:0 .15em}
 .fl-h{position:absolute;left:0;right:0;height:50%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.fl-w .fl-h i{padding:0!important;margin:0!important;background:none!important;min-width:0!important;border-radius:0!important;color:inherit!important;display:block!important;font-size:inherit!important;position:absolute;left:0;right:0;height:200%;font-style:normal;line-height:1.35em;text-align:center}
+.fl-w .fl-h em{padding:0!important;margin:0!important;background:none!important;min-width:0!important;border-radius:0!important;color:inherit!important;display:block!important;font-size:inherit!important;position:absolute;left:0;right:0;height:200%;font-style:normal;line-height:1.35em;text-align:center}
 .fl-u,.fl-fu{top:0;background:var(--t);border-radius:5px 5px 0 0}
 .fl-d,.fl-fd{top:50%;background:var(--b);border-radius:0 0 5px 5px}
-.fl-u i,.fl-fu i{top:0}.fl-d i,.fl-fd i{top:-100%}
+.fl-u em,.fl-fu em{top:0}.fl-d em,.fl-fd em{top:-100%}
 .fl-fu{transform-origin:50% 100%;z-index:3;visibility:hidden}
 .fl-fd{transform-origin:50% 0;z-index:3;visibility:hidden}
 .fl-w.go .fl-fu{visibility:visible;animation:flTop .28s ease-in forwards}
