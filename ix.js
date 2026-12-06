@@ -46,3 +46,8 @@ bar.querySelector("button").addEventListener("click",function(){try{window.ixTra
 var vis=!1;function upd(){var b=go(),t=tot();bar.querySelector("b").textContent=t;var show=!!b&&!!t&&!vis&&innerWidth<768;bar.classList.toggle("on",show);d.body.classList.toggle("ixcb-on",show)}
 var k=0,iv=setInterval(function(){var b=go();if(b&&!b.__io&&"IntersectionObserver"in window){b.__io=1;new IntersectionObserver(function(e){vis=e[0].isIntersecting;upd()}).observe(b)}upd();if(++k>400)clearInterval(iv)},700);
 })();
+;(function(){
+var t=Date.now();if(t>Date.UTC(2026,11,15,3,0,0))return;
+var b="   •   ",m="PEDÍ HASTA EL LUNES 14/12 Y TE LLEGA ANTES DE NAVIDAD"+b+"25% DE DESCUENTO EN EFECTIVO"+b+"LOS MUEBLES SE ENTREGAN ARMADOS"+b,s=m+m+m+m;
+var st=document.createElement("style");st.id="ixnav";st.textContent='html body .section-banners-home::before{content:"'+s+'"!important}';(document.head||document.documentElement).appendChild(st);
+})();
