@@ -26,7 +26,7 @@ var css=
 ".wrs-r button{flex:0 0 auto;width:150px;aspect-ratio:4/5;border:0;padding:0;border-radius:12px;overflow:hidden;cursor:pointer;scroll-snap-align:start;background:#111;transition:transform .2s}"+
 ".wrs-r button:hover{transform:translateY(-3px)}.wrs-r img{width:100%;height:100%;object-fit:cover;display:block}"+
 "@media(min-width:768px){.wrs-r button{width:180px}}"+
-".wrv{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:pan-y;-webkit-user-select:none;user-select:none}"+
+".wrv{position:fixed;inset:0;z-index:2147483000;background:#050505;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:pan-y;-webkit-user-select:none;user-select:none}"+
 ".wrv[hidden]{display:none!important}"+
 ".wrv-f{position:relative;height:min(86dvh,calc((100vw - 24px)*1.25));aspect-ratio:4/5;max-width:calc(100vw - 24px);border-radius:14px;overflow:hidden;background:#000}"+
 ".wrv-f img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}"+
@@ -122,7 +122,7 @@ function home(){
 }
 
 /* ---------- arranque ---------- */
-d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.wrb");if(!a)return;tk("wrapped_menu",{});if(location.pathname==="/"){e.preventDefault();open(0,"menu")}},true);
+d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.wrb");if(!a)return;tk("wrapped_menu",{});if(location.pathname==="/"){e.preventDefault();var m=a.closest("#nav-hamburger"),c=m&&q(".js-modal-close",m);if(c)c.click();open(0,"menu")}},true);
 addEventListener("hashchange",function(){if(location.hash==="#wrapped")open(0,"enlace")});
 var k=0,iv=setInterval(function(){nav();home();if(++k>40)clearInterval(iv)},500);
 function boot(){nav();home();if(location.hash==="#wrapped")open(0,location.pathname==="/"&&d.referrer.indexOf(location.host)>0?"menu":"enlace")}
