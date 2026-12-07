@@ -49,7 +49,7 @@ var k=0,iv=setInterval(function(){var b=go();if(b&&!b.__io&&"IntersectionObserve
 ;(function(){
 var t=Date.now();if(t>Date.UTC(2026,11,10,3,0,0))return;
 var b="   •   ",m="PEDÍ HASTA EL MIÉRCOLES 9/12 Y TE LLEGA ANTES DE NAVIDAD"+b+"25% DE DESCUENTO EN EFECTIVO"+b+"LOS MUEBLES SE ENTREGAN ARMADOS"+b,s=m+m+m+m;
-var st=document.createElement("style");st.id="ixnav";st.textContent='html body .section-banners-home::before{content:"'+s+'"!important}';(document.head||document.documentElement).appendChild(st);
+var st=document.createElement("style");st.id="ixnav";st.textContent='html body [data-store="home-banner-promotional"]::before{content:"'+s+'"!important}';(document.head||document.documentElement).appendChild(st);
 })();
 ;(function(){
 if(window.__ixwr)return;window.__ixwr=1;
@@ -172,7 +172,7 @@ function nav(){
 }
 
 /* ---------- sección del inicio ---------- */
-function hero(){var a=[].slice.call(d.querySelectorAll(".section-banners-home"));return a.filter(function(e){return q(".js-home-banner-promotional",e)})[0]||a[0]||null}
+function hero(){var a=[].slice.call(d.querySelectorAll(".section-banners-home")),r=a.filter(function(e){return/reseñas/i.test(e.textContent)})[0];if(r){var n=r.nextElementSibling;if(n&&/más reseñas/i.test(n.textContent)&&!n.classList.contains("wrs-w"))return n;return r}return a.filter(function(e){return q(".js-home-banner-promotional",e)})[0]||a[0]||null}
 function home(){
  if(location.pathname!=="/")return;
  var s=hero();if(!s)return;

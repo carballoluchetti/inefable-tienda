@@ -119,7 +119,7 @@ function nav(){
 }
 
 /* ---------- sección del inicio ---------- */
-function hero(){var a=[].slice.call(d.querySelectorAll(".section-banners-home"));return a.filter(function(e){return q(".js-home-banner-promotional",e)})[0]||a[0]||null}
+function hero(){var a=[].slice.call(d.querySelectorAll(".section-banners-home")),r=a.filter(function(e){return/reseñas/i.test(e.textContent)})[0];if(r){var n=r.nextElementSibling;if(n&&/más reseñas/i.test(n.textContent)&&!n.classList.contains("wrs-w"))return n;return r}return a.filter(function(e){return q(".js-home-banner-promotional",e)})[0]||a[0]||null}
 function home(){
  if(location.pathname!=="/")return;
  var s=hero();if(!s)return;
