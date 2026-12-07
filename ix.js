@@ -163,13 +163,15 @@ function nav(){
 }
 
 /* ---------- sección del inicio ---------- */
+function hero(){var a=[].slice.call(d.querySelectorAll(".section-banners-home"));return a.filter(function(e){return q(".js-home-banner-promotional",e)})[0]||a[0]||null}
 function home(){
- if(location.pathname!=="/"||q(".wrs"))return;
- var s=q(".section-banners-home");if(!s)return;
+ if(location.pathname!=="/")return;
+ var s=hero();if(!s)return;
+ var ex=q(".wrs-w");if(ex){if(ex.previousElementSibling!==s)s.insertAdjacentElement("afterend",ex);return}
  var r="";for(var i=0;i<N;i++)r+='<button type="button" data-i="'+i+'" aria-label="Ver placa '+(i+1)+'"><img loading="lazy" src="'+th(i)+'" alt="" width="400" height="500"></button>';
  var w=d.createElement("div");w.className="wrs-w";
  w.innerHTML='<section class="wrs" aria-label="Inefable Wrapped 2026"><div class="wrs-h"><div><div class="wrs-k">INEFABLE <i>WRAPPED</i> · 2026</div><h2>Resumen del año <b>Inefable</b></h2><p>Lo que eligieron nuestros clientes en 2026, en 11 placas: el mueble del año, el combo más pedido, nuestro mes más fuerte y mucho más.</p></div><button type="button" class="wrs-go">Ver el Wrapped <span aria-hidden="true">→</span></button></div><div class="wrs-r">'+r+'</div></section>';
- var bf=q(".bfl");(bf||s).insertAdjacentElement("afterend",w);
+ s.insertAdjacentElement("afterend",w);
  q(".wrs-go",w).onclick=function(){open(0,"inicio_boton")};
  [].forEach.call(w.querySelectorAll(".wrs-r button"),function(b){b.onclick=function(){open(+b.getAttribute("data-i"),"inicio_miniatura")}});
 }
@@ -177,7 +179,7 @@ function home(){
 /* ---------- arranque ---------- */
 d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.wrb");if(!a)return;tk("wrapped_menu",{});if(location.pathname==="/"){e.preventDefault();var m=a.closest("#nav-hamburger"),c=m&&q(".js-modal-close",m);if(c)c.click();open(0,"menu")}},true);
 addEventListener("hashchange",function(){if(location.hash==="#wrapped")open(0,"enlace")});
-var k=0,iv=setInterval(function(){nav();home();if(++k>40)clearInterval(iv)},500);
+var k=0,iv=setInterval(function(){nav();home();if(++k>60)clearInterval(iv)},500);
 function boot(){nav();home();if(location.hash==="#wrapped")open(0,location.pathname==="/"&&d.referrer.indexOf(location.host)>0?"menu":"enlace")}
 if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",boot);else boot();
 })();
