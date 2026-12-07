@@ -1,8 +1,9 @@
 ;(function(){
 if(window.__ixwr)return;window.__ixwr=1;
 if(Date.now()>Date.UTC(2027,1,1,3,0,0))return; // visible hasta el 31/01/2027
-var B="https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@bdbbf73/wr/",N=11,WA="5491124684500",d=document;
+var B="https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@bdbbf73/wr/",B2="https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@adc4149/wr/",N=11,WA="5491124684500",d=document;
 function img(i){return B+(i<9?"0":"")+(i+1)+".webp"}
+function st(i){return B2+"s"+(i<9?"0":"")+(i+1)+".webp"}
 function th(i){return B+"t"+(i<9?"0":"")+(i+1)+".webp"}
 function tk(n,p){try{window.ixTrack&&window.ixTrack(n,p||{})}catch(e){}}
 function q(s,c){return(c||d).querySelector(s)}
@@ -31,14 +32,14 @@ var css=
 ".wrv-f{position:relative;height:94dvh;width:min(100vw,52.875dvh);border-radius:16px;overflow:hidden;background:#000;color:#fff}"+
 "@media(max-width:600px){.wrv-f{width:100vw;height:100dvh;border-radius:0}}"+
 ".wrv-bg{position:absolute;inset:-12%;background-size:cover;background-position:center;filter:blur(28px) brightness(.42) saturate(1.2);transform:scale(1.05);transition:background-image .2s}"+
-".wrv-im{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);width:100%;aspect-ratio:4/5;display:block;pointer-events:none;box-shadow:0 0 40px rgba(0,0,0,.5)}"+
+".wrv-im{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}"+
 ".wrv-hd{position:absolute;top:0;left:0;right:0;z-index:3;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 18px;background:linear-gradient(rgba(0,0,0,.55),transparent);pointer-events:none}"+
 ".wrv-p{display:flex;gap:4px}"+
 ".wrv-p span{flex:1;height:2.5px;border-radius:3px;background:rgba(255,255,255,.32);overflow:hidden}.wrv-p span i{display:block;height:100%;width:0;background:#fff}"+
 ".wrv-p span.dn i{width:100%}"+
 ".wrv-u{display:flex;align-items:center;gap:9px;margin-top:11px}"+
-".wrv-av{width:34px;height:34px;border-radius:50%;padding:2px;background:linear-gradient(45deg,#b5ee3a,#f06fb0,#ff6a1a,#8b3dff);flex:0 0 auto}"+
-".wrv-av b{display:flex;width:100%;height:100%;border-radius:50%;background:#0b0b0b;border:2px solid #000;align-items:center;justify-content:center;font-size:13px;font-weight:900;letter-spacing:-.02em}"+
+".wrv-av{width:38px;height:38px;border-radius:50%;padding:2px;background:linear-gradient(45deg,#b5ee3a,#f06fb0,#ff6a1a,#8b3dff);flex:0 0 auto}"+
+".wrv-av img{display:block;width:100%;height:100%;border-radius:50%;border:2px solid #000;object-fit:cover}"+
 ".wrv-u strong{font-size:14px;font-weight:700}.wrv-u small{font-size:13px;color:rgba(255,255,255,.7)}"+
 ".wrv-x{pointer-events:auto;margin-left:auto;width:38px;height:38px;border:0;background:none;color:#fff;font-size:30px;line-height:38px;cursor:pointer;padding:0}"+
 ".wrv-z{position:absolute;top:0;bottom:0;z-index:1;cursor:pointer}.wrv-zl{left:0;width:35%}.wrv-zr{right:0;width:65%}"+
@@ -59,7 +60,7 @@ function build(){
  var p="";for(var i=0;i<N;i++)p+="<span><i></i></span>";
  V.innerHTML='<button class="wrv-a wrv-al" aria-label="Anterior">‹</button><button class="wrv-a wrv-ar" aria-label="Siguiente">›</button>'+
  '<div class="wrv-f"><div class="wrv-bg"></div><img class="wrv-im" alt=""><div class="wrv-z wrv-zl"></div><div class="wrv-z wrv-zr"></div>'+
- '<div class="wrv-hd"><div class="wrv-p">'+p+'</div><div class="wrv-u"><span class="wrv-av"><b>in</b></span><strong>inefable muebles</strong><small>Wrapped 2026</small><button class="wrv-x" aria-label="Cerrar">×</button></div></div>'+
+ '<div class="wrv-hd"><div class="wrv-p">'+p+'</div><div class="wrv-u"><span class="wrv-av"><img src="'+B2+'logo.webp" alt="Inefable"></span><strong>inefable muebles</strong><small>Wrapped 2026</small><button class="wrv-x" aria-label="Cerrar">×</button></div></div>'+
  '<div class="wrv-c" data-on="0"><a class="w1" href="https://wa.me/'+WA+'?text='+encodeURIComponent("¡Hola! Vi el Inefable Wrapped 2026 y quiero consultar por un mueble.")+'" target="_blank" rel="noopener">Escribinos por WhatsApp</a><a class="w2" href="/productos/">Ver la tienda</a></div></div>';
  d.body.appendChild(V);
  q(".wrv-x",V).onclick=close;
@@ -83,8 +84,8 @@ function go(i){
  if(i<0)i=0;
  if(i>=N){close();return}
  cur=i;el=0;t0=performance.now();
- q(".wrv-bg",V).style.backgroundImage="url("+th(i)+")";q(".wrv-im",V).src=img(i);q(".wrv-im",V).alt="Inefable Wrapped 2026, placa "+(i+1)+" de "+N;
- if(i+1<N){var p=new Image();p.src=img(i+1)}
+ q(".wrv-bg",V).style.backgroundImage="url("+th(i)+")";q(".wrv-im",V).src=st(i);q(".wrv-im",V).alt="Inefable Wrapped 2026, placa "+(i+1)+" de "+N;
+ if(i+1<N){var p=new Image();p.src=st(i+1)}
  bars();
  q(".wrv-c",V).setAttribute("data-on",i===N-1?"1":"0");
  if(!seen[i]){seen[i]=1;tk("wrapped_placa",{placa:i+1});if(i===N-1)tk("wrapped_completo",{})}
