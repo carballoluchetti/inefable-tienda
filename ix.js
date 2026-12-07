@@ -56,7 +56,7 @@ if(window.__ixwr)return;window.__ixwr=1;
 if(Date.now()>Date.UTC(2027,1,1,3,0,0))return; // visible hasta el 31/01/2027
 var B="https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@bdbbf73/wr/",B2="https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@adc4149/wr/",N=11,WA="5491124684500",d=document;
 function img(i){return B+(i<9?"0":"")+(i+1)+".webp"}
-function st(i){return B2+"s"+(i<9?"0":"")+(i+1)+".webp"}
+function sv(i){return B2+"s"+(i<9?"0":"")+(i+1)+".webp"}
 function th(i){return B+"t"+(i<9?"0":"")+(i+1)+".webp"}
 function tk(n,p){try{window.ixTrack&&window.ixTrack(n,p||{})}catch(e){}}
 function q(s,c){return(c||d).querySelector(s)}
@@ -137,8 +137,8 @@ function go(i){
  if(i<0)i=0;
  if(i>=N){close();return}
  cur=i;el=0;t0=performance.now();
- q(".wrv-bg",V).style.backgroundImage="url("+th(i)+")";q(".wrv-im",V).src=st(i);q(".wrv-im",V).alt="Inefable Wrapped 2026, placa "+(i+1)+" de "+N;
- if(i+1<N){var p=new Image();p.src=st(i+1)}
+ q(".wrv-bg",V).style.backgroundImage="url("+th(i)+")";q(".wrv-im",V).src=sv(i);q(".wrv-im",V).alt="Inefable Wrapped 2026, placa "+(i+1)+" de "+N;
+ if(i+1<N){var p=new Image();p.src=sv(i+1)}
  bars();
  q(".wrv-c",V).setAttribute("data-on",i===N-1?"1":"0");
  if(!seen[i]){seen[i]=1;tk("wrapped_placa",{placa:i+1});if(i===N-1)tk("wrapped_completo",{})}
