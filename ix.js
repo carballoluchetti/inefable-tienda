@@ -79,21 +79,28 @@ var css=
 ".wrs-r button{flex:0 0 auto;width:150px;aspect-ratio:4/5;border:0;padding:0;border-radius:12px;overflow:hidden;cursor:pointer;scroll-snap-align:start;background:#111;transition:transform .2s}"+
 ".wrs-r button:hover{transform:translateY(-3px)}.wrs-r img{width:100%;height:100%;object-fit:cover;display:block}"+
 "@media(min-width:768px){.wrs-r button{width:180px}}"+
-".wrv{position:fixed;inset:0;z-index:2147483000;background:#050505;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:pan-y;-webkit-user-select:none;user-select:none}"+
+".wrv{position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;align-items:center;justify-content:center;touch-action:pan-y;-webkit-user-select:none;user-select:none}"+
 ".wrv[hidden]{display:none!important}"+
-".wrv-f{position:relative;height:min(86dvh,calc((100vw - 24px)*1.25));aspect-ratio:4/5;max-width:calc(100vw - 24px);border-radius:14px;overflow:hidden;background:#000}"+
-".wrv-f img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}"+
-".wrv-p{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:4px;z-index:2}"+
-".wrv-p span{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}.wrv-p span i{display:block;height:100%;width:0;background:#fff}"+
+".wrv-f{position:relative;height:94dvh;width:min(100vw,52.875dvh);border-radius:16px;overflow:hidden;background:#000;color:#fff}"+
+"@media(max-width:600px){.wrv-f{width:100vw;height:100dvh;border-radius:0}}"+
+".wrv-bg{position:absolute;inset:-12%;background-size:cover;background-position:center;filter:blur(28px) brightness(.42) saturate(1.2);transform:scale(1.05);transition:background-image .2s}"+
+".wrv-im{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);width:100%;aspect-ratio:4/5;display:block;pointer-events:none;box-shadow:0 0 40px rgba(0,0,0,.5)}"+
+".wrv-hd{position:absolute;top:0;left:0;right:0;z-index:3;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 18px;background:linear-gradient(rgba(0,0,0,.55),transparent);pointer-events:none}"+
+".wrv-p{display:flex;gap:4px}"+
+".wrv-p span{flex:1;height:2.5px;border-radius:3px;background:rgba(255,255,255,.32);overflow:hidden}.wrv-p span i{display:block;height:100%;width:0;background:#fff}"+
 ".wrv-p span.dn i{width:100%}"+
+".wrv-u{display:flex;align-items:center;gap:9px;margin-top:11px}"+
+".wrv-av{width:34px;height:34px;border-radius:50%;padding:2px;background:linear-gradient(45deg,#b5ee3a,#f06fb0,#ff6a1a,#8b3dff);flex:0 0 auto}"+
+".wrv-av b{display:flex;width:100%;height:100%;border-radius:50%;background:#0b0b0b;border:2px solid #000;align-items:center;justify-content:center;font-size:13px;font-weight:900;letter-spacing:-.02em}"+
+".wrv-u strong{font-size:14px;font-weight:700}.wrv-u small{font-size:13px;color:rgba(255,255,255,.7)}"+
+".wrv-x{pointer-events:auto;margin-left:auto;width:38px;height:38px;border:0;background:none;color:#fff;font-size:30px;line-height:38px;cursor:pointer;padding:0}"+
 ".wrv-z{position:absolute;top:0;bottom:0;z-index:1;cursor:pointer}.wrv-zl{left:0;width:35%}.wrv-zr{right:0;width:65%}"+
-".wrv-x{position:absolute;top:14px;right:14px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;line-height:42px;cursor:pointer}"+
-".wrv-a{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;cursor:pointer;display:none}"+
-"@media(min-width:900px){.wrv-a{display:block}}.wrv-al{left:calc(50% - 34.4dvh - 66px)}.wrv-ar{right:calc(50% - 34.4dvh - 66px)}"+
-".wrv-c{display:flex;gap:10px;margin-top:12px;min-height:46px;flex-wrap:wrap;justify-content:center}"+
-".wrv-c a{border-radius:999px;padding:12px 20px;font-weight:800;font-size:14px;text-decoration:none!important}"+
+".wrv-a{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:26px;cursor:pointer;display:none}"+
+"@media(min-width:900px){.wrv-a{display:block}}.wrv-al{left:calc(50% - 26.5dvh - 70px)}.wrv-ar{right:calc(50% - 26.5dvh - 70px)}"+
+".wrv-c{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;flex-direction:column;gap:10px;padding:18px 18px calc(20px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(0,0,0,.6))}"+
+".wrv-c a{border-radius:999px;padding:14px 20px;font-weight:800;font-size:15px;text-align:center;text-decoration:none!important}"+
 ".wrv-c .w1{background:#fff;color:#0b0b0b!important}.wrv-c .w2{border:1.5px solid #fff;color:#fff!important}"+
-".wrv-c[data-on='0'] a{visibility:hidden}"+
+".wrv-c[data-on='0']{visibility:hidden;pointer-events:none}"+
 "html.wrv-o,html.wrv-o body{overflow:hidden!important}";
 var st=d.createElement("style");st.id="ixwrc";st.textContent=css;(d.head||d.documentElement).appendChild(st);
 
@@ -103,16 +110,17 @@ function build(){
  if(V)return;
  V=d.createElement("div");V.className="wrv";V.hidden=true;V.setAttribute("role","dialog");V.setAttribute("aria-label","Inefable Wrapped 2026");
  var p="";for(var i=0;i<N;i++)p+="<span><i></i></span>";
- V.innerHTML='<button class="wrv-x" aria-label="Cerrar">×</button><button class="wrv-a wrv-al" aria-label="Anterior">‹</button><button class="wrv-a wrv-ar" aria-label="Siguiente">›</button>'+
- '<div class="wrv-f"><div class="wrv-p">'+p+'</div><img alt=""><div class="wrv-z wrv-zl"></div><div class="wrv-z wrv-zr"></div></div>'+
- '<div class="wrv-c" data-on="0"><a class="w1" href="https://wa.me/'+WA+'?text='+encodeURIComponent("¡Hola! Vi el Inefable Wrapped 2026 y quiero consultar por un mueble.")+'" target="_blank" rel="noopener">Escribinos por WhatsApp</a><a class="w2" href="/productos/">Ver la tienda</a></div>';
+ V.innerHTML='<button class="wrv-a wrv-al" aria-label="Anterior">‹</button><button class="wrv-a wrv-ar" aria-label="Siguiente">›</button>'+
+ '<div class="wrv-f"><div class="wrv-bg"></div><img class="wrv-im" alt=""><div class="wrv-z wrv-zl"></div><div class="wrv-z wrv-zr"></div>'+
+ '<div class="wrv-hd"><div class="wrv-p">'+p+'</div><div class="wrv-u"><span class="wrv-av"><b>in</b></span><strong>inefable muebles</strong><small>Wrapped 2026</small><button class="wrv-x" aria-label="Cerrar">×</button></div></div>'+
+ '<div class="wrv-c" data-on="0"><a class="w1" href="https://wa.me/'+WA+'?text='+encodeURIComponent("¡Hola! Vi el Inefable Wrapped 2026 y quiero consultar por un mueble.")+'" target="_blank" rel="noopener">Escribinos por WhatsApp</a><a class="w2" href="/productos/">Ver la tienda</a></div></div>';
  d.body.appendChild(V);
  q(".wrv-x",V).onclick=close;
  q(".wrv-al",V).onclick=function(){go(cur-1)};q(".wrv-ar",V).onclick=function(){go(cur+1)};
  var zl=q(".wrv-zl",V),zr=q(".wrv-zr",V),f=q(".wrv-f",V),sx=0,sy=0,hd=0,mv=0;
- f.addEventListener("pointerdown",function(e){sx=e.clientX;sy=e.clientY;mv=0;hd=setTimeout(function(){paused=true},180)});
+ f.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest(".wrv-x,.wrv-c a"))return;sx=e.clientX;sy=e.clientY;mv=0;hd=setTimeout(function(){paused=true},180)});
  f.addEventListener("pointermove",function(e){if(Math.abs(e.clientX-sx)>12)mv=1});
- f.addEventListener("pointerup",function(e){clearTimeout(hd);var dx=e.clientX-sx,dy=e.clientY-sy,was=paused;paused=false;
+ f.addEventListener("pointerup",function(e){clearTimeout(hd);if(e.target.closest&&e.target.closest(".wrv-x,.wrv-c a")){paused=false;return}var dx=e.clientX-sx,dy=e.clientY-sy,was=paused;paused=false;
   if(Math.abs(dy)>90&&Math.abs(dy)>Math.abs(dx)){if(dy>0)close();return}
   if(Math.abs(dx)>50){go(dx<0?cur+1:cur-1);return}
   if(was)return;
@@ -128,7 +136,7 @@ function go(i){
  if(i<0)i=0;
  if(i>=N){close();return}
  cur=i;el=0;t0=performance.now();
- q(".wrv-f img",V).src=img(i);q(".wrv-f img",V).alt="Inefable Wrapped 2026, placa "+(i+1)+" de "+N;
+ q(".wrv-bg",V).style.backgroundImage="url("+th(i)+")";q(".wrv-im",V).src=img(i);q(".wrv-im",V).alt="Inefable Wrapped 2026, placa "+(i+1)+" de "+N;
  if(i+1<N){var p=new Image();p.src=img(i+1)}
  bars();
  q(".wrv-c",V).setAttribute("data-on",i===N-1?"1":"0");
