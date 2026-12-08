@@ -3,13 +3,12 @@
 // - Fechas de regalo (Navidad, Día de la Madre, Día del Padre): la fecha límite de pedido se calcula sola con los plazos de entrega
 //   (10 días hábiles) para que llegue el día anterior. Se anuncia desde 3 semanas antes del límite.
 //   Muestra "PEDÍ HASTA EL …" y, pasado el límite, vuelve la franja normal (sin aviso aparte para Living: decisión de Astor 08/12/2026).
-// - Fin de año (26 al 31/12) y las fechas fijas de ESP (Hot Sale, Cyber, Black Friday: Tiendanube/CACE las anuncian cada año).
+// - Las fechas fijas de ESP (Hot Sale, Cyber, Black Friday: Tiendanube/CACE las anuncian cada año).
 // - Sin promo: la franja normal. Hasta el 31/01/2027 se fuerza la normal para tapar la regla vieja del 9/12 que quedó en el CSS del panel.
 // Días hábiles: lunes a viernes, sin feriados nacionales (lista FER) ni 24 y 31 de diciembre. Revisar FER cada año.
 var FER="2026-12-08 2026-12-25 2027-01-01 2027-02-08 2027-02-09 2027-03-24 2027-03-25 2027-03-26 2027-04-02 2027-05-01 2027-05-25 2027-06-20 2027-06-21 2027-07-09 2027-08-16 2027-10-11 2027-11-22 2027-12-08 2027-12-25";
 var ESP=[ // fechas especiales a mano: {desde:"AAAA-MM-DD",hasta:"AAAA-MM-DD",txt:"TEXTO EN MAYÚSCULAS"}
 ];
-var FINAÑO="FIN DE AÑO: ESTRENÁ MUEBLES EN ENERO";
 var NORMAL_HASTA="2027-01-31";
 var DIAS=["DOMINGO","LUNES","MARTES","MIÉRCOLES","JUEVES","VIERNES","SÁBADO"];
 function ymd(x){return x.getUTCFullYear()+"-"+("0"+(x.getUTCMonth()+1)).slice(-2)+"-"+("0"+x.getUTCDate()).slice(-2)}
@@ -28,7 +27,6 @@ window.ixPromo=function(ahora){
     if(r)return;var llega=mas(f[1],-1),j=limite(llega,10);
     if(h>=ymd(mas(j,-21))&&h<=ymd(j))r={txt:"PEDÍ HASTA EL "+fmt(j)+" Y TE LLEGA ANTES "+f[0]};
   })});
-  if(!r&&/-12-(2[6-9]|3[01])$/.test(h))r={txt:FINAÑO};
   if(!r&&h<=NORMAL_HASTA)r={txt:"",normal:1};
   return r;
 };
