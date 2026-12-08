@@ -22,9 +22,10 @@ var R=[
 [".dzh-ph",function(){return["inicio_disenador",{}]}],
 [".v3m-amb",function(){return["3d_ir_ambiente",{}]}],
 [".tvg button",function(e){return["guia_tele",{pulgadas:e.textContent.trim()}]}],
+[".ixsn",function(){return["carrito_sena_whatsapp",{}]}],
 ["a[href*='wa.me'],a[href*='whatsapp']",function(e){var c=(e.closest("[class]")||e).className||"";return["whatsapp_click",{ubicacion:/ixwa/.test(c)?"ficha_living":/wa-fl/.test(c)?"flotante":/ftn/.test(c)?"pie":/qz/.test(c)?"quiz":/tvg/.test(c)?"guia_tele":String(c).split(" ")[0].slice(0,30)}]}]
 ];
-d.addEventListener("click",function(ev){var t=ev.target;if(!t||!t.closest)return;for(var i=0;i<R.length;i++){var e=t.closest(R[i][0]);if(e){var r=R[i][1](e);if(r){r[1].pagina=slug();send(r[0],r[1]);if(r[0]==="whatsapp_click"){try{window.fbq&&window.fbq("track","Contact")}catch(x){}}}return}}},!0);
+d.addEventListener("click",function(ev){var t=ev.target;if(!t||!t.closest)return;for(var i=0;i<R.length;i++){var e=t.closest(R[i][0]);if(e){var r=R[i][1](e);if(r){r[1].pagina=slug();send(r[0],r[1]);if(r[0]==="whatsapp_click"||r[0]==="carrito_sena_whatsapp"){try{window.fbq&&window.fbq("track","Contact")}catch(x){}}}return}}},!0);
 function living(){var b=d.querySelector(".breadcrumbs,.breadcrumb");return!!(b&&/L[ií]nea Living/i.test(b.textContent))&&!!d.querySelector(".js-product-form")}
 function opts(){return[].slice.call(d.querySelectorAll(".js-product-form select[name^='variation']")).map(function(s){return s.value}).filter(Boolean).join(", ")}
 function wa(){if(d.querySelector(".ixwa")||!living())return;var b=d.querySelector(".js-product-form input.js-addtocart"),row=b&&b.closest(".row");if(!row)return;var n=((d.querySelector("h1")||{}).textContent||"").trim();
