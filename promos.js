@@ -1,8 +1,8 @@
 ;(function(){
 // CALENDARIO DE PROMOS de la franja de arriba (home-banner-promotional). Se prende y apaga sola, con la hora de Argentina.
 // - Fechas de regalo (Navidad, Día de la Madre, Día del Padre): la fecha límite de pedido se calcula sola con los plazos de entrega
-//   (10 días hábiles en general, 7 en la línea Living) para que llegue el día anterior. Se anuncia desde 3 semanas antes del límite.
-//   Primero "PEDÍ HASTA EL …" y, pasado el límite general, "LÍNEA LIVING: PEDÍ HASTA EL …".
+//   (10 días hábiles) para que llegue el día anterior. Se anuncia desde 3 semanas antes del límite.
+//   Muestra "PEDÍ HASTA EL …" y, pasado el límite, vuelve la franja normal (sin aviso aparte para Living: decisión de Astor 08/12/2026).
 // - Fin de año (26 al 31/12) y las fechas fijas de ESP (Hot Sale, Cyber, Black Friday: Tiendanube/CACE las anuncian cada año).
 // - Sin promo: la franja normal. Hasta el 31/01/2027 se fuerza la normal para tapar la regla vieja del 9/12 que quedó en el CSS del panel.
 // Días hábiles: lunes a viernes, sin feriados nacionales (lista FER) ni 24 y 31 de diciembre. Revisar FER cada año.
@@ -25,9 +25,8 @@ window.ixPromo=function(ahora){
   ESP.forEach(function(e){if(!r&&h>=e.desde&&h<=e.hasta)r={txt:e.txt}});
   if(r)return r;
   [a,a+1].forEach(function(y){[["DE NAVIDAD",D(y,12,25)],["DEL DÍA DE LA MADRE",domingo3(y,10)],["DEL DÍA DEL PADRE",domingo3(y,6)]].forEach(function(f){
-    if(r)return;var llega=mas(f[1],-1),j=limite(llega,10),l=limite(llega,7);
+    if(r)return;var llega=mas(f[1],-1),j=limite(llega,10);
     if(h>=ymd(mas(j,-21))&&h<=ymd(j))r={txt:"PEDÍ HASTA EL "+fmt(j)+" Y TE LLEGA ANTES "+f[0]};
-    else if(h>ymd(j)&&h<=ymd(l))r={txt:"LÍNEA LIVING: PEDÍ HASTA EL "+fmt(l)+" Y TE LLEGA ANTES "+f[0]};
   })});
   if(!r&&/-12-(2[6-9]|3[01])$/.test(h))r={txt:FINAÑO};
   if(!r&&h<=NORMAL_HASTA)r={txt:"",normal:1};
