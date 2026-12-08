@@ -196,3 +196,7 @@ var k=0,iv=setInterval(function(){nav();home();if(++k>60)clearInterval(iv)},500)
 function boot(){nav();home();if(location.hash==="#wrapped")open(0,location.pathname==="/"&&d.referrer.indexOf(location.host)>0?"menu":"enlace")}
 if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",boot);else boot();
 })();
+;(function(){
+// Celular: mientras se ve el cartel de cookies, el botón de WhatsApp sube para no tapar "Entendido".
+var k=0,iv=setInterval(function(){var b=document.querySelector(".js-notification-cookie-banner"),v=!!(b&&getComputedStyle(b).display!=="none"&&b.getBoundingClientRect().height>0);document.body&&document.body.classList.toggle("ck-show",v);if(++k>600)clearInterval(iv)},500);
+})();
