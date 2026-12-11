@@ -2,10 +2,12 @@
 /* Franja de arriba: arranca vacía, el texto entra desde la derecha y después sigue la cinta de siempre (inefCinta, 30 s).
    El color de la franja está desde el principio (se agranda el espacio a la izquierda del texto). La entrada dura lo que tarda la cinta en recorrer el ancho de la pantalla (~75 px por segundo), así no cambia de velocidad. */
 @keyframes ixCintaIn{from{padding-left:100vw}to{padding-left:0}}
-html body section.section-banners-home[data-store="home-banner-promotional"]::before{animation:ixCintaIn 5s linear both,inefCinta 30s linear 5s infinite!important}
-@media(min-width:480px){html body section.section-banners-home[data-store="home-banner-promotional"]::before{animation:ixCintaIn 8.5s linear both,inefCinta 30s linear 8.5s infinite!important}}
-@media(min-width:768px){html body section.section-banners-home[data-store="home-banner-promotional"]::before{animation:ixCintaIn 13s linear both,inefCinta 30s linear 13s infinite!important}}
-@media(min-width:1200px){html body section.section-banners-home[data-store="home-banner-promotional"]::before{animation:ixCintaIn 19s linear both,inefCinta 30s linear 19s infinite!important}}
+/* Copia de inefCinta (la del CSS del panel) con otro nombre: si tuviera el mismo nombre, el navegador seguiría la que ya venía corriendo y no arrancaría vacía. */
+@keyframes ixCinta{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+html body section.section-banners-home[data-store="home-banner-promotional"]::before{animation:ixCintaIn 5s linear both,ixCinta 30s linear 5s infinite!important}
+@media(min-width:480px){html body section.section-banners-home[data-store="home-banner-promotional"]::before{animation:ixCintaIn 8.5s linear both,ixCinta 30s linear 8.5s infinite!important}}
+@media(min-width:768px){html body section.section-banners-home[data-store="home-banner-promotional"]::before{animation:ixCintaIn 13s linear both,ixCinta 30s linear 13s infinite!important}}
+@media(min-width:1200px){html body section.section-banners-home[data-store="home-banner-promotional"]::before{animation:ixCintaIn 19s linear both,ixCinta 30s linear 19s infinite!important}}
 
 /* Diccionario */
 .ixdic{padding:34px 16px 30px}
@@ -34,7 +36,7 @@ html body section.section-banners-home[data-store="home-banner-promotional"]::be
 .js-swiper-banners-promotional .swiper-slide-active img,.js-swiper-banners-promotional-mobile .swiper-slide-active img{animation:ixBnKb 6s ease-out both}
 @keyframes ixBnKb{from{transform:scale(1)}to{transform:scale(1.07)}}
 @media(prefers-reduced-motion:reduce){
-  html body section.section-banners-home[data-store="home-banner-promotional"]::before{animation:inefCinta 30s linear infinite!important}
+  html body section.section-banners-home[data-store="home-banner-promotional"]::before{animation:ixCinta 30s linear infinite!important}
   .js-swiper-banners-promotional .swiper-slide,.js-swiper-banners-promotional-mobile .swiper-slide{transform:none;opacity:1}
   .js-swiper-banners-promotional .swiper-slide-active img,.js-swiper-banners-promotional-mobile .swiper-slide-active img{animation:none}
 }
