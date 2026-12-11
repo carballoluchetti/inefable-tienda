@@ -89,6 +89,20 @@ function producto(){
     }
   });
   try{sw.swiper.update();ts&&ts.swiper&&ts.swiper.update()}catch(e){}
+  // El recuadro de la galería tiene un alto propio (según la pantalla): el video se acomoda a ese alto para verse entero,
+  // y arranca/para según esté a la vista en la galería.
+  function ajustar(){
+    var h=sw.clientHeight,wd=sw.clientWidth;
+    qa(".ixv-in",sw).forEach(function(x){x.style.paddingBottom="0";x.style.height=(h>80?Math.min(h,wd):wd)+"px"});
+  }
+  function activo(){
+    var s=sw.swiper.slides[sw.swiper.activeIndex];
+    qa(".ixv-s video",sw).forEach(function(v){
+      if(s&&s.contains(v)){var p=v.play();p&&p.catch&&p.catch(function(){})}else if(!v.paused)v.pause();
+    });
+  }
+  ajustar();sw.swiper.on("slideChange",function(){ajustar();activo()});sw.swiper.on("slideChangeTransitionEnd",ajustar);
+  addEventListener("resize",ajustar);[600,1500,3500].forEach(function(t){setTimeout(ajustar,t)});
 }
 
 function todo(){try{inicio()}catch(e){}try{producto()}catch(e){}}
