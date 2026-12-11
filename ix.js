@@ -294,12 +294,16 @@ function tk(n,p){try{window.ixTrack&&window.ixTrack(n,p||{})}catch(e){}}
 
 /* 1) Diccionario */
 function dicc(){
-  if(q(".ixdic"))return;var ks=q("section.ks"),pie=q("footer");if(!ks||!pie)return;
-  var s=d.createElement("section");s.className="ixdic";
-  s.innerHTML='<div class="ixdic-in"><div class="ixdic-w">inefable</div><div class="ixdic-t"><i>adjetivo</i></div>'+
-    '<p class="ixdic-d"><b>1.</b> Que no se puede explicar con palabras.</p>'+
-    '<p class="ixdic-n">Así queremos que se sienta tu casa.</p></div>';
-  pie.parentNode.insertBefore(s,pie);
+  var ks=q("section.ks"),pie=q("footer.js-footer")||q("body>footer");if(!ks||!pie)return;
+  var s=q(".ixdic");
+  if(!s){
+    s=d.createElement("section");s.className="ixdic";
+    s.innerHTML='<div class="ixdic-in"><div class="ixdic-w">inefable</div><div class="ixdic-t"><i>adjetivo</i></div>'+
+      '<p class="ixdic-d"><b>1.</b> Que no se puede explicar con palabras.</p>'+
+      '<p class="ixdic-n">Así queremos que se sienta tu casa.</p></div>';
+  }
+  // Siempre justo antes del pie (si otra sección se agrega al final después, se vuelve a acomodar)
+  if(s.nextElementSibling!==pie)pie.parentNode.insertBefore(s,pie);
 }
 
 /* 2) Buscador que escribe solo */
