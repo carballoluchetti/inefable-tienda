@@ -734,3 +734,5 @@ html body section.section-banners-home[data-store="home-banner-promotional"]::be
 .ixg.ixg-pc .ixg-t{overflow:visible;scroll-snap-type:none;transition:transform .35s ease;will-change:transform}
 .ixg.ixg-pc .ixg-s{scroll-snap-align:none}
 @media(prefers-reduced-motion:reduce){.ixg.ixg-pc .ixg-t{transition:none}}
+/* La tienda agranda y corre a la mitad TODAS las fotos de la tarjeta al pasar el mouse: a las de nuestra galería no */
+.item-image .ixg .ixg-s img,.item-image:hover .ixg .ixg-s img{transform:none!important;position:static!important;left:auto!important;top:auto!important;width:100%!important;height:100%!important;max-width:none!important;transition:none!important}
