@@ -463,7 +463,7 @@ if("MutationObserver"in window){var mo=0;new MutationObserver(function(){clearTi
 ;(function(){
 // Videos del 11/12/2026 (pedido de Astor). Los archivos están en la carpeta vd (comprimidos, con portada .jpg).
 // 1) Inicio, "Mirá nuestros muebles": se suman videos a los 4 que ya había (esos 4 los pone el código del panel).
-//    Orden pedido: 2º mesa ratona, 4º "empezar un proyecto juntos", 7º "mudanza capítulo 8".
+//    Orden pedido: 2º mesa ratona, 4º "empezar un proyecto juntos", último "mudanza capítulo 8". Debajo de cada video, etiqueta del producto (ETQ).
 // 2) Páginas de producto: el video va segundo en la galería (con su miniatura en la compu y su puntito en el celular)
 //    y también abajo, en la sección "Miralo en video" después de la descripción.
 if(window.__ix1112)return;window.__ix1112=1;
@@ -473,8 +473,46 @@ function qa(s,c){return[].slice.call((c||d).querySelectorAll(s))}
 function tk(n,p){try{window.ixTrack&&window.ixTrack(n,p||{})}catch(e){}}
 
 // Inicio: posición final (empezando en 1) → video. Los lugares libres los ocupan los 4 que ya estaban, en su orden.
-var INICIO=[[2,"mesa-ratona-elevable"],[4,"proyecto-juntos"],[7,"mudanza-8"],[8,"tres-funciones"],[9,"te-mudas"],
-  [10,"expectativas"],[11,"es-funcional"],[12,"audios-clientes"],[13,"historias-comoda-6"]];
+var INICIO=[[2,"mesa-ratona-elevable"],[4,"proyecto-juntos"],[7,"tres-funciones"],[8,"te-mudas"],
+  [9,"expectativas"],[10,"es-funcional"],[11,"audios-clientes"],[12,"historias-comoda-6"],[13,"mudanza-8"]];
+
+// Inicio: etiqueta debajo de cada video (video o código del video viejo → producto). El nombre y los precios
+// se leen de la página del producto, así siempre están al día. "disena" = página Diseñá tu mueble (sin precio).
+var ETQ={
+  "7b2de4a0":"mesa-ratona-clasica","004acbd3":"rack-34","aabb0c15":"rack-nordico","c70cc690":"modulo-moderno-2-40",
+  "mesa-ratona-elevable":"mesa-ratona-elevable","proyecto-juntos":"rack-34","tres-funciones":"disena",
+  "te-mudas":"mesa-ratona-elevable","expectativas":"comoda-6-cajones-chico","es-funcional":"comoda-6-cajones-chico",
+  "audios-clientes":"comoda-9-cajones-mediano","historias-comoda-6":"comoda-6-cajones-chico","mudanza-8":"modulo-moderno-2-40"
+};
+var PRE={};try{PRE=JSON.parse(sessionStorage.getItem("ixpre")||"{}")}catch(e){}
+function datos(slug,cb){
+  if(PRE[slug])return cb(PRE[slug]);
+  fetch("/productos/"+slug+"/",{credentials:"same-origin"}).then(function(r){return r.text()}).then(function(h){
+    var doc=new DOMParser().parseFromString(h,"text/html"),el=q("[data-variants]",doc),h1=q("h1",doc);if(!el||!h1)return;
+    var vs=JSON.parse(el.getAttribute("data-variants")).filter(function(v){return v.price_number>0});if(!vs.length)return;
+    var m=vs.reduce(function(a,b){return b.price_number<a.price_number?b:a});
+    var lis="$"+Math.round(m.price_number).toLocaleString("es-AR");
+    var ef=(m.price_with_payment_discount_short||"").replace(/,00$/,"");
+    var dist=vs.some(function(v){return v.price_number!==m.price_number});
+    PRE[slug]={n:h1.textContent.trim(),ef:ef,li:lis,desde:dist};try{sessionStorage.setItem("ixpre",JSON.stringify(PRE))}catch(e){}
+    cb(PRE[slug]);
+  }).catch(function(){});
+}
+function etiqueta(p,clave){
+  var slug=ETQ[clave];if(!slug||q(".ixv-et",p))return;
+  var e=d.createElement("div");e.className="ixv-et";e.setAttribute("role","link");e.tabIndex=0;
+  var url=slug==="disena"?"/disena-tu-mueble/":"/productos/"+slug+"/";
+  e.innerHTML=slug==="disena"?'<b class="ixv-en">Diseñá tu mueble</b><span class="ixv-ed">Elegí medidas y colores y miralo en 3D</span><span class="ixv-eb">Probalo</span>'
+    :'<b class="ixv-en">&nbsp;</b><span class="ixv-ep">&nbsp;</span><s class="ixv-el">&nbsp;</s><span class="ixv-eb">Ver producto</span>';
+  var media=q("video,iframe",p);media.parentNode.insertBefore(e,media.nextSibling);p.classList.add("ixv-con");
+  function ir(){tk("video_ver_producto",{producto:slug});location.href=url}
+  e.addEventListener("click",ir);e.addEventListener("keydown",function(k){if(k.key==="Enter")ir()});
+  if(slug!=="disena")datos(slug,function(x){
+    q(".ixv-en",e).textContent=x.n;
+    q(".ixv-ep",e).innerHTML=(x.desde?'<small>desde </small>':'')+x.ef+' <small>en efectivo</small>';
+    q(".ixv-el",e).textContent=x.li;
+  });
+}
 
 // Producto (lo que va después de /productos/) → videos
 var VAJ="vajilleros",PROD={
@@ -509,11 +547,17 @@ function inicio(){
     mirar(q("video",p));
   });
   r.classList.add("ixv-ok");
+  // Etiquetas de producto: se cargan cuando la fila de videos está cerca de la pantalla
+  function poner(){qa(":scope > p",r).forEach(function(p){
+    var v=q("video",p),f=q("iframe",p),k=v?v.dataset.ixv:((f&&(f.getAttribute("data-src")||f.src)||"").split("/")[3]||"").slice(0,8);
+    etiqueta(p,k);
+  })}
+  if("IntersectionObserver"in window){var o2=new IntersectionObserver(function(es){if(es[0].isIntersecting){o2.disconnect();poner()}},{rootMargin:"600px"});o2.observe(r)}else poner();
   // Botones de sonido y pantalla completa de nuestros videos (los de los 4 viejos los maneja el panel)
   r.addEventListener("click",function(e){
     var a=e.target.closest&&e.target.closest("a"),p=a&&a.parentNode,v=p&&q("video",p);if(!v)return;
     e.preventDefault();e.stopPropagation();
-    if(a.nextElementSibling){
+    if(/sonido/i.test(a.getAttribute("aria-label")||"")){
       var on=v.muted;qa("video.ixv-v",r).forEach(function(o){if(o!==v){o.muted=true}});
       qa("a.on",r).forEach(function(o){if(o!==a&&q("video",o.parentNode))o.classList.remove("on")});
       v.muted=!on;a.classList.toggle("on",on);if(on){var pl=v.play();pl&&pl.catch&&pl.catch(function(){})}
