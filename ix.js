@@ -282,7 +282,7 @@ var k=0,iv=setInterval(function(){[].slice.call(d.querySelectorAll("[data-cu]"))
 // 1) Inicio: bloque "inefable" estilo diccionario, abajo de todo (justo antes del pie de página). Desde el 11/12.
 // 2) Buscador: escribe y borra ejemplos solo (Cómodas, Racks, Paneles TV…); se frena cuando el cliente toca para escribir.
 // 3) Celular: el buscador deja de quedar fijo. Arriba de todo se ve; al bajar se esconde y queda una lupita al lado del carrito.
-// 4) Banners principales del inicio: en bucle (después del último vuelve al primero sin saltos). La animación va en ix.css.
+// 4) Banners principales del inicio: en bucle (después del último vuelve al primero sin saltos). Sin zoom desde el 11/12.
 // 5) Lista de productos (categorías y búsqueda): las fotos se pasan con el dedo. Las demás fotos se cargan recién cuando
 //    el cliente empieza a deslizar (o pasa el mouse), para que la página no se ponga lenta.
 // La franja de arriba (arranca vacía y el texto entra desde la derecha) es solo CSS: ver "franja" en ix.css.
@@ -445,7 +445,14 @@ function franja(){
   st.textContent='html body section.section-banners-home[data-store="home-banner-promotional"]::before{content:"'+nuevo.replace(/"/g,'\\"')+'"!important}';
   d.head.appendChild(st);
 }
-function todo(){try{franja()}catch(e){}try{dicc()}catch(e){}try{lupa()}catch(e){}try{bucle()}catch(e){}try{lista()}catch(e){}}
+/* 7) Inicio (11/12): después de "Más vendidos" va "Diseñá tu mueble", después los combos y después "¿Qué ambiente querés renovar?" */
+function orden(){
+  var prev=q("section.js-section-products-featured");if(!prev)return;
+  ["section.dzh","section.cbh","section.ab"].forEach(function(s){
+    var e=q(s);if(!e)return;if(prev.nextElementSibling!==e)prev.insertAdjacentElement("afterend",e);prev=e;
+  });
+}
+function todo(){try{orden()}catch(e){}try{franja()}catch(e){}try{dicc()}catch(e){}try{lupa()}catch(e){}try{bucle()}catch(e){}try{lista()}catch(e){}}
 var arr=0;function arranque(){if(arr)return;arr=1;try{maquina()}catch(e){}}
 var k=0,iv=setInterval(function(){todo();if(q("input.js-search-input"))arranque();if(++k>30)clearInterval(iv)},500);
 if("MutationObserver"in window){var mo=0;new MutationObserver(function(){clearTimeout(mo);mo=setTimeout(function(){try{lista()}catch(e){}},300)}).observe(d.documentElement,{childList:true,subtree:true})}

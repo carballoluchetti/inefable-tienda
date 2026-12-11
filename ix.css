@@ -705,17 +705,15 @@ html body section.section-banners-home[data-store="home-banner-promotional"]::be
   .ixlu .btn{padding-left:6px;padding-right:6px}
 }
 
-/* Banners principales: el que está a la vista se agranda despacito; al deslizar, el que entra crece y el que sale se achica */
-.js-swiper-banners-promotional .swiper-slide,.js-swiper-banners-promotional-mobile .swiper-slide{transition:transform .6s ease,opacity .6s ease;transform:scale(.94);opacity:.8}
-.js-swiper-banners-promotional .swiper-slide-active,.js-swiper-banners-promotional-mobile .swiper-slide-active{transform:scale(1);opacity:1}
-.js-swiper-banners-promotional .textbanner-image,.js-swiper-banners-promotional-mobile .textbanner-image{overflow:hidden}
-.js-swiper-banners-promotional .swiper-slide-active img,.js-swiper-banners-promotional-mobile .swiper-slide-active img{animation:ixBnKb 6s ease-out both}
-@keyframes ixBnKb{from{transform:scale(1)}to{transform:scale(1.07)}}
+/* Banners principales: sin zoom (lo sacamos el 11/12 a pedido de Astor); solo quedan en bucle */
 @media(prefers-reduced-motion:reduce){
   html body section.section-banners-home[data-store="home-banner-promotional"]::before{animation:ixCinta 30s linear infinite!important}
-  .js-swiper-banners-promotional .swiper-slide,.js-swiper-banners-promotional-mobile .swiper-slide{transform:none;opacity:1}
-  .js-swiper-banners-promotional .swiper-slide-active img,.js-swiper-banners-promotional-mobile .swiper-slide-active img{animation:none}
 }
+/* Lista de productos con fotos deslizables: se apaga el cambio de foto al pasar el mouse que trae la tienda
+   (se mezclaba con nuestras fotos y quedaban dos a la mitad). La 2ª foto ya está en nuestra galería. */
+.item-image.ixg-on .item-image-secondary{opacity:0!important;visibility:hidden!important;transition:none!important}
+.item-image.ixg-on .item-image-featured.lazyloaded{opacity:1!important;transform:none!important}
+.item-image.ixg-on:hover img{transform:none!important}
 
 /* Lista de productos: fotos que se deslizan */
 .ixg{position:absolute;inset:0;z-index:3}
