@@ -35,7 +35,7 @@ html body section.section-banners-home[data-store="home-banner-promotional"]::be
 
 
 /* Lista de productos: fotos que se deslizan */
-.ixg{position:absolute;inset:0;z-index:3}
+.item-image>.ixg{position:absolute;inset:0;z-index:3}
 .ixg-t{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .ixg-t::-webkit-scrollbar{display:none}
 .ixg-s{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:block}
