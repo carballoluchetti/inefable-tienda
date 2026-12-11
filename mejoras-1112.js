@@ -14,14 +14,17 @@ function tk(n,p){try{window.ixTrack&&window.ixTrack(n,p||{})}catch(e){}}
 var INICIO=[[2,"mesa-ratona-elevable"],[4,"proyecto-juntos"],[7,"tres-funciones"],[8,"te-mudas"],
   [9,"expectativas"],[10,"es-funcional"],[11,"audios-clientes"],[12,"historias-comoda-6"],[13,"mudanza-8"]];
 
-// Inicio: etiqueta debajo de cada video (video o código del video viejo → producto). El nombre y los precios
-// se leen de la página del producto, así siempre están al día. "disena" = página Diseñá tu mueble (sin precio).
+// Inicio: etiqueta debajo de cada video (video o código del video viejo → qué mostrar). Elegido por Astor el 11/12/2026.
+// Un producto: nombre y precios se leen de su página, así siempre están al día.
+// "@todos" = Ver productos, "@living" = Ver línea Living, "@funciones" = botones de las 3 funciones de la tienda.
+var C34="combo-living-rack-34-mesa-ratona-elevable";
 var ETQ={
-  "7b2de4a0":"mesa-ratona-clasica","004acbd3":"rack-34","aabb0c15":"rack-nordico","c70cc690":"modulo-moderno-2-40",
-  "mesa-ratona-elevable":"mesa-ratona-elevable","proyecto-juntos":"rack-34","tres-funciones":"disena",
-  "te-mudas":"mesa-ratona-elevable","expectativas":"comoda-6-cajones-chico","es-funcional":"comoda-6-cajones-chico",
-  "audios-clientes":"comoda-9-cajones-mediano","historias-comoda-6":"comoda-6-cajones-chico","mudanza-8":"modulo-moderno-2-40"
+  "7b2de4a0":"@todos","004acbd3":"@living","aabb0c15":"@todos","c70cc690":"@todos",
+  "mesa-ratona-elevable":"mesa-ratona-elevable","proyecto-juntos":"rack-34","tres-funciones":"@funciones",
+  "te-mudas":C34,"expectativas":"comoda-9-cajones-mediano","es-funcional":"@todos",
+  "audios-clientes":"comoda-8-cajones-grande","historias-comoda-6":"comoda-6-cajones-grande","mudanza-8":C34
 };
+var LINK={"@todos":["Todos nuestros muebles","Ver productos","/productos/"],"@living":["Línea Living","Ver línea Living","/linea-living/"]};
 var PRE={};try{PRE=JSON.parse(sessionStorage.getItem("ixpre")||"{}")}catch(e){}
 function datos(slug,cb){
   if(PRE[slug])return cb(PRE[slug]);
@@ -38,18 +41,29 @@ function datos(slug,cb){
 }
 function etiqueta(p,clave){
   var slug=ETQ[clave];if(!slug||q(".ixv-et",p))return;
-  var e=d.createElement("div");e.className="ixv-et";e.setAttribute("role","link");e.tabIndex=0;
-  var url=slug==="disena"?"/disena-tu-mueble/":"/productos/"+slug+"/";
-  e.innerHTML=slug==="disena"?'<b class="ixv-en">Diseñá tu mueble</b><span class="ixv-ed">Elegí medidas y colores y miralo en 3D</span><span class="ixv-eb">Probalo</span>'
-    :'<b class="ixv-en">&nbsp;</b><span class="ixv-ep">&nbsp;</span><s class="ixv-el">&nbsp;</s><span class="ixv-eb">Ver producto</span>';
-  var media=q("video,iframe",p);media.parentNode.insertBefore(e,media.nextSibling);p.classList.add("ixv-con");
-  function ir(){tk("video_ver_producto",{producto:slug});location.href=url}
-  e.addEventListener("click",ir);e.addEventListener("keydown",function(k){if(k.key==="Enter")ir()});
-  if(slug!=="disena")datos(slug,function(x){
-    q(".ixv-en",e).textContent=x.n;
-    q(".ixv-ep",e).innerHTML=(x.desde?'<small>desde </small>':'')+x.ef+' <small>en efectivo</small>';
-    q(".ixv-el",e).textContent=x.li;
-  });
+  var e=d.createElement("div");e.className="ixv-et";
+  var media=q("video,iframe",p);
+  if(slug==="@funciones"){
+    e.classList.add("ixv-fn");
+    e.innerHTML='<b class="ixv-en">Probá nuestras funciones</b><span class="ixv-eb" data-f="amb">Armá tu ambiente en 3D</span><span class="ixv-eb" data-f="dis">Diseñá tu mueble</span><span class="ixv-eb" data-f="quiz">¿No sabés cuál elegir?</span>';
+    qa(".ixv-eb",e).forEach(function(b){b.setAttribute("role","button");b.tabIndex=0;function go(){
+      var f=b.getAttribute("data-f");tk("video_funcion",{funcion:f});
+      var t=f!=="dis"&&q('.ixt-b[data-t="'+f+'"]');if(t)t.click();else location.href=f==="quiz"?"/productos/":"/disena-tu-mueble/";
+    }b.addEventListener("click",go);b.addEventListener("keydown",function(k){if(k.key==="Enter")go()})});
+  }else{
+    var lk=LINK[slug],url=lk?lk[2]:"/productos/"+slug+"/";
+    e.setAttribute("role","link");e.tabIndex=0;
+    e.innerHTML=lk?'<b class="ixv-en">'+lk[0]+'</b><span class="ixv-eb">'+lk[1]+'</span>'
+      :'<b class="ixv-en">&nbsp;</b><span class="ixv-ep">&nbsp;</span><s class="ixv-el">&nbsp;</s><span class="ixv-eb">Ver producto</span>';
+    var ir=function(){tk("video_ver_producto",{producto:slug});location.href=url};
+    e.addEventListener("click",ir);e.addEventListener("keydown",function(k){if(k.key==="Enter")ir()});
+    if(!lk)datos(slug,function(x){
+      q(".ixv-en",e).textContent=x.n;
+      q(".ixv-ep",e).innerHTML=(x.desde?'<small>desde </small>':'')+x.ef+' <small>en efectivo</small>';
+      q(".ixv-el",e).textContent=x.li;
+    });
+  }
+  media.parentNode.insertBefore(e,media.nextSibling);p.classList.add("ixv-con");
 }
 
 // Producto (lo que va después de /productos/) → videos

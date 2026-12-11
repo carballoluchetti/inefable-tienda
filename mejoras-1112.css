@@ -41,3 +41,7 @@
 .ixv-eb{margin-top:8px;display:block;text-align:center;background:#1b1b1b;color:#fff;border-radius:8px;font-size:12px;font-weight:700;padding:7px 0}
 .ixv-et:hover .ixv-eb{background:#a67c52}
 @media(max-width:767px){.ixv-ep{font-size:14px}}
+.ixv-fn .ixv-eb{margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:7px 4px}
+.ixv-fn .ixv-eb:first-of-type{margin-top:8px}
+.ixv-fn{cursor:default}.ixv-fn:hover .ixv-eb{background:#1b1b1b}.ixv-fn .ixv-eb:hover{background:#a67c52!important}
+.ixv-eb{cursor:pointer}
