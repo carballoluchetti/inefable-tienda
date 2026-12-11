@@ -54,3 +54,8 @@ html body section.section-banners-home[data-store="home-banner-promotional"]::be
 .ixg-l{left:6px}.ixg-r{right:6px}
 @media(hover:hover){.ixg-a{display:block}.item-image:hover .ixg-a{opacity:1}}
 .ixg.ixg-1 .ixg-p{display:none}
+/* Compu (11/12): las fotos se mueven de a una entera (antes el desplazamiento nativo se trababa y quedaban dos fotos por la mitad) */
+.ixg.ixg-pc{overflow:hidden}
+.ixg.ixg-pc .ixg-t{overflow:visible;scroll-snap-type:none;transition:transform .35s ease;will-change:transform}
+.ixg.ixg-pc .ixg-s{scroll-snap-align:none}
+@media(prefers-reduced-motion:reduce){.ixg.ixg-pc .ixg-t{transition:none}}

@@ -1,6 +1,6 @@
 ;(function(){
 // Mejoras del 10/12/2026 (pedido de Astor):
-// 1) Inicio: bloque "inefable" estilo diccionario, debajo de los números (+5.000 muebles…).
+// 1) Inicio: bloque "inefable" estilo diccionario, abajo de todo (justo antes del pie de página). Desde el 11/12.
 // 2) Buscador: escribe y borra ejemplos solo (Cómodas, Racks, Paneles TV…); se frena cuando el cliente toca para escribir.
 // 3) Celular: el buscador deja de quedar fijo. Arriba de todo se ve; al bajar se esconde y queda una lupita al lado del carrito.
 // 4) Banners principales del inicio: en bucle (después del último vuelve al primero sin saltos). La animación va en ix.css.
@@ -15,12 +15,12 @@ function tk(n,p){try{window.ixTrack&&window.ixTrack(n,p||{})}catch(e){}}
 
 /* 1) Diccionario */
 function dicc(){
-  if(q(".ixdic"))return;var ks=q("section.ks");if(!ks)return;
+  if(q(".ixdic"))return;var ks=q("section.ks"),pie=q("footer");if(!ks||!pie)return;
   var s=d.createElement("section");s.className="ixdic";
   s.innerHTML='<div class="ixdic-in"><div class="ixdic-w">inefable</div><div class="ixdic-t"><i>adjetivo</i></div>'+
     '<p class="ixdic-d"><b>1.</b> Que no se puede explicar con palabras.</p>'+
     '<p class="ixdic-n">Así queremos que se sienta tu casa.</p></div>';
-  ks.insertAdjacentElement("afterend",s);
+  pie.parentNode.insertBefore(s,pie);
 }
 
 /* 2) Buscador que escribe solo */
@@ -108,7 +108,8 @@ function galeria(it){
   var t=q(".ixg-t",g),pts=q(".ixg-p",g),pedido=0;
   function slide(u){var s=d.createElement("a");s.className="ixg-s";s.href=a.href;s.setAttribute("tabindex","-1");if(u){var im=d.createElement("img");im.loading="lazy";im.alt="";im.src=u;s.appendChild(im);s.classList.add("ixg-f")}return s}
   function puntos(){var n=t.children.length;pts.innerHTML=n>1?new Array(n+1).join("<i></i>"):"";g.classList.toggle("ixg-1",n<2);marcar()}
-  function idx(){return Math.round(t.scrollLeft/Math.max(1,t.clientWidth))}
+  var pc=window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches,cur=0;if(pc)g.classList.add("ixg-pc");
+  function idx(){return pc?cur:Math.round(t.scrollLeft/Math.max(1,t.clientWidth))}
   function marcar(){var i=idx();qa("i",pts).forEach(function(p,k){p.classList.toggle("on",k===i)})}
   urls.forEach(function(u){t.appendChild(slide(u))});puntos();
   function mas(){
@@ -122,7 +123,24 @@ function galeria(it){
   var mov=0;
   t.addEventListener("scroll",function(){marcar();if(!mov){mov=1;tk("lista_fotos_deslizar")}mas()},{passive:true});
   g.addEventListener("touchstart",mas,{passive:true});g.addEventListener("mouseenter",mas);
-  function ir(k){t.scrollTo({left:Math.max(0,idx()+k)*t.clientWidth,behavior:"smooth"})}
+  function ir(k){
+    var n=t.children.length,i=Math.max(0,Math.min(n-1,idx()+k));
+    if(!pc)return t.scrollTo({left:i*t.clientWidth,behavior:"smooth"});
+    if(i===cur)return;cur=i;t.style.transform="translateX("+(-100*i)+"%)";marcar();if(!mov){mov=1;tk("lista_fotos_deslizar")}
+  }
+  if(pc){
+    var ult=0;
+    g.addEventListener("wheel",function(e){
+      if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)||Math.abs(e.deltaX)<6)return;
+      e.preventDefault();var ah=Date.now();if(ah-ult<450)return;ult=ah;mas();ir(e.deltaX>0?1:-1);
+    },{passive:false});
+    var x0=null,arr=0;
+    g.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"&&e.button===0){x0=e.clientX;arr=0}});
+    g.addEventListener("pointermove",function(e){if(x0!==null&&Math.abs(e.clientX-x0)>8)arr=1});
+    g.addEventListener("pointerup",function(e){if(x0===null)return;var dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){mas();ir(dx<0?1:-1)}});
+    g.addEventListener("click",function(e){if(arr){e.preventDefault();e.stopPropagation();arr=0}},true);
+    g.addEventListener("dragstart",function(e){e.preventDefault()});
+  }
   q(".ixg-l",g).addEventListener("click",function(e){e.preventDefault();e.stopPropagation();ir(-1)});
   q(".ixg-r",g).addEventListener("click",function(e){e.preventDefault();e.stopPropagation();mas();ir(1)});
   box.appendChild(g);box.classList.add("ixg-on");
@@ -132,7 +150,19 @@ function lista(){
   qa(".js-item-product").forEach(galeria);
 }
 
-function todo(){try{dicc()}catch(e){}try{lupa()}catch(e){}try{bucle()}catch(e){}try{lista()}catch(e){}}
+/* 6) Franja: más espacio entre los textos (11/12). El texto lo pone el panel; acá solo se agranda el espacio alrededor
+   de cada separador (★ o •), así si cambia el texto en el panel la separación sigue igual. */
+function franja(){
+  if(q("#ixfr"))return;var sec=q('section.section-banners-home[data-store="home-banner-promotional"]');if(!sec)return;
+  var c=getComputedStyle(sec,"::before").content;if(!c||c==="none"||c.length<3)return;
+  var txt=c.slice(1,-1).replace(/\\"/g,'"');
+  var sp=new Array(9).join(" "),nuevo=txt.replace(/\s*([★•])\s*/g,sp+"$1"+sp);
+  if(nuevo===txt)return;
+  var st=d.createElement("style");st.id="ixfr";
+  st.textContent='html body section.section-banners-home[data-store="home-banner-promotional"]::before{content:"'+nuevo.replace(/"/g,'\\"')+'"!important}';
+  d.head.appendChild(st);
+}
+function todo(){try{franja()}catch(e){}try{dicc()}catch(e){}try{lupa()}catch(e){}try{bucle()}catch(e){}try{lista()}catch(e){}}
 var arr=0;function arranque(){if(arr)return;arr=1;try{maquina()}catch(e){}}
 var k=0,iv=setInterval(function(){todo();if(q("input.js-search-input"))arranque();if(++k>30)clearInterval(iv)},500);
 if("MutationObserver"in window){var mo=0;new MutationObserver(function(){clearTimeout(mo);mo=setTimeout(function(){try{lista()}catch(e){}},300)}).observe(d.documentElement,{childList:true,subtree:true})}
