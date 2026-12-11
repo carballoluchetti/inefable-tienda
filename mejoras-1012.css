@@ -12,13 +12,12 @@ html body section.section-banners-home[data-store="home-banner-promotional"]::be
 /* Diccionario */
 .ixdic{padding:34px 16px 30px}
 .ixdic-in{max-width:620px;margin:0 auto;background:#f6ede4;border-radius:14px;padding:30px 30px 26px;color:#1b1b1b;position:relative}
-.ixdic-in:before{content:"";position:absolute;left:30px;right:30px;top:86px;border-top:1px solid rgba(27,27,27,.18)}
 .ixdic-w{font-family:Georgia,"Times New Roman",serif;font-size:44px;line-height:1;font-weight:700;letter-spacing:-.01em}
-.ixdic-t{font-family:Georgia,"Times New Roman",serif;font-size:15px;color:#6b5a48;margin:8px 0 22px}
+.ixdic-t{font-family:Georgia,"Times New Roman",serif;font-size:15px;color:#6b5a48;margin:8px 0 20px;padding-bottom:14px;border-bottom:1px solid rgba(27,27,27,.18)}
 .ixdic-d{font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.45;margin:0 0 14px}
 .ixdic-d b{font-family:inherit;margin-right:6px}
 .ixdic-n{font-size:14px;color:#6b5a48;margin:0;font-style:italic}
-@media(min-width:768px){.ixdic{padding:48px 16px 44px}.ixdic-w{font-size:56px}.ixdic-in:before{top:98px}}
+@media(min-width:768px){.ixdic{padding:48px 16px 44px}.ixdic-w{font-size:56px}}
 
 /* Celular: el buscador se esconde al bajar y queda la lupita */
 .ixlu{display:none}
