@@ -511,7 +511,7 @@ function etiqueta(p,clave){
   var media=q("video,iframe",p);
   if(slug==="@funciones"){
     e.classList.add("ixv-fn");
-    e.innerHTML='<b class="ixv-en">Probá nuestras funciones</b><span class="ixv-eb" data-f="amb">Armá tu ambiente en 3D</span><span class="ixv-eb" data-f="dis">Diseñá tu mueble</span><span class="ixv-eb" data-f="quiz">¿No sabés cuál elegir?</span>';
+    e.innerHTML='<b class="ixv-en">Nuestras funciones</b><span class="ixv-eb" data-f="amb">Armá tu ambiente</span><span class="ixv-eb" data-f="dis">Diseñá tu mueble</span><span class="ixv-eb" data-f="quiz">Ayudame a elegir</span>';
     qa(".ixv-eb",e).forEach(function(b){b.setAttribute("role","button");b.tabIndex=0;function go(){
       var f=b.getAttribute("data-f");tk("video_funcion",{funcion:f});
       var t=f!=="dis"&&q('.ixt-b[data-t="'+f+'"]');if(t)t.click();else location.href=f==="quiz"?"/productos/":"/disena-tu-mueble/";
