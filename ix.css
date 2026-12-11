@@ -754,3 +754,8 @@ html body section.section-banners-home[data-store="home-banner-promotional"]::be
 .ixv-pan{right:12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'/%3E%3C/svg%3E")}
 .ixv-t img{object-fit:cover;width:100%;height:100%}
 .ixv-t::after{content:"";position:absolute;inset:0;margin:auto;width:26px;height:26px;border-radius:50%;background:rgba(27,27,27,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='white'/%3E%3C/svg%3E") no-repeat center/16px}
+/* Producto: sección "Miralo en video" debajo de la descripción */
+.ixv-fila{display:flex;gap:12px;flex-wrap:wrap}
+.ixv-it{position:relative;width:calc(50% - 6px);max-width:260px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#f6ede4}
+.ixv-it:only-child{width:62%}
+.ixv-it .ixv-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
