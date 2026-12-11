@@ -63,7 +63,7 @@ function etiqueta(p,clave){
     e.addEventListener("click",ir);e.addEventListener("keydown",function(k){if(k.key==="Enter")ir()});
     if(!lk)datos(slug,function(x){
       q(".ixv-en",e).textContent=x.n;
-      q(".ixv-ep",e).innerHTML=(x.desde?'<small>desde </small>':'')+x.ef+' <small>en efectivo</small>';
+      q(".ixv-ep",e).innerHTML=(x.desde?'<small>desde </small>':'')+x.ef+'<small class="ixv-ee"> en efectivo</small>';
       q(".ixv-el",e).textContent=x.li;
     });
   }
