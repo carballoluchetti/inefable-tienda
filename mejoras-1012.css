@@ -1,7 +1,7 @@
 /* ===== Mejoras 10/12/2026 (ver mejoras-1012.js) ===== */
 /* Franja de arriba: arranca vacía, el texto entra desde la derecha y después sigue la cinta de siempre (inefCinta, 30 s).
-   La entrada dura lo que tarda la cinta en recorrer el ancho de la pantalla (~75 px por segundo), así no cambia de velocidad. */
-@keyframes ixCintaIn{from{transform:translateX(100vw)}to{transform:translateX(0)}}
+   El color de la franja está desde el principio (se agranda el espacio a la izquierda del texto). La entrada dura lo que tarda la cinta en recorrer el ancho de la pantalla (~75 px por segundo), así no cambia de velocidad. */
+@keyframes ixCintaIn{from{padding-left:100vw}to{padding-left:0}}
 html body section.section-banners-home[data-store="home-banner-promotional"]::before{animation:ixCintaIn 5s linear both,inefCinta 30s linear 5s infinite!important}
 @media(min-width:480px){html body section.section-banners-home[data-store="home-banner-promotional"]::before{animation:ixCintaIn 8.5s linear both,inefCinta 30s linear 8.5s infinite!important}}
 @media(min-width:768px){html body section.section-banners-home[data-store="home-banner-promotional"]::before{animation:ixCintaIn 13s linear both,inefCinta 30s linear 13s infinite!important}}
