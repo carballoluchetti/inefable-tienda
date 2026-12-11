@@ -25,7 +25,7 @@ var ETQ={
   "audios-clientes":"comoda-8-cajones-grande","historias-comoda-6":"comoda-6-cajones-grande","mudanza-8":C34
 };
 var LINK={"@todos":["Todos nuestros muebles","Ver productos","/productos/"],"@living":["Línea Living","Ver línea Living","/linea-living/"]};
-var PRE={};try{PRE=JSON.parse(sessionStorage.getItem("ixpre")||"{}")}catch(e){}
+var PRE={};try{PRE=JSON.parse(sessionStorage.getItem("ixpre2")||"{}")}catch(e){}
 function datos(slug,cb){
   if(PRE[slug])return cb(PRE[slug]);
   fetch("/productos/"+slug+"/",{credentials:"same-origin"}).then(function(r){return r.text()}).then(function(h){
@@ -33,9 +33,13 @@ function datos(slug,cb){
     var vs=JSON.parse(el.getAttribute("data-variants")).filter(function(v){return v.price_number>0});if(!vs.length)return;
     var m=vs.reduce(function(a,b){return b.price_number<a.price_number?b:a});
     var lis="$"+Math.round(m.price_number).toLocaleString("es-AR");
-    var ef=(m.price_with_payment_discount_short||"").replace(/,00$/,"");
+    // Efectivo = el precio con descuento que da la tienda. En los combos se resta el ahorro por combo ($30.000),
+    // igual que en la página del combo.
+    var efn=Math.round(parseFloat(String(m.price_with_payment_discount_short||"").replace(/[^\d,]/g,"").replace(",","."))||m.price_number*.75);
+    if(/^combo-/.test(slug))efn-=30000;
+    var ef="$"+efn.toLocaleString("es-AR");
     var dist=vs.some(function(v){return v.price_number!==m.price_number});
-    PRE[slug]={n:h1.textContent.trim(),ef:ef,li:lis,desde:dist};try{sessionStorage.setItem("ixpre",JSON.stringify(PRE))}catch(e){}
+    PRE[slug]={n:h1.textContent.trim(),ef:ef,li:lis,desde:dist};try{sessionStorage.setItem("ixpre2",JSON.stringify(PRE))}catch(e){}
     cb(PRE[slug]);
   }).catch(function(){});
 }
