@@ -395,15 +395,9 @@ function galeria(it){
   function idx(){return pc?cur:Math.round(t.scrollLeft/Math.max(1,t.clientWidth))}
   function marcar(){var i=idx();qa("i",pts).forEach(function(p,k){p.classList.toggle("on",k===i)})}
   urls.forEach(function(u){t.appendChild(slide(u))});puntos();
-  // Compu: la 1ª foto también va dentro de la galería (tapa lo que haga la tienda abajo al pasar el mouse),
-  // y el recuadro nunca se corre de lugar (antes el navegador lo desplazaba al hacer clic y quedaban dos fotos por la mitad).
-  if(pc){
-    g.addEventListener("scroll",function(){if(g.scrollLeft)g.scrollLeft=0});
-    var lleno=0;g.addEventListener("mouseenter",function(){
-      if(lleno)return;lleno=1;var u0=url640(f),s0=t.children[0];
-      if(u0&&s0&&!s0.firstChild){var im=d.createElement("img");im.alt="";im.src=u0;s0.appendChild(im);s0.classList.add("ixg-f")}
-    });
-  }
+  // Compu: el recuadro nunca se corre de lugar (antes el navegador lo desplazaba al hacer clic y quedaban dos fotos por la mitad).
+  // La 1ª foto queda transparente: así se sigue viendo el cambio de foto de la tienda al pasar el mouse.
+  if(pc)g.addEventListener("scroll",function(){if(g.scrollLeft)g.scrollLeft=0});
   function mas(){
     if(pedido)return;pedido=1;
     fotosDe(a.href,function(l){

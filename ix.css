@@ -709,10 +709,6 @@ html body section.section-banners-home[data-store="home-banner-promotional"]::be
 @media(prefers-reduced-motion:reduce){
   html body section.section-banners-home[data-store="home-banner-promotional"]::before{animation:ixCinta 30s linear infinite!important}
 }
-/* Lista de productos con fotos deslizables: se apaga el cambio de foto al pasar el mouse que trae la tienda
-   (se mezclaba con nuestras fotos y quedaban dos a la mitad). La 2ª foto ya está en nuestra galería. */
-.item-image.ixg-on .item-image-secondary{opacity:0!important;visibility:hidden!important;transition:none!important}
-.item-image.ixg-on .item-image-featured.lazyloaded{opacity:1!important}
 
 
 /* Lista de productos: fotos que se deslizan */
