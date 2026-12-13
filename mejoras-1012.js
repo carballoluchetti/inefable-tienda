@@ -172,7 +172,7 @@ function franja(){
 /* 7) Inicio (11/12): después de "Más vendidos" va "Diseñá tu mueble", después los combos y después "¿Qué ambiente querés renovar?" */
 function orden(){
   var prev=q("section.js-section-products-featured");if(!prev)return;
-  ["section.dzh","section.cbh","section.ab"].forEach(function(s){
+  ['[data-store="home-banner-news"]','[data-store="home-institutional-message"]',"section.dzh","section.cbh","section.ab"].forEach(function(s){
     var e=q(s);if(!e)return;if(prev.nextElementSibling!==e)prev.insertAdjacentElement("afterend",e);prev=e;
   });
 }
