@@ -1,0 +1,6 @@
+
+/* 14/12/2026: ver mejoras-1512.js */
+@media(min-width:1200px){[data-store="home-banner-news"] .js-banner-container.container{max-width:1280px!important}}
+.wa-fl{transition:bottom .35s ease,transform .2s,opacity .2s}.wa-fl.wa-tapa{opacity:0!important;pointer-events:none}
+.om{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:520px;margin:0 0 18px;padding:11px 12px;border:1.5px solid #e6dfd6;border-radius:12px;background:#fff;font:500 13.5px/1.35 Manrope,sans-serif;color:#6f655b;text-align:left;cursor:pointer}
+.om b{font-weight:800;color:#1d1915}.om i{font-style:normal;font-size:20px;line-height:1;color:#1d1915}
