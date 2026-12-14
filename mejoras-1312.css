@@ -39,3 +39,12 @@
 [data-store="home-products-featured"] .product-installments[data-c]{white-space:normal}
 /* Diseñá tu mueble: más corto */
 @media(max-width:767px){.dzh{padding-top:20px;padding-bottom:20px}.dzh p{margin-bottom:14px}}
+/* listas: combos */
+.nl-ah{font:700 12px/1.3 Manrope,sans-serif;color:#1f7a46;margin:0 0 6px}
+.nl-hab .js-product-table .js-item-product:has(a[href*="/productos/combo-"]),.nl-hab .js-product-table .js-item-product:has(a[href*="/productos/par-de-mesas"]){order:1}
+.nl-cats{display:flex;gap:8px;overflow-x:auto;margin:12px -15px 10px;padding:0 15px 4px;scrollbar-width:none}.nl-cats::-webkit-scrollbar{display:none}
+.nl-cats a{flex:none;padding:9px 15px;border-radius:999px;background:#1d1915;color:#fff!important;font:700 13.5px/1.2 Manrope,sans-serif;text-decoration:none!important}
+@media(min-width:768px){.nl-cats{flex-wrap:wrap;margin:14px 0 12px;padding:0}}
+/* ficha: qué no viene incluido */
+.nf-no{font:600 13.5px/1.4 Manrope,sans-serif;color:#1d1915;background:#f3e9dd;border-radius:10px;padding:9px 12px;margin:4px 0 14px;max-width:520px}
+@media(max-width:767px){.nl-cats+.dz-pills{display:flex;flex-wrap:nowrap;overflow-x:auto;margin-left:-15px;margin-right:-15px;padding:0 15px;scrollbar-width:none}.nl-cats+.dz-pills::-webkit-scrollbar{display:none}.nl-cats+.dz-pills .dz-pill{flex:none;margin-top:0}}

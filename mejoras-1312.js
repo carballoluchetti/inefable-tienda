@@ -162,7 +162,37 @@ function cuotas(){
     n.insertAdjacentText("afterend"," cuotas de ");
   });
 }
+/* ---------- 4) listas: combos con el ahorro ya restado (igual que en su página) ---------- */
+function precioCombos(){
+  qa(".js-item-product").forEach(function(c){
+    var a=q('a[href*="/productos/"]',c),h=slug(a&&a.getAttribute("href"));if(!/^(combo-|par-de-mesas)/.test(h))return;
+    var p=q(".js-payment-discount-price-product",c);if(!p||p.getAttribute("data-nc"))return;
+    var r=(+p.getAttribute("data-priceraw-without-shipping")||0)/100||num(p.textContent),par=/^par-/.test(h),ah=par?15000:30000;if(r<=ah)return;
+    p.setAttribute("data-nc",1);p.textContent=pl(r-ah)+" ";
+    var t=d.createElement("div");t.className="nl-ah";t.textContent="Ya con "+pl(ah)+" de ahorro"+(par?"":" por combo");
+    var b=p.closest(".js-payment-discount-price-product-container")||p;b.parentNode.insertBefore(t,b.nextSibling);
+  });
+}
+/* ---------- 5) Línea Habitación: los combos van al final y hay botones por tipo de mueble ---------- */
+var CATS=[["Cómodas","comodas"],["Mesas de luz","mesas-de-luz"],["Camas","camas-box"],["Placards","placard"],["Botineros","botineros"],["Chifoniers","chifonier"],["Combos","combos-1muao"]];
+function habitacion(){
+  if(!/^\/linea-habitacion\//.test(location.pathname))return;
+  // si el cliente elige un orden (precio, más vendidos…), se respeta el suyo
+  d.body.classList.toggle("nl-hab",!/[?&]sort_by=(?!user)/.test(location.search));
+  if(location.pathname!=="/linea-habitacion/")return;
+  var h=q(".page-header h1")||q("h1"),v=q(".nl-cats");if(!h)return;
+  if(v){if(h.nextElementSibling!==v)h.insertAdjacentElement("afterend",v);return}
+  var n=d.createElement("nav");n.className="nl-cats";n.setAttribute("aria-label","Tipos de mueble");
+  n.innerHTML=CATS.map(function(c){return'<a href="/linea-habitacion/'+c[1]+'/">'+c[0]+"</a>"}).join("");h.insertAdjacentElement("afterend",n);
+}
+/* ---------- 6) ficha: qué no viene incluido (en las fotos se ven) ---------- */
+function incluye(){
+  var h=slug(location.pathname),f=q(".js-product-form");if(!f||q(".nf-no"))return;
+  var t=/^mesa-(redonda|king|brooklyn)/.test(h)?"Las sillas no están incluidas.":/^(cama-|combo-dormitorio-cama)/.test(h)?"El colchón no está incluido.":"";if(!t)return;
+  var p=d.createElement("p");p.className="nf-no";p.textContent=t;f.parentNode.insertBefore(p,f);
+}
 function todo(){
+  try{precioCombos()}catch(e){}try{habitacion()}catch(e){}try{incluye()}catch(e){}
   try{ficha()}catch(e){}try{cabeza()}catch(e){}try{cuotas()}catch(e){}
   var u=null;carritos().forEach(function(r){try{var x=pintar(r);if(x&&!r.classList.contains("js-ajax-cart-panel"))u=x}catch(e){r.classList.remove("nc-on")}});
   window.__ixTot=u;
