@@ -1,0 +1,11 @@
+
+.ad{font-family:Manrope,sans-serif;color:#1d1915;margin:2px 0 18px;max-width:520px}
+.ad-h{font-size:14px;font-weight:800;margin:0 0 8px}.ad-h span{font-weight:500;font-size:12.5px;color:#6f655b;margin-left:4px}
+.ad-o{display:flex;align-items:center;gap:11px;border:1.5px solid #e6dfd6;border-radius:12px;padding:11px 12px;margin:0 0 8px;cursor:pointer;background:#fff}
+.ad-o.on{border-color:#1d1915;background:#faf6f0}
+.ad-o input{width:20px;height:20px;margin:0;flex:none;accent-color:#1d1915}
+.ad-o span{flex:1;min-width:0}.ad-o b{display:block;font-size:14px;font-weight:700;line-height:1.3}.ad-o small{display:block;font-size:12px;font-weight:500;color:#6f655b;margin-top:1px}
+.ad-o em{font-style:normal;font-size:14px;font-weight:800;white-space:nowrap;text-align:right}
+.ad-n{font-size:12.5px;line-height:1.45;color:#6f655b;margin:0}.ad-n b{color:#1d1915}
+.ad-it .ief,.ad-it .js-cart-item-subtotal{display:none!important}.ad-p{display:block;text-align:right;padding-right:16px;font:700 15px Manrope,sans-serif;color:#1d1915}.ad-p i{font-style:normal}
+.ad-p .ad-tj,.nc-tjt .ad-p .ad-ef{display:none}.nc-tjt .ad-p .ad-tj{display:inline}

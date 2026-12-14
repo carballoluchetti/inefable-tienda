@@ -734,21 +734,23 @@ function opciones(r){
   });
 }
 function datos(r){
-  var it=qa(".js-cart-item",r),jul=0,liv=0,aho=0,n=0,lin=[];if(!it.length)return null;
+  var it=qa(".js-cart-item",r),jul=0,liv=0,aho=0,n=0,lin=[],ads=[];if(!it.length)return null;
   it.forEach(function(x){
     var a=q('a[href*="/productos/"]',x),h=slug(a&&a.getAttribute("href")),nm=((q(".cart-item-name",x)||{}).textContent||"").replace(/\s+/g," ").trim(),c=parseInt((q(".js-cart-quantity-input",x)||{}).value,10)||1;
     if(/^Ahorro por/i.test(nm)){var m=nm.match(/\$\s?([\d.]+)/);aho+=(m?num(m[1]):/mesas de luz/i.test(nm)?15000:30000)*c;return}
     lin.push("• "+(c>1?c+" x ":"")+nm);
-    if(/instalaci/i.test(nm))return;
+    var ad=/^instalaci/i.test(nm)?["Instalación",40000]:/^soporte fijo/i.test(nm)?["Soporte para TV",20000]:null;if(ad){ads.push([ad[0],ad[1]*c,/recibir/.test(x.textContent.replace(/\(se abona[^)]*\)/,""))?0:num((q(".js-cart-item-subtotal",x)||{}).textContent)]);return}
     var u=unidades(h)*c;n+=u;if(esLiving(h))liv+=u;else jul+=u;
   });
   var lista=num((q(".js-cart-total",r)||{}).textContent),p=q(".js-payment-discount-price-cart",r),ef=num((p||{}).textContent);
   if(!n||!lista||!ef||ef>lista)return null;
   if(n<2)aho=0;
+  // adicionales: en efectivo se pagan al recibir; con tarjeta van a precio de lista, en las cuotas
+  var rt=ef/lista,ae=0,al=0;ads=ads.map(function(a){var L=a[2]||a[1]/.75,E=a[2]?a[2]*rt:a[1];if(!a[2]){ef+=E;lista+=L}ae+=E;al+=L;return[a[0],E,L]});
   // en /comprar el precio en efectivo ya viene con el ahorro del combo restado
   if(p.getAttribute("data-ixs")===p.textContent)ef+=aho;
   var D=window.__ixD,sl=liv&&!jul;
-  return{ef:ef-aho,bruto:ef,lista:lista,aho:aho,sena:senaDe(jul,liv),lin:lin,env:envio(r),pct:Math.round((1-ef/lista)*100),
+  return{ef:ef-aho,bruto:ef-ae,lista:lista,mlista:lista-al,aho:aho,ads:ads,sena:senaDe(jul,liv),lin:lin,env:envio(r),pct:Math.round((1-ef/lista)*100),
     nom:((q(".js-payment-discount-name-cart",r)||{}).textContent||"").trim()||"Efectivo – 25% OFF",
     dias:sl?"5 a 7 días":"8 a 10 días hábiles",f1:D?D.za(sl?D.gt(5):D.At(8)):"",f2:D?D.za(sl?D.gt(7):D.At(10)):""};
 }
@@ -767,18 +769,18 @@ function pintar(r){
   r.classList.add("nc-on");r.classList.toggle("nc-tjt",pago==="tj");a.style.display=z.style.display="";n.style.display=pago==="ef"?"":"none";
   var calc=qa(".js-shipping-calculator-spinner",r).some(function(x){return x.offsetHeight>0}),ev=t.env,
     falta=calc?"Calculando…":'<a href="#" class="nc-cp">Poné tu código postal</a>',
-    et=!ev?falta:ev.ret?"Gratis (retiro)":ev.v===null?"A coordinar":pl(ev.v),v=ev&&ev.v||0;
+    et=!ev?falta:ev.ret?"Gratis (retiro)":ev.v===null?"A coordinar":pl(ev.v),v=ev&&ev.v||0,fad=function(i){return t.ads.map(function(x){return fila(x[0],pl(x[i]))}).join("")};
   var f=JSON.stringify([pago,t,calc]);
   if(a.getAttribute("data-f")!==f){
     a.setAttribute("data-f",f);
     var h='<div class="nc-s"><button type="button" data-g="ef"'+(pago==="ef"?' class="on"':"")+"><b>Efectivo</b>"+t.pct+'% OFF · seña hoy</button><button type="button" data-g="tj"'+(pago==="tj"?' class="on"':"")+"><b>Tarjeta</b>Online en 3 cuotas</button></div>";
     if(pago==="ef"){
-      h+=fila("Muebles",pl(t.bruto))+(t.aho?fila("Ahorro por combo","−"+pl(t.aho),"nc-ah"):"")+fila("Envío",et)+fila("Total en efectivo",pl(t.ef+v),"nc-t")+
+      h+=fila("Muebles",pl(t.bruto))+(t.aho?fila("Ahorro por combo","−"+pl(t.aho),"nc-ah"):"")+fad(1)+fila("Envío",et)+fila("Total en efectivo",pl(t.ef+v),"nc-t")+
       '<div class="nc-h"><div class="nc-h1"><span>Hoy pagás solo la seña</span><b>'+pl(t.sena)+"</b></div><p>Por transferencia. Al terminar la compra te mostramos los datos para transferir.</p>"+
       '<div class="nc-h2"><span>'+(ev&&ev.ret?"Restaría abonar en efectivo al retirar:":"Restaría abonar en efectivo en la entrega:")+"</span>"+(ev?"<b>"+pl(t.ef+v-t.sena)+"</b>":falta)+"</div>"+
       (ev&&ev.v===null?"<p>Sin el envío: te confirmamos el valor por WhatsApp.</p>":"")+"</div>";
     }else{
-      h+=fila("Muebles",pl(t.lista))+fila("Envío<small>Se abona en efectivo en la entrega</small>",et)+fila("Total con tarjeta",pl(t.lista),"nc-t")+fila("En 3 cuotas de","<b>"+pl(t.lista/3)+"</b>")+
+      h+=fila("Muebles",pl(t.mlista))+fad(2)+fila("Envío<small>Se abona en efectivo en la entrega</small>",et)+fila("Total con tarjeta",pl(t.lista),"nc-t")+fila("En 3 cuotas de","<b>"+pl(t.lista/3)+"</b>")+
       '<p class="nc-n">Pagando en efectivo te sale <b>'+pl(t.ef)+"</b> (ahorrás "+pl(t.lista-t.ef)+").</p>";
     }
     a.innerHTML=h;
@@ -854,5 +856,71 @@ function todo(){
   var u=null;carritos().forEach(function(r){try{var x=pintar(r);if(x&&!r.classList.contains("js-ajax-cart-panel"))u=x}catch(e){r.classList.remove("nc-on")}});
   window.__ixTot=u;
 }
+todo();setInterval(todo,400);
+})();
+;(function(){
+// Ficha: instalación y soporte para TV junto a "Elegí cómo lo querés" (14/12/2026, aprobado por Astor). En la ficha no se muestran los valores con tarjeta.
+// Muebles para TV de más de 65": no se ofrece el soporte (ni en la ficha, ni en el carrito, ni en las preguntas).
+if(window.__ixad)return;window.__ixad=1;
+var d=document,GRANDE=/^(modulo-moderno-2-40|modulo-inferior-vigilante|rack-moderno|rack-vigilante)$/,X=[
+ {k:"ins",id:"381282471",v:"1639824252",n:"Instalación a domicilio",t:"Instalación en la pared",s:"El día de la entrega",p:40000},
+ {k:"sop",id:"381282528",v:"1639824493",n:"Soporte fijo",t:"Soporte fijo para TV",s:'Para TV de hasta 65"',p:20000}];
+function q(s,r){return(r||d).querySelector(s)}
+function qa(s,r){return[].slice.call((r||d).querySelectorAll(s))}
+function pl(n){return"$"+Math.round(n).toLocaleString("es-AR")}
+function slug(u){return(String(u||"").match(/\/productos\/([^\/?#]+)/)||[])[1]||""}
+function nom(i){return((q(".cart-item-name",i)||{}).textContent||"").trim()}
+function enCarrito(x){return qa(".js-cart-item").some(function(i){return nom(i).indexOf(x.n)===0})}
+function llevaSoporte(h){return/^(rack-|panel-|modulo-|combo-living-rack)/.test(h)&&!GRANDE.test(h)}
+var sel={};
+function armar(){
+  var f=q("#product_form"),h=slug(location.pathname),vr=f&&q(".js-product-variants",f);
+  if(!f||!vr||!/^(rack-|panel-|modulo-|estante-flotante|combo-living-rack)/.test(h))return;
+  var op=qa("select",vr).filter(function(s){return qa("option",s).some(function(o){return/^Flotante/i.test(o.textContent.trim())})})[0];
+  var cuelga=/^(panel-|estante-)/.test(h)||!!op&&/^Flotante/i.test(((op.options[op.selectedIndex]||{}).textContent||"").trim());
+  var ver={ins:cuelga,sop:llevaSoporte(h)},b=q(".ad");
+  if(!b){
+    b=d.createElement("div");b.className="ad";
+    b.innerHTML='<p class="ad-h">¿Le sumás algo? <span>Opcional</span></p>'+X.map(function(x){return'<label class="ad-o" data-k="'+x.k+'"><input type="checkbox"><span><b>'+x.t+"</b><small>"+x.s+"</small></span><em>+"+pl(x.p)+"<small>en efectivo</small></em></label>"}).join("")+
+      '<p class="ad-n"><b>En efectivo con seña:</b> lo pagás cuando recibís el mueble. <b>Con tarjeta:</b> se suma a las 3 cuotas.</p>';
+    vr.insertAdjacentElement("afterend",b);
+    b.addEventListener("change",function(e){var l=e.target.closest(".ad-o");if(l){sel[l.getAttribute("data-k")]=e.target.checked;armar()}});
+  }
+  qa(".ad-o",b).forEach(function(l){var k=l.getAttribute("data-k"),i=q("input",l);if(!ver[k])sel[k]=false;l.style.display=ver[k]?"":"none";i.checked=!!sel[k];l.classList.toggle("on",!!sel[k])});
+  b.style.display=ver.ins||ver.sop?"":"none";
+}
+function preguntas(){
+  var h=slug(location.pathname);if(!h)return;
+  qa("details").forEach(function(x){
+    if(x.getAttribute("data-ad"))return;var s=q("summary",x),t=s?s.textContent:"",r=s&&s.nextElementSibling;if(!r)return;
+    if(/Hacen la instalación/.test(t)){x.setAttribute("data-ad",1);r.textContent="Sí, lo instalamos cuando te entregamos el mueble: "+pl(40000)+" en efectivo al recibir. Si pagás con tarjeta, se suma a las 3 cuotas. Lo tildás antes de agregar el mueble al carrito."}
+    else if(/soporte de la TV/.test(t)){x.setAttribute("data-ad",1);r.textContent=llevaSoporte(h)?'No viene incluido, pero podés sumar un soporte fijo para TV de hasta 65": '+pl(20000)+" en efectivo al recibir. Si pagás con tarjeta, se suma a las 3 cuotas.":"No, el soporte de la TV no está incluido."}
+  });
+}
+function carrito(){
+  var hs=qa(".js-cart-item").map(function(i){var a=q('a[href*="/productos/"]',i);return slug(a&&a.getAttribute("href"))}),sop=hs.some(llevaSoporte);
+  qa(".js-cart-item").forEach(function(i){
+    var x=X.filter(function(x){return nom(i).indexOf(x.n)===0})[0];if(!x)return;i.classList.add("ad-it");
+    var c=parseInt((q(".js-cart-quantity-input",i)||{}).value,10)||1,p=q(".ad-p",i);if(!p){p=d.createElement("span");p.className="ad-p";(q(".js-cart-item-subtotal",i)||q(".cart-item-name",i)).insertAdjacentElement("afterend",p)}
+    if(p.getAttribute("data-c")!=c){p.setAttribute("data-c",c);p.innerHTML='<i class="ad-ef">'+pl(x.p*c)+' en efectivo</i><i class="ad-tj">'+pl(x.p*c/.75)+"</i>"}
+    var nn=q(".cart-item-name",i),tx=[].slice.call(nn.childNodes).concat(qa("*",nn).reduce(function(a,e){return a.concat([].slice.call(e.childNodes))},[]));
+    tx.forEach(function(n){if(n.nodeType===3&&/\(se abona/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/\s*\(se abona[^)]*\)/,"")});
+  });
+  qa(".ckx-o").forEach(function(o){
+    var i=q("input",o),x=X.filter(function(x){return x.id===i.getAttribute("data-x")})[0];if(!x)return;
+    if(x.k==="sop")o.style.display=sop||i.checked?"":"none";
+    var m=q("em i",o),t="en efectivo · "+pl(x.p/.75)+" con tarjeta";if(m&&m.textContent!==t)m.textContent=t;
+  });
+}
+// al agregar el mueble, primero entran los adicionales elegidos (los mismos que ya existen en el carrito)
+var listo=false;
+d.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("#product_form .js-addtocart:not(.js-addtocart-placeholder)");if(!b||listo)return;
+  var v=X.filter(function(x){return sel[x.k]&&!enCarrito(x)});if(!v.length)return;
+  e.preventDefault();e.stopImmediatePropagation();b.disabled=true;
+  v.reduce(function(p,x){return p.then(function(){var o=new FormData;o.append("add_to_cart",x.id);o.append("variant_id",x.v);o.append("quantity","1");return fetch("/comprar/",{method:"POST",body:o,credentials:"same-origin"})})},Promise.resolve())
+   .catch(function(){}).then(function(){b.disabled=false;listo=true;b.click();listo=false});
+},true);
+function todo(){try{armar()}catch(e){}try{preguntas()}catch(e){}try{carrito()}catch(e){}}
 todo();setInterval(todo,400);
 })();
