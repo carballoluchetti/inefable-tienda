@@ -739,7 +739,7 @@ function datos(r){
     var a=q('a[href*="/productos/"]',x),h=slug(a&&a.getAttribute("href")),nm=((q(".cart-item-name",x)||{}).textContent||"").replace(/\s+/g," ").trim(),c=parseInt((q(".js-cart-quantity-input",x)||{}).value,10)||1;
     if(/^Ahorro por/i.test(nm)){var m=nm.match(/\$\s?([\d.]+)/);aho+=(m?num(m[1]):/mesas de luz/i.test(nm)?15000:30000)*c;return}
     lin.push("• "+(c>1?c+" x ":"")+nm);
-    var ad=/^instalaci/i.test(nm)?["Instalación",40000]:/^soporte fijo/i.test(nm)?["Soporte para TV",20000]:null;if(ad){ads.push([ad[0],ad[1]*c,/recibir/.test(x.textContent.replace(/\(se abona[^)]*\)/,""))?0:num((q(".js-cart-item-subtotal",x)||{}).textContent)]);return}
+    var ad=/^instalaci/i.test(nm)?["Instalación",40000]:/^soporte fijo/i.test(nm)?["Soporte para TV",20000]:null;if(ad){ads.push([ad[0],ad[1]*c,function(s){return/recibir/.test(s)?0:num(s)}((q(".js-cart-item-subtotal",x)||{}).textContent||"")]);return}
     var u=unidades(h)*c;n+=u;if(esLiving(h))liv+=u;else jul+=u;
   });
   var lista=num((q(".js-cart-total",r)||{}).textContent),p=q(".js-payment-discount-price-cart",r),ef=num((p||{}).textContent);
