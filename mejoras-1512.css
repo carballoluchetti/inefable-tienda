@@ -51,4 +51,4 @@ a.js-home-category[href$="/mostradores/"] .home-circle-image{background:#c79f6b!
 
 /* 14/12/2026, pedido por Astor: el beige de los contadores sigue por detrás de los círculos y se difumina hasta el blanco */
 .ks{position:relative;overflow:visible!important}
-.ks::after{content:"";position:absolute;left:0;right:0;top:100%;height:170px;pointer-events:none;background:linear-gradient(#f6f1ea 0%,rgba(246,241,234,.92) 18%,rgba(246,241,234,.74) 36%,rgba(246,241,234,.5) 52%,rgba(246,241,234,.26) 68%,rgba(246,241,234,.09) 84%,rgba(246,241,234,0) 100%)}
+.ks::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 2px);height:172px;pointer-events:none;background:linear-gradient(#f6f1ea 0%,#f6f1ea 2px,rgba(246,241,234,.92) 18%,rgba(246,241,234,.74) 36%,rgba(246,241,234,.5) 52%,rgba(246,241,234,.26) 68%,rgba(246,241,234,.09) 84%,rgba(246,241,234,0) 100%)}
