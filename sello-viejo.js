@@ -135,7 +135,7 @@
   var ce = a('[data-store="home-banner-featured"]');
   if (C && !a(".ks")) {
     var Ae =
-      '<section class="ks"><div class="ks-in"><div><b data-cu="5000" data-pre="+">+5.000</b><span>muebles entregados</span></div><div><b data-cu="25" data-suf="% OFF">25% OFF</b><span>pagando en efectivo</span></div><div><b><span style="display:inline;margin:0;font:inherit;color:inherit" data-cu="8">8</span> a <span style="display:inline;margin:0;font:inherit;color:inherit" data-cu="10">10</span> días</b><span>hábiles (Living: 5 a 7) y te lo entregamos armado</span></div><div><b><span style="display:inline;margin:0;font:inherit;color:inherit" data-cu="4.9" data-d="1">4,9</span> ★</b><span>+<span style="display:inline;margin:0" data-cu="150">150</span> reseñas en Google</span></div></div></section>';
+      '<section class="ks"><div class="ks-in"><div><b data-cu="5000" data-pre="+">+5.000</b><span>muebles entregados</span></div><div><b data-cu="25" data-suf="% OFF">25% OFF</b><span>pagando en efectivo</span></div><div><b><span style="display:inline;margin:0;font:inherit;color:inherit" data-cu="5">5</span> a <span style="display:inline;margin:0;font:inherit;color:inherit" data-cu="10">10</span> días</b><span>y te lo entregamos armado</span></div><div><b><span style="display:inline;margin:0;font:inherit;color:inherit" data-cu="4.9" data-d="1">4,9</span> ★</b><span>+<span style="display:inline;margin:0" data-cu="150">150</span> reseñas en Google</span></div></div></section>';
     if (ce) {
       for (var U = ce; U.parentNode !== C && U.parentNode;) U = U.parentNode;
       U.insertAdjacentHTML("afterend", Ae);
