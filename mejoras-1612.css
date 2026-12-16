@@ -56,5 +56,10 @@
 .hx-s[data-i="1"] .hx-f img{top:0;height:100%}
 @media(min-width:768px){
  .hx-s[data-i="0"] .hx-f img{left:0;top:-6%;width:112%;height:112%}
- .hx-s[data-i="1"] .hx-f img{left:0;top:-14%;width:120%;height:120%}
+ .hx-s[data-i="1"] .hx-f img{left:0;top:-20%;width:120%;height:120%}
 }
+
+/* zoom lento en las fotos de la portada (efecto cámara) */
+.hx-f img{transform-origin:50% 45%;animation:hxzoom 16s ease-in-out infinite alternate;will-change:transform}
+@keyframes hxzoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.hx-f img{animation:none}}
