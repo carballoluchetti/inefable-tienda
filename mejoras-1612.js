@@ -58,7 +58,8 @@ if(dots&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var parado=0,v
 // si cambia el tamaño de la ventana, la portada se acomoda en el mueble que estaba
 addEventListener("resize",function(){var k=Math.round(rr.scrollLeft/rr.clientWidth);rr.scrollTo({left:k*rr.clientWidth})});
 // menú transparente sobre la portada
-var hd=$("header");de.style.setProperty("--hxh",hd.offsetHeight+"px");
+var hd=$("header");function med(){if(scrollY<30&&hd.offsetHeight)de.style.setProperty("--hxh",hd.offsetHeight+"px")}med();
+if("ResizeObserver"in window)new ResizeObserver(med).observe(hd);addEventListener("load",med);addEventListener("resize",med);setTimeout(med,1500);
 var pend=0;function paso(){pend=0;de.classList.toggle("hx-top",scrollY<30)}
 paso();addEventListener("scroll",function(){if(!pend){pend=1;requestAnimationFrame(paso)}},{passive:true});
 })();

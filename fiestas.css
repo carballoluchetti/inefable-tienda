@@ -1,0 +1,17 @@
+/* Fiestas 2026: gorrito de Navidad (se prende solo del 16/12 al 6/1) */
+.fz-lw{position:relative;display:inline-block;line-height:0;vertical-align:middle}
+.fz-lw .fz-g{position:absolute;pointer-events:none;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.25))}
+.fz-g svg{display:block;width:100%;height:auto;overflow:visible}
+.fz-gu{position:relative;height:58px;overflow:hidden;pointer-events:none;line-height:0}
+.fz-gu svg{display:block}
+.fz-gu-r{margin-bottom:-24px;z-index:2}
+.fz-gu-f{margin-bottom:-26px;z-index:2}
+.fz-lw .fz-g{filter:drop-shadow(0 1.5px 1.5px rgba(0,0,0,.3))}
+a .fz-mn{position:absolute;width:19px;top:50%;margin-top:-15px;left:2px;pointer-events:none;line-height:0;z-index:2;transform:rotate(-12deg);filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+a .fz-mn svg{width:100%;height:auto;display:block}
+header svg.cart-icon{overflow:visible}
+.fz-es{display:inline-block;position:relative;width:0;height:0;vertical-align:top}
+.fz-es svg{position:absolute;left:-.32em;top:-.6em;width:.85em;height:.85em;display:block;animation:fzes 3.2s ease-in-out infinite}
+@keyframes fzes{0%,70%,100%{transform:scale(.85) rotate(0);opacity:.9}82%{transform:scale(1.2) rotate(45deg);opacity:1}}
+.fz-msj{color:#d8b77a!important;font-weight:700;margin:0 0 6px!important}
+@media(prefers-reduced-motion:reduce){.fz-es svg{animation:none}}
