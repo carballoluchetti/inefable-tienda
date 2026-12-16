@@ -63,3 +63,5 @@
 .hx-f img{transform-origin:50% 45%;animation:hxzoom 16s ease-in-out infinite alternate;will-change:transform}
 @keyframes hxzoom{from{transform:scale(1)}to{transform:scale(1.07)}}
 @media(prefers-reduced-motion:reduce){.hx-f img{animation:none}}
+/* 16/12/2026: el zoom se frena cuando la portada no está en pantalla */
+.hx-quieto .hx-f img{animation-play-state:paused}

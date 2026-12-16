@@ -17,10 +17,13 @@ function menu(){
 var LISTO=false;
 function resenas(){
   if(LISTO)return;var c=q(".js-swiper-banners-news"),s=c&&c.swiper;
-  if(!s||!s.params.loop)return; // espera a que el otro código arme el carrusel continuo
-  LISTO=true;c.dataset.ap=1; // sin esto, un código viejo del sello le pone 5 segundos de pausa entre reseñas
+  if(!s)return; // espera a que la tienda arme el carrusel
+  LISTO=true;c.dataset.ap=1;
+  [].forEach.call(c.querySelectorAll("[data-srcset]"),function(n){n.srcset=n.dataset.srcset});
   var C=s.constructor;s.destroy(true,true);
-  new C(c,{loop:true,slidesPerView:1.15,spaceBetween:15,breakpoints:{768:{slidesPerView:3},1200:{slidesPerView:4}},speed:innerWidth<768?4800:3800,autoplay:{delay:0,disableOnInteraction:false}});
+  var ns=new C(c,{loop:true,slidesPerView:1.15,spaceBetween:15,breakpoints:{768:{slidesPerView:3},1200:{slidesPerView:4}},speed:innerWidth<768?4800:3800,autoplay:{delay:0,disableOnInteraction:false}});
+  // se frena cuando no está en pantalla (16/12/2026)
+  if("IntersectionObserver"in window&&ns.autoplay)new IntersectionObserver(function(e){try{e[0].isIntersecting?ns.autoplay.start():ns.autoplay.stop()}catch(x){}}).observe(c);
 }
 function tapa(){
   var w=q(".wa-fl");if(!w)return;var si=false;
@@ -58,5 +61,5 @@ function pasar(){
     c.textContent="o "+n.textContent.trim()+" cuotas de $"+Math.round(x).toLocaleString("es-AR");
   });
 }
-pasar();setInterval(pasar,1000);
+ixVigilar(pasar,{cada:1000});
 })();

@@ -44,6 +44,8 @@ if(dots&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var parado=0,v
   rr.addEventListener("pointerdown",function(){parado=1});rr.addEventListener("touchstart",function(){parado=1},{passive:true});
   new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(rr);
   setInterval(function(){if(parado||!vis||document.hidden)return;k=(Math.round(rr.scrollLeft/rr.clientWidth)+1)%PORTADA.length;rr.scrollTo({left:k*rr.clientWidth,behavior:"smooth"})},6000)}
+// el zoom lento de las fotos se frena cuando la portada no está en pantalla (16/12/2026)
+var hxr=document.querySelector(".hx");if(hxr&&"IntersectionObserver"in window)new IntersectionObserver(function(e){hxr.classList.toggle("hx-quieto",!e[0].isIntersecting)}).observe(hxr);
 // tarjetas: el test y el 3D se abren en la misma página; "Así quedaron en casa" baja a las reseñas
 [].forEach.call(document.querySelectorAll(".tjc-r a"),function(el){var c=TARJ[+el.getAttribute("data-i")];el.addEventListener("click",function(e){
   if(c.abre==="test"&&typeof window.ixQuiz==="function"){e.preventDefault();window.ixQuiz();return}

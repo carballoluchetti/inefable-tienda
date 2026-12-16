@@ -1,0 +1,18 @@
+;(function(){
+// 16/12/2026: ayuda para las tareas que antes se repetían para siempre (setInterval cada 400–1500 ms).
+// ixVigilar(fn): corre fn al empezar y unos segundos seguidos (por si la página termina de cargar tarde);
+// después solo cuando algo cambia en la página (MutationObserver) o el cliente toca algo.
+// Tope: como mucho 20 corridas cada 10 segundos, y nada mientras la pestaña está escondida.
+if(window.ixVigilar)return;
+window.ixVigilar=function(fn,o){o=o||{};
+ var cada=o.cada||500,seg=o.seg||8,t0=Date.now(),pend=0,n=0,ven=Date.now();
+ function correr(){pend=0;if(document.hidden)return;var a=Date.now();if(a-ven>10000){ven=a;n=0}if(++n>20)return;try{fn()}catch(e){}}
+ function pronto(){if(!pend){pend=1;setTimeout(correr,150)}}
+ correr();
+ var iv=setInterval(function(){correr();if(Date.now()-t0>seg*1000)clearInterval(iv)},cada);
+ function obs(){var r=(typeof o.raiz==="string"?document.querySelector(o.raiz):o.raiz)||document.body;if(r&&"MutationObserver"in window)new MutationObserver(pronto).observe(r,{childList:true,subtree:true,characterData:true})}
+ if(document.body)obs();else document.addEventListener("DOMContentLoaded",obs);
+ ["click","change","input"].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(pronto,300);setTimeout(pronto,1200)},true)});
+ document.addEventListener("visibilitychange",pronto);
+};
+})();

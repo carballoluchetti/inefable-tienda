@@ -62,5 +62,5 @@ d.addEventListener("click",function(e){
    .catch(function(){}).then(function(){b.disabled=false;listo=true;b.click();listo=false});
 },true);
 function todo(){try{armar()}catch(e){}try{preguntas()}catch(e){}try{carrito()}catch(e){}}
-todo();setInterval(todo,400);
+ixVigilar(todo,{cada:400});
 })();

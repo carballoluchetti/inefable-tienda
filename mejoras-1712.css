@@ -1,2 +1,5 @@
 /* 17/12/2026, pedido por Astor: sin "Ver en tu casa" (realidad aumentada) en el 3D de la ficha */
 .v3m-ar,.v3m-arbx{display:none!important}
+
+/* 16/12/2026: en la ficha (celular), la barra "Comprar" sube mientras se ve el aviso de cookies */
+@media(max-width:767px){body.ck-show .sb{bottom:var(--ckh,66px)}}

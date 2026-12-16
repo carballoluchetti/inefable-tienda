@@ -204,5 +204,5 @@ function todo(){
   var u=null;carritos().forEach(function(r){try{var x=pintar(r);if(x&&!r.classList.contains("js-ajax-cart-panel"))u=x}catch(e){r.classList.remove("nc-on")}});
   window.__ixTot=u;
 }
-todo();setInterval(todo,400);
+ixVigilar(todo,{cada:400});
 })();

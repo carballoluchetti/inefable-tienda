@@ -3,6 +3,7 @@
 // (ix.js / ix.css no se editan a mano.)
 var fs = require("fs");
 var JS = [
+  "comun.js",         // ixVigilar: ayuda para tareas que antes se repetían para siempre
   "sello-viejo.js",   // lo que estaba pegado en "Código de sello personalizado" (botón WhatsApp, barra Comprar, Instagram, números, Más vendido, videos)
   "ix-base.js",       // el código base de la tienda (calculadora, 3D, combos, reseñas, etc.)
   "track.js", "cartbar.js", "promos.js", "wrapped.js", "wa-cookies.js", "sena-carrito.js",
