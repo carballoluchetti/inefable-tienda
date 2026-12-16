@@ -1,3 +1,4 @@
+/* ===== ix-base.css ===== */
 .ca .ca-hd{margin:0 0 10px}.ca .ca-hd h3{margin:0;font:800 17px/1.2 Manrope,sans-serif}.ca .ca-hd p{margin:2px 0 0;font:500 12.5px/1.3 Manrope,sans-serif;color:#7a6a5a}
 .ca-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ca-it{background:#fff;border:1px solid #eee3d5;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
@@ -675,6 +676,7 @@ button.dz-pill{cursor:pointer;font-family:inherit}
 
 @media(max-width:767px){body.ck-show .wa-fl{bottom:92px!important}}
 
+/* ===== mejoras-1012.css ===== */
 /* ===== Mejoras 10/12/2026 (ver mejoras-1012.js) ===== */
 /* Franja de arriba: arranca vacía, el texto entra desde la derecha y después sigue la cinta de siempre (inefCinta, 30 s).
    El color de la franja está desde el principio (se agranda el espacio a la izquierda del texto). La entrada dura lo que tarda la cinta en recorrer el ancho de la pantalla (~75 px por segundo), así no cambia de velocidad. */
@@ -732,6 +734,8 @@ html body section.section-banners-home[data-store="home-banner-promotional"]::be
 @media(prefers-reduced-motion:reduce){.ixg.ixg-pc .ixg-t{transition:none}}
 /* La tienda agranda y corre a la mitad TODAS las fotos de la tarjeta al pasar el mouse: a las de nuestra galería no */
 .item-image .ixg .ixg-s img,.item-image:hover .ixg .ixg-s img{transform:none!important;position:static!important;left:auto!important;top:auto!important;width:100%!important;height:100%!important;max-width:none!important;transition:none!important}
+
+/* ===== mejoras-1112.css ===== */
 /* ===== Videos 11/12/2026 (ver mejoras-1112.js) ===== */
 /* Inicio: mismos tamaños que los videos que ya estaban */
 .ivr .ixv-v{display:block;border:0;border-radius:10px;background:#eee;object-fit:cover;width:calc(46vw - 13.8px);height:calc(81.78vw - 24.53px)}
@@ -780,6 +784,8 @@ html body section.section-banners-home[data-store="home-banner-promotional"]::be
 .ixv-fn{cursor:default}.ixv-fn:hover .ixv-eb{background:#1b1b1b}.ixv-fn .ixv-eb:hover{background:#a67c52!important}
 .ixv-eb{cursor:pointer}
 @media(max-width:767px){.ixv-et{padding:8px 8px 9px}.ixv-en{font-size:12px}.ixv-ep{font-size:14px;line-height:1.2}.ixv-ee{display:block;font-size:11px}.ixv-el{font-size:11px}.ixv-eb{font-size:11.5px}}
+
+/* ===== mejoras-1312.css ===== */
 /* Ficha y carrito nuevos (13/12/2026): ver mejoras-1312.js */
 .nf-on .price-container .js-price-container,.nf-on .price-container .js-product-payments-container,.nf-on .ix-res{display:none!important}
 .nf{font-family:Manrope,sans-serif;color:#1d1915;margin:2px 0 6px}
@@ -832,6 +838,8 @@ html body section.section-banners-home[data-store="home-banner-promotional"]::be
 .nf-no{font:600 13.5px/1.4 Manrope,sans-serif;color:#1d1915;background:#f3e9dd;border-radius:10px;padding:9px 12px;margin:4px 0 14px;max-width:520px}
 @media(max-width:767px){.nl-cats+.dz-pills{display:flex;flex-wrap:nowrap;overflow-x:auto;margin-left:-15px;margin-right:-15px;padding:0 15px;scrollbar-width:none}.nl-cats+.dz-pills::-webkit-scrollbar{display:none}.nl-cats+.dz-pills .dz-pill{flex:none;margin-top:0}}
 
+/* ===== mejoras-1412.css ===== */
+
 .ad{font-family:Manrope,sans-serif;color:#1d1915;margin:2px 0 18px;max-width:520px}
 .ad-h{font-size:14px;font-weight:800;margin:0 0 8px}.ad-h span{font-weight:500;font-size:12.5px;color:#6f655b;margin-left:4px}
 .ad-o{display:flex;align-items:center;gap:11px;border:1.5px solid #e6dfd6;border-radius:12px;padding:11px 12px;margin:0 0 8px;cursor:pointer;background:#fff}
@@ -842,6 +850,8 @@ html body section.section-banners-home[data-store="home-banner-promotional"]::be
 .ad-n{font-size:12.5px;line-height:1.45;color:#6f655b;margin:0}.ad-n b{color:#1d1915}
 .ad-it .ief,.ad-it .js-cart-item-subtotal{display:none!important}.ad-p{display:block;text-align:right;padding-right:16px;font:700 15px Manrope,sans-serif;color:#1d1915}.ad-p i{font-style:normal}
 .ad-p .ad-tj,.nc-tjt .ad-p .ad-ef{display:none}.nc-tjt .ad-p .ad-tj{display:inline}
+
+/* ===== mejoras-1512.css ===== */
 
 /* 14/12/2026: ver mejoras-1512.js */
 @media(min-width:1200px){[data-store="home-banner-news"] .js-banner-container.container{max-width:1280px!important}}
@@ -904,6 +914,7 @@ a.js-home-category[href$="/mostradores/"] .home-circle-image{background:linear-g
 .item-description .js-max-installments,.item-description .js-max-installments *{color:#8d8378!important;font-size:12.5px!important;font-weight:400!important}
 .item-description .js-payment-discount-name-product{display:block;font-size:12.5px!important;font-weight:600;color:#6d645a;margin-top:-2px}
 
+/* ===== mejoras-1612.css ===== */
 /* 16/12/2026, pedido por Astor: portada con 2 muebles que pasan solos (fotos agrandadas con IA), menú transparente y 4 tarjetas grandes en lugar de los banners */
 .hx-on .section-banners-home[data-store="home-banner-promotional"]{display:none!important}
 .hx{position:relative;margin-top:calc(-1 * var(--hxh,125px));color:#fff;overflow:hidden;background:#d9cdbd}
@@ -970,6 +981,7 @@ a.js-home-category[href$="/mostradores/"] .home-circle-image{background:linear-g
 @keyframes hxzoom{from{transform:scale(1)}to{transform:scale(1.07)}}
 @media(prefers-reduced-motion:reduce){.hx-f img{animation:none}}
 
+/* ===== fiestas.css ===== */
 /* Fiestas 2026: gorrito de Navidad (se prende solo del 16/12 al 6/1) */
 .fz-lw{position:relative;display:inline-block;line-height:0;vertical-align:middle}
 .fz-lw .fz-g{position:absolute;pointer-events:none;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.25))}
@@ -988,5 +1000,6 @@ header svg.cart-icon{overflow:visible}
 .fz-msj{color:#d8b77a!important;font-weight:700;margin:0 0 6px!important}
 @media(prefers-reduced-motion:reduce){.fz-es svg{animation:none}}
 
+/* ===== mejoras-1712.css ===== */
 /* 17/12/2026, pedido por Astor: sin "Ver en tu casa" (realidad aumentada) en el 3D de la ficha */
 .v3m-ar,.v3m-arbx{display:none!important}

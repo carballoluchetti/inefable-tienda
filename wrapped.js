@@ -122,7 +122,7 @@ function nav(){
 function hero(){var a=[].slice.call(d.querySelectorAll(".section-banners-home")),r=a.filter(function(e){return/reseñas/i.test(e.textContent)})[0];if(r){var n=r.nextElementSibling;if(n&&/más reseñas/i.test(n.textContent)&&!n.classList.contains("wrs-w"))return n;return r}return a.filter(function(e){return q(".js-home-banner-promotional",e)})[0]||a[0]||null}
 function home(){
  if(location.pathname!=="/")return;
- var s=hero();if(!s)return;
+ var s=q(".ig2")||hero();if(!s)return; // Wrapped abajo de todo (pedido de Astor 11/12/2026)
  var ex=q(".wrs-w");if(ex){if(ex.previousElementSibling!==s)s.insertAdjacentElement("afterend",ex);return}
  var r="";for(var i=0;i<N;i++)r+='<button type="button" data-i="'+i+'" aria-label="Ver placa '+(i+1)+'"><img loading="lazy" src="'+th(i)+'" alt="" width="400" height="500"></button>';
  var w=d.createElement("div");w.className="wrs-w";
