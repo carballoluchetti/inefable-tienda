@@ -140,7 +140,12 @@ function pintar(r){
 function pedirCp(r){
   var ch=q(".js-shipping-calculator-change-zipcode",r),i=q(".js-shipping-input",r);if(!i)return;
   if(ch&&ch.offsetHeight&&!qa("input.js-shipping-method",r).length)ch.click();
-  i.classList.add("nc-falta");try{i.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}setTimeout(function(){i.focus({preventScroll:true})},350);
+  i.classList.add("nc-falta");
+  // 17/12/2026: además decir por qué no avanzó (antes solo marcaba el campo en rojo)
+  var av=q(".nc-cpav",r);if(!av){av=d.createElement("p");av.className="nc-cpav";av.setAttribute("role","alert");(i.closest(".js-shipping-calculator-head")||i.closest(".input-append,.form-row")||i).insertAdjacentElement("afterend",av)}
+  av.innerHTML="<b>Poné tu código postal</b> para ver el costo de envío y la fecha de entrega. Si preferís, volvé a tocar <b>Iniciar compra</b> y lo completás después.";
+  i.addEventListener("input",function(){if(i.value.length>=4){i.classList.remove("nc-falta");av&&av.parentNode&&av.remove()}});
+  try{i.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}setTimeout(function(){i.focus({preventScroll:true})},350);
 }
 // "Iniciar compra" sin código postal: lo pide una vez (si vuelve a tocar, sigue igual para no trabar la compra)
 d.addEventListener("click",function(e){
