@@ -972,3 +972,17 @@ todo();var k=0,iv=setInterval(function(){todo();if(++k>60)clearInterval(iv)},400
 var pend=0;function sc(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;try{tapa()}catch(e){}})}
 addEventListener("scroll",sc,{passive:true});addEventListener("resize",sc);
 })();
+
+// 15/12/2026, pedido por Astor: en las tarjetas de producto, "o 3 cuotas de $X" sin centavos
+(function(){
+function pasar(){
+  document.querySelectorAll(".item-description .js-max-installments").forEach(function(c){
+    if(c.getAttribute("data-tj"))return;
+    var v=c.querySelector(".js-installment-price"),n=c.querySelector(".js-installment-amount");if(!v||!n)return;
+    var x=+v.textContent.replace(/[^\d,]/g,"").replace(",",".");if(!x)return;
+    c.setAttribute("data-tj","1");
+    c.textContent="o "+n.textContent.trim()+" cuotas de $"+Math.round(x).toLocaleString("es-AR");
+  });
+}
+pasar();setInterval(pasar,1000);
+})();

@@ -48,3 +48,14 @@ a.js-home-category[href$="/barra-desayunadora/"] .home-circle-image{background:l
 a.js-home-category[href$="/escritorios/"] .home-circle-image{background:linear-gradient(#f6f1ea,#eadbc5)!important}a.js-home-category[href$="/escritorios/"] .home-circle-image::after{background-image:url(cat/13.webp);width:108%;aspect-ratio:360/273;bottom:10%}
 a.js-home-category[href$="/bibliotecas/"] .home-circle-image{background:linear-gradient(#f6f1ea,#eadbc5)!important}a.js-home-category[href$="/bibliotecas/"] .home-circle-image::after{background-image:url(cat/14.webp);width:58%;aspect-ratio:168/360;bottom:0%}
 a.js-home-category[href$="/mostradores/"] .home-circle-image{background:linear-gradient(#f6f1ea,#eadbc5)!important}a.js-home-category[href$="/mostradores/"] .home-circle-image::after{background-image:url(cat/15.webp);width:102%;aspect-ratio:360/295;bottom:12%}
+
+/* 15/12/2026, pedido por Astor: tarjetas de producto con el precio en efectivo grande, lista tachada y cuotas en chico */
+.item-description .item-price-container{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:baseline}
+.item-description .js-payment-discount-price-product-container{grid-column:1/-1;order:1;margin:2px 0 0!important}
+.item-description .js-payment-discount-price-product{font-size:24px!important;font-weight:800;letter-spacing:-.01em;color:#1f1f1f}
+.item-description .ahr{order:2;justify-self:start;grid-column:1/-1;margin:4px 0 2px!important}
+.item-description .js-price-display{order:3;font-size:13px!important;font-weight:400!important;color:#9a9087!important;text-decoration:line-through;margin:0!important}
+.item-description .js-price-display::before{content:none!important}
+.item-description .js-max-installments-container{grid-column:1/-1;order:4;margin-top:6px!important}
+.item-description .js-max-installments,.item-description .js-max-installments *{color:#8d8378!important;font-size:12.5px!important;font-weight:400!important}
+.item-description .js-payment-discount-name-product{display:block;font-size:12.5px!important;font-weight:600;color:#6d645a;margin-top:-2px}
