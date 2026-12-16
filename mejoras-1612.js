@@ -6,14 +6,14 @@ var sec=document.querySelector('[data-store="home-banner-promotional"]');if(!sec
 // Portada: 2 muebles que pasan solos cada 6 segundos (se frena si el cliente la toca).
 var F="https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@c1b35a7/pt/";
 var PORTADA=[
- {slug:"modulo-moderno-2-40",etiqueta:"#1 más vendido",cel:F+"modulo-cel.jpg",pc:F+"modulo-pc.jpg"},
- {slug:"comoda-9-cajones-grande",etiqueta:"#2 más vendido",cel:F+"comoda-cel.jpg",pc:F+"comoda-pc.jpg"},
+ {slug:"modulo-moderno-2-40",nombre:"Módulo para TV Moderno 2.40m",etiqueta:"#1 más vendido",cel:F+"modulo-cel.jpg",pc:F+"modulo-pc.jpg"},
+ {slug:"comoda-9-cajones-grande",nombre:"Cómoda 9 Cajones 1.80m",etiqueta:"#2 más vendido",cel:F+"comoda-cel.jpg",pc:F+"comoda-pc.jpg"},
 ];
 var TARJ=[
  {t:"Combos de dormitorio",d:"Cómoda + mesas de luz · ahorrás $30.000",l:"/combos-ltm0n/",f:"https://acdn-us.mitiendanube.com/stores/005/222/383/products/combo-portada-384285679-2-0ab8087ff4b559380717959061793402-640-0.webp"},
- {t:"Así quedaron en casa",d:"Fotos reales de clientes",l:"#en-casa",f:"https://acdn-us.mitiendanube.com/stores/005/222/383/products/comoda-9-cajones-grande-real-2-f8f5eb21892c19157e17960618470078-640-0.webp"},
- {t:"¿No sabés cuál elegir?",d:"Respondé 4 preguntas y te recomendamos",l:"/?abrir=test#test",f:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@fddbf29/amb/living.webp"},
- {t:"Diseñá tu ambiente en 3D",d:"Probá colores y medidas antes de pedir",l:"/?abrir=3d#ambiente-3d",f:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@fddbf29/amb/estudio.webp"}
+ {t:"Así quedaron en casa",d:"Fotos reales de clientes",l:"#resenas",f:"https://acdn-us.mitiendanube.com/stores/005/222/383/products/comoda-9-cajones-grande-real-2-f8f5eb21892c19157e17960618470078-640-0.webp"},
+ {t:"¿No sabés cuál elegir?",d:"Respondé 4 preguntas y te recomendamos",l:"/?abrir=test#test",abre:"test",f:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@fddbf29/amb/living.webp"},
+ {t:"Diseñá tu ambiente en 3D",d:"Probá colores y medidas antes de pedir",l:"/?abrir=3d#ambiente-3d",abre:"3d",f:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@fddbf29/amb/estudio.webp"}
 ];
 // --------------------------------------
 var de=document.documentElement;de.classList.add("hx-on");
@@ -26,11 +26,11 @@ var pagina=function(u){return fetch(u).then(function(r){return r.text()}).then(f
 
 sec.insertAdjacentHTML("beforebegin",
  '<section class="hx"><div class="hx-r">'+PORTADA.map(function(p,i){return '<div class="hx-s" data-i="'+i+'"><a class="hx-f" href="/productos/'+p.slug+'/" tabindex="-1"><picture><source media="(min-width:768px)" srcset="'+p.pc+'"><img src="'+p.cel+'" alt=""'+(i?' loading="lazy"':' fetchpriority="high"')+'></picture></a>'+
- '<div class="hx-x"><span class="hx-k">'+p.etiqueta+'</span><h2 class="hx-n">&nbsp;</h2>'+
+ '<div class="hx-x"><span class="hx-k">'+p.etiqueta+'</span><h2 class="hx-n">'+(p.nombre||"&nbsp;")+'</h2>'+
  '<p class="hx-p"><b class="hx-ef">&nbsp;</b> <span>en efectivo</span><span class="hx-a"></span></p>'+
  '<div class="hx-bs"><a class="b1" href="/productos/'+p.slug+'/">VER EL MUEBLE</a><a class="b2" href="/productos/">VER TODOS</a></div></div></div>'}).join("")+
  '</div>'+(PORTADA.length>1?'<div class="hx-dots">'+PORTADA.map(function(p,i){return '<button type="button" aria-label="Mueble '+(i+1)+'"'+(i?"":' class="on"')+'></button>'}).join("")+'</div>':"")+'</section>'+
- '<section class="tjc"><div class="tjc-r">'+TARJ.map(function(c){return '<a href="'+c.l+'" style="background-image:url('+c.f+')"><div><b>'+c.t+'</b><span>'+c.d+'</span><i>Ver →</i></div></a>'}).join("")+'</div></section>');
+ '<section class="tjc"><div class="tjc-r">'+TARJ.map(function(c,i){return '<a data-i="'+i+'" href="'+c.l+'" style="background-image:url('+c.f+')"><div><b>'+c.t+'</b><span>'+c.d+'</span><i>Ver →</i></div></a>'}).join("")+'</div></section>');
 
 // portada: nombre y precio desde la ficha de cada mueble
 PORTADA.forEach(function(p,i){var sl=$('.hx-s[data-i="'+i+'"]');pagina("/productos/"+p.slug+"/").then(function(d){
@@ -44,8 +44,19 @@ if(dots&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var parado=0,v
   rr.addEventListener("pointerdown",function(){parado=1});rr.addEventListener("touchstart",function(){parado=1},{passive:true});
   new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(rr);
   setInterval(function(){if(parado||!vis||document.hidden)return;k=(Math.round(rr.scrollLeft/rr.clientWidth)+1)%PORTADA.length;rr.scrollTo({left:k*rr.clientWidth,behavior:"smooth"})},6000)}
-// "Así quedaron en casa": baja a la sección de Instagram con fotos reales
-var ec=$('.tjc-r a[href="#en-casa"]');if(ec)ec.addEventListener("click",function(e){var s=$(".ig2");if(s){e.preventDefault();s.scrollIntoView({behavior:"smooth"})}else{ec.href="https://www.instagram.com/inefable.muebles/"}});
+// tarjetas: el test y el 3D se abren en la misma página; "Así quedaron en casa" baja a las reseñas
+[].forEach.call(document.querySelectorAll(".tjc-r a"),function(el){var c=TARJ[+el.getAttribute("data-i")];el.addEventListener("click",function(e){
+  if(c.abre==="test"&&typeof window.ixQuiz==="function"){e.preventDefault();window.ixQuiz();return}
+  if(c.abre==="3d"&&typeof window.ixAmb3d==="function"){e.preventDefault();window.ixAmb3d();return}
+  if(c.l==="#resenas"){var s=$('[data-store="home-banner-news"]')||$(".ig2");e.preventDefault();if(s){var hh=($("header")||{}).offsetHeight||0;scrollTo({top:s.getBoundingClientRect().top+scrollY-hh-8,behavior:"smooth"})}}})});
+// contadores (+5.000, 25% OFF…): el panel los anima al cargar, cuando todavía estaban arriba; se reinician para que se animen al llegar a la franja
+(function(){var n=0,iv=setInterval(function(){var ts=[].slice.call(document.querySelectorAll("[data-cu]"));if(!ts.length&&++n<40)return;clearInterval(iv);if(!ts.length||!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var fmt=function(v,d){return d?v.toLocaleString("es-AR",{minimumFractionDigits:d,maximumFractionDigits:d}):Math.round(v).toLocaleString("es-AR")};
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;io.unobserve(x.target);var t=x.target,v=parseFloat(t.getAttribute("data-cu")),d=+(t.getAttribute("data-d")||0),pre=t.getAttribute("data-pre")||"",suf=t.getAttribute("data-suf")||"",c0=0;
+    t.setAttribute("data-cu-done","1");t.__ixs=Date.now()+1000;(function paso(m){c0||(c0=m);var o=Math.min(1,(m-c0)/1600),s=1-Math.pow(1-o,3);t.textContent=pre+fmt(v*s,d)+suf;if(o<1)requestAnimationFrame(paso)})(performance.now())})},{threshold:.4});
+  ts.forEach(function(t){var r=t.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)return;t.removeAttribute("data-cu-done");t.__ixs=0;t.textContent=(t.getAttribute("data-pre")||"")+"0"+(t.getAttribute("data-suf")||"");io.observe(t)})},250)})();
+// si cambia el tamaño de la ventana, la portada se acomoda en el mueble que estaba
+addEventListener("resize",function(){var k=Math.round(rr.scrollLeft/rr.clientWidth);rr.scrollTo({left:k*rr.clientWidth})});
 // menú transparente sobre la portada
 var hd=$("header");de.style.setProperty("--hxh",hd.offsetHeight+"px");
 var pend=0;function paso(){pend=0;de.classList.toggle("hx-top",scrollY<30)}
