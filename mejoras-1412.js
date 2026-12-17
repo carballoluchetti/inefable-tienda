@@ -2,7 +2,7 @@
 // Ficha: instalación y soporte para TV junto a "Elegí cómo lo querés" (14/12/2026, aprobado por Astor). En la ficha no se muestran los valores con tarjeta.
 // Muebles para TV de más de 65": no se ofrece el soporte (ni en la ficha, ni en el carrito, ni en las preguntas).
 if(window.__ixad)return;window.__ixad=1;
-var d=document,GRANDE=/^(modulo-moderno-2-40|modulo-inferior-vigilante|rack-moderno|rack-vigilante)$/,X=[
+var d=document,GRANDE=/^(modulo-moderno-2-40|combo-living-modulo-moderno-2-40-mesa-ratona-clasica|modulo-inferior-vigilante|rack-moderno|rack-vigilante)$/,X=[
  {k:"ins",id:"381282471",v:"1639824252",n:"Instalación a domicilio",t:"Instalación en la pared",s:"El día de la entrega",p:40000},
  {k:"sop",id:"381282528",v:"1639824493",n:"Soporte fijo",t:"Soporte fijo para TV",s:'Para TV de hasta 65"',p:20000}];
 function q(s,r){return(r||d).querySelector(s)}
@@ -11,13 +11,13 @@ function pl(n){return"$"+Math.round(n).toLocaleString("es-AR")}
 function slug(u){return(String(u||"").match(/\/productos\/([^\/?#]+)/)||[])[1]||""}
 function nom(i){return((q(".cart-item-name",i)||{}).textContent||"").trim()}
 function enCarrito(x){return qa(".js-cart-item").some(function(i){return nom(i).indexOf(x.n)===0})}
-function llevaSoporte(h){return/^(rack-|panel-|modulo-|combo-living-rack)/.test(h)&&!GRANDE.test(h)}
+function llevaSoporte(h){return/^(rack-|panel-|modulo-|combo-living-)/.test(h)&&!GRANDE.test(h)}
 var sel={};
 function armar(){
   var f=q("#product_form"),h=slug(location.pathname),vr=f&&q(".js-product-variants",f);
-  if(!f||!vr||!/^(rack-|panel-|modulo-|estante-flotante|combo-living-rack)/.test(h))return;
+  if(!f||!vr||!/^(rack-|panel-|modulo-|estante-flotante|combo-living-)/.test(h))return;
   var op=qa("select",vr).filter(function(s){return qa("option",s).some(function(o){return/^Flotante/i.test(o.textContent.trim())})})[0];
-  var cuelga=/^(panel-|estante-)/.test(h)||!!op&&/^Flotante/i.test(((op.options[op.selectedIndex]||{}).textContent||"").trim());
+  var cuelga=/^(panel-|estante-|combo-living-panel)/.test(h)||!!op&&/^Flotante/i.test(((op.options[op.selectedIndex]||{}).textContent||"").trim());
   var ver={ins:cuelga,sop:llevaSoporte(h)},b=q(".ad");
   if(!b){
     b=d.createElement("div");b.className="ad";
