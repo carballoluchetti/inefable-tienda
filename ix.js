@@ -12150,3 +12150,37 @@ function aviso(){
 var n=0,iv=setInterval(function(){if(P===URL_OF)ficha();else if(aviso())clearInterval(iv);if(++n>30)clearInterval(iv)},500);
 if(P===URL_OF)ficha();else aviso();
 })();
+
+// 17/12/2026 Combos del inicio (.cbh, lo arma ix-base.js): filtros por tipo, precio "separados" tachado y flechas en compu.
+(function(){
+if(!document.body||!document.body.classList.contains("template-home"))return;
+var pe=function(n){return "$"+Math.round(n).toLocaleString("es-AR")};
+var num=function(t){return +String(t||"").replace(/[^\d]/g,"")||0};
+function tipo(h){return /par-de-mesas/.test(h)?"m":/cama/.test(h)?"c":/living|rack/.test(h)?"l":"d"}
+var NOM={d:"Cómoda + mesas de luz",c:"Cama + mesas de luz",l:"Living",m:"Mesas de luz"};
+function armar(){
+ var s=document.querySelector("section.cbh");if(!s||s.getAttribute("data-ix"))return !!s;
+ var row=s.querySelector(".cbh-row"),cs=[].slice.call(s.querySelectorAll(".cbh-c"));if(!row||!cs.length)return false;
+ s.setAttribute("data-ix","1");
+ var h2=s.querySelector("h2"),p=s.querySelector(".cbh-hd p");
+ if(h2)h2.innerHTML="Armá tu combo y <span>ahorrá hasta $30.000</span>";
+ if(p)p.textContent="Mismos colores en todo el combo y elegís los modelos. El descuento es pagando en efectivo.";
+ var cuenta={};
+ cs.forEach(function(c){var t=tipo(c.getAttribute("href")||"");c.setAttribute("data-t",t);cuenta[t]=(cuenta[t]||0)+1;
+  var ah=num((c.querySelector(".cbh-im em")||{}).textContent),pr=c.querySelector(".cbh-p"),ef=num(pr&&pr.firstChild&&pr.firstChild.textContent);
+  if(ah&&ef&&pr&&!c.querySelector(".cbh-s")){var x=document.createElement("span");x.className="cbh-s";x.innerHTML="Separados <s>"+pe(ef+ah)+"</s>";pr.before(x)}});
+ var ch=document.createElement("div");ch.className="cbh-ch";
+ ch.innerHTML='<button type="button" class="on" data-t="">Todos <i>'+cs.length+'</i></button>'+["d","c","l","m"].filter(function(t){return cuenta[t]}).map(function(t){return '<button type="button" data-t="'+t+'">'+NOM[t]+' <i>'+cuenta[t]+'</i></button>'}).join("");
+ row.before(ch);
+ ch.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var t=b.getAttribute("data-t");
+  [].forEach.call(ch.children,function(x){x.classList.toggle("on",x===b)});
+  cs.forEach(function(c){c.style.display=!t||c.getAttribute("data-t")===t?"":"none"});row.scrollLeft=0;flechas()});
+ var w=document.createElement("div");w.className="cbh-w";row.before(w);w.appendChild(row);
+ w.insertAdjacentHTML("beforeend",'<button type="button" class="cbh-fl cbh-fl-i" aria-label="Anteriores">‹</button><button type="button" class="cbh-fl cbh-fl-d" aria-label="Siguientes">›</button>');
+ var fi=w.querySelector(".cbh-fl-i"),fd=w.querySelector(".cbh-fl-d");
+ function flechas(){fi.hidden=row.scrollLeft<8;fd.hidden=row.scrollLeft+row.clientWidth>=row.scrollWidth-8}
+ fi.onclick=function(){row.scrollBy({left:-row.clientWidth*.9,behavior:"smooth"})};fd.onclick=function(){row.scrollBy({left:row.clientWidth*.9,behavior:"smooth"})};
+ row.addEventListener("scroll",flechas,{passive:true});addEventListener("resize",flechas);flechas();
+ return true}
+if(!armar()){var n=0,iv=setInterval(function(){if(armar()||++n>40)clearInterval(iv)},500)}
+})();

@@ -21,3 +21,14 @@
 @media(min-width:768px){.logo-img{object-fit:cover;max-height:none!important;height:56px!important;width:172px!important;max-width:none!important}}
 /* 17/12/2026 foto del placard en la portada un poco más abajo, para que el buscador no tape la parte de arriba */
 .hx-s.hx-baja .hx-f img{top:-1%}
+/* 17/12/2026 Combos del inicio: filtros, precio separados tachado y flechas en compu (mejoras-1712.js) */
+.cbh-ch{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding-bottom:2px}
+.cbh-ch::-webkit-scrollbar{display:none}
+.cbh-ch button{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid #cdbca6;background:#fff;color:#1e1e1e;font:700 13.5px Manrope,sans-serif;cursor:pointer}
+.cbh-ch button i{font-style:normal;font-weight:600;color:#9b7444;margin-left:2px}
+.cbh-ch button.on{background:#1e1e1e;border-color:#1e1e1e;color:#fff}.cbh-ch button.on i{color:#d9b88f}
+.cbh-s{font-size:12.5px;color:#8a7f76;margin-top:2px}.cbh-s s{color:#8a7f76}
+.cbh-w{position:relative}
+.cbh-fl{display:none}
+@media(min-width:768px){.cbh-fl{display:grid;place-items:center;position:absolute;top:calc(50% - 60px);width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#1e1e1e;font:400 30px/1 Manrope,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.18);cursor:pointer;z-index:2;padding-bottom:4px}
+.cbh-fl[hidden]{display:none}.cbh-fl-i{left:-16px}.cbh-fl-d{right:-16px}.cbh-fl:hover{background:#1e1e1e;color:#fff}}
