@@ -53,7 +53,9 @@ function iniciar(s,E){
  var sol=new E.DirectionalLight(0xffffff,.8);sol.position.set(2.5,4,3.5);sol.castShadow=true;sol.shadow.mapSize.set(1024,1024);sol.shadow.camera.left=-2;sol.shadow.camera.right=2;sol.shadow.camera.top=2.5;sol.shadow.camera.bottom=-2;sc.add(sol);
  var piso=new E.Mesh(new E.PlaneGeometry(12,12),new E.ShadowMaterial({opacity:.16}));piso.rotation.x=-Math.PI/2;piso.receiveShadow=true;sc.add(piso);
  var piv=new E.Group();sc.add(piv);
- var mod=null,mov=[],tam=new E.Vector3(),dist=1,nd=0,cur=0,col=0,val=0,ultV=-1,dib=1,visible=false,corre=false;
+ var mod=null,mov=[],tam=new E.Vector3(),dist=1,nd=0,cur=0,col=0,val=0,ultV=-1,dib=1,visible=false,corre=false,hasta=0;
+ // las texturas de madera llegan después del primer dibujo: al cargar, se vuelve a dibujar
+ var lm=E.DefaultLoadingManager,prevOL=lm.onLoad;lm.onLoad=function(){try{prevOL&&prevOL.apply(this,arguments)}catch(x){}arrancar()};
  function encuadre(){var vf=cam.fov*Math.PI/360,hf=Math.atan(Math.tan(vf)*cam.aspect),an=Math.hypot(tam.x,tam.z+.5)*1.08,al=tam.y+.35;return Math.max(al/2/Math.tan(vf),an/2/Math.tan(hf))*1.08+tam.z*.6}
  function mover(x,A){var b=x.o;x.k==="s"?b.position.x=x.x+A*x.dx:x.k==="d"?b.position.z=x.z+A*x.d*1.45:x.k==="pl"?b.rotation.y=-A*1.65:x.k==="pr"?b.rotation.y=A*1.65:x.k==="f"?b.rotation.x=A*1.3:x.k==="b"?b.rotation.x=A*.6:(x.k==="F"||x.k==="G")&&(b.rotation.x=-A*1.15)}
  function pintarCol(){var o=MODS[cur];q(".ixcj-sw").innerHTML=PAL[o.pal].map(function(p,i){return '<button type="button" data-c="'+i+'" aria-label="'+p[0]+'"'+(i===col?' class="on"':"")+'>'+circ(p)+'</button>'}).join("")}
@@ -87,9 +89,10 @@ function iniciar(s,E){
    var tx=MODS[cur].tx;q(".ixcj-tx").textContent=tx[Math.min(tx.length-1,Math.floor(val*tx.length*.999))];dib=1}
   if(dib){dib=0;var soloCaj=nd===mov.length;piv.rotation.y=soloCaj?-.28:-.14;
    var dir=new E.Vector3(.16,.5,1).normalize().multiplyScalar(dist);cam.position.copy(dir).add(new E.Vector3(0,tam.y/2,0));cam.lookAt(0,tam.y*.5,0);r.render(sc,cam)}
-  if(px===null&&val===ultV){corre=false;return} // quieto: no gasta batería
+  if(px===null&&val===ultV&&performance.now()>hasta){corre=false;return} // quieto: no gasta batería
+  dib=1;
   requestAnimationFrame(loop)}
- function arrancar(){dib=1;if(!corre&&visible){corre=true;requestAnimationFrame(loop)}}
+ function arrancar(){dib=1;hasta=performance.now()+2500;if(!corre&&visible){corre=true;requestAnimationFrame(loop)}}
  new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible)arrancar()},{threshold:.05}).observe(box);
  if("ResizeObserver"in window)new ResizeObserver(function(){r.setSize(Wd(),Hd());cam.aspect=Wd()/Hd();cam.updateProjectionMatrix();dist=encuadre();arrancar()}).observe(box);
  elegir(0);
