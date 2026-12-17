@@ -175,7 +175,7 @@ function precioCombos(){
     var a=q('a[href*="/productos/"]',c),h=slug(a&&a.getAttribute("href"));if(!/^(combo-|par-de-mesas)/.test(h))return;
     var p=q(".js-payment-discount-price-product",c);if(!p||p.getAttribute("data-nc"))return;
     var r=(+p.getAttribute("data-priceraw-without-shipping")||0)/100||num(p.textContent),par=/^par-/.test(h),ah=par?15000:30000;if(r<=ah)return;
-    p.setAttribute("data-nc",1);p.textContent=pl(r-ah)+" ";
+    p.setAttribute("data-nc",1);if(!/^combo-living-(panel-9090-para-tv-65-modulo-moderno-1-80m|modulo-moderno-2-40-mesa-ratona-clasica)$/.test(h))p.textContent=pl(r-ah)+" ";/* esos 2 combos ya tienen el ahorro restado en Tiendanube */
     var t=d.createElement("div");t.className="nl-ah";t.textContent="Ya con "+pl(ah)+" de ahorro"+(par?"":" por combo");
     var b=p.closest(".js-payment-discount-price-product-container")||p;b.parentNode.insertBefore(t,b.nextSibling);
   });
