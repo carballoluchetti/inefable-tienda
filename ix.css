@@ -6944,3 +6944,7 @@ header svg.cart-icon{overflow:visible}
 @media(max-width:767px){body.ck-show.sb-show .wa-fl{bottom:calc(var(--ckh,66px) + 88px)!important}}
 /* 17/12/2026: en "Diseñá tu mueble" se sacó "¿No sabés cuál elegir?" (pedido de Astor): queda un solo botón */
 .dzh .ixt{grid-template-columns:1fr}
+/* 17/12/2026 remate Placard Oxford: aviso en fichas de placards (mejoras-1712.js). Borrar cuando se venda. */
+.ixofa{display:flex;gap:12px;align-items:center;margin:14px 0;padding:12px;border:1.5px solid #c79f6b;border-radius:14px;background:#fbf6ef;color:#1e1e1e!important;text-decoration:none!important}
+.ixofa i{flex:0 0 64px;height:64px;border-radius:10px;background:#fff center/cover no-repeat}
+.ixofa div{font-size:13.5px;line-height:1.35}.ixofa b{display:block;font:700 14px Montserrat,sans-serif;margin-bottom:2px}.ixofa u{color:#9b7444;font-weight:700;text-decoration:none}
