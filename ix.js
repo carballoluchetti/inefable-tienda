@@ -12168,6 +12168,7 @@ function armar(){
  var cuenta={};
  cs.forEach(function(c){var t=tipo(c.getAttribute("href")||"");c.setAttribute("data-t",t);cuenta[t]=(cuenta[t]||0)+1;
   var ah=num((c.querySelector(".cbh-im em")||{}).textContent),pr=c.querySelector(".cbh-p"),ef=num(pr&&pr.firstChild&&pr.firstChild.textContent);
+  var tl=c.querySelector(".cbh-l"),li=num(tl&&tl.textContent);if(tl&&li&&!/cuotas/.test(tl.textContent))tl.textContent="o 3 cuotas de "+pe(li/3);
   if(ah&&ef&&pr&&!c.querySelector(".cbh-s")){var x=document.createElement("span");x.className="cbh-s";x.innerHTML="Separados <s>"+pe(ef+ah)+"</s>";pr.before(x)}});
  var ch=document.createElement("div");ch.className="cbh-ch";
  ch.innerHTML='<button type="button" class="on" data-t="">Todos <i>'+cs.length+'</i></button>'+["d","c","l","m"].filter(function(t){return cuenta[t]}).map(function(t){return '<button type="button" data-t="'+t+'">'+NOM[t]+' <i>'+cuenta[t]+'</i></button>'}).join("");
