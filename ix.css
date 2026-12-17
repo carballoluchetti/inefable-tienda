@@ -6878,14 +6878,13 @@ html:not(.hx-sc) body.template-home header.js-head-main .js-search-form button s
 /* 16/12/2026: el zoom se frena cuando la portada no está en pantalla */
 .hx-quieto .hx-f img{animation-play-state:paused}
 
-/* 18/12/2026, pedido por Astor: categorías centradas y que entren en cualquier compu (antes se cortaban a la derecha según el ancho de pantalla) */
+/* 18/12/2026, pedido por Astor: categorías alineadas a la izquierda (se probó centradas y quedaba mejor a la izquierda, junto al logo) y que entren en cualquier compu (antes se cortaban a la derecha según el ancho de pantalla) */
 @media(min-width:768px){
- .js-menu-and-banners-row>.row{justify-content:center;flex-wrap:nowrap}
+ .js-menu-and-banners-row>.row{justify-content:flex-start;flex-wrap:nowrap}
  .js-menu-and-banners-row .js-desktop-nav-col{flex:0 1 auto;width:auto;max-width:none;min-width:0}
- .js-menu-and-banners-row .js-nav-desktop-list{display:flex;justify-content:center;align-items:stretch;flex-wrap:nowrap}
+ .js-menu-and-banners-row .js-nav-desktop-list{display:flex;justify-content:flex-start;align-items:stretch;flex-wrap:nowrap}
 }
 @media(min-width:768px) and (max-width:1439px){.js-menu-and-banners-row .js-nav-desktop-list>li>.nav-item-container>a,.js-menu-and-banners-row .js-nav-desktop-list>li>a{font-size:13px}}
-@media(min-width:1400px){.js-menu-and-banners-row>.row{transform:translateX(15px)}}
 @media(min-width:768px){.js-menu-and-banners-row .js-nav-desktop-list.nav-desktop-with-scroll{margin-left:0!important;margin-right:0!important;overflow:visible!important}.js-menu-and-banners-row .js-nav-desktop-list-arrow{display:none!important}}
 @media(min-width:768px){.js-menu-and-banners-row .js-nav-desktop-list>li,.js-menu-and-banners-row .js-nav-desktop-list>li a{white-space:nowrap}}
 /* si no entran todas en una línea, se esconden las menos importantes (están también en el pie y en el menú del celular) */
