@@ -68,7 +68,8 @@ function extras(){
     var e=document.createElement("span");e.className="fz-es";e.setAttribute("aria-hidden","true");e.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 1 L14.2 9.8 L23 12 L14.2 14.2 L12 23 L9.8 14.2 L1 12 L9.8 9.8 Z" fill="#d4a940"/></svg>';nw.appendChild(e);h.appendChild(nw)}}
   var fb=document.querySelector("footer .ftn-b > p");if(fb&&!document.querySelector(".fz-msj")){var p=document.createElement("p");p.className="fz-msj";p.innerHTML='¡Felices fiestas! 🎄 Gracias por elegirnos este año.';fb.parentNode.insertBefore(p,fb)}
 }
-function ponerG(){[['[data-store="home-banner-news"]',"fz-gu-r"],["footer.js-footer, body>footer","fz-gu-f"]].forEach(function(p){var el=document.querySelector(p[0]);if(!el)return;var ya=document.querySelector("."+p[1]);if(ya){if(ya.nextElementSibling!==el)el.parentNode.insertBefore(ya,el);return}
-  var g=document.createElement("div");g.className="fz-gu "+p[1];g.innerHTML=guirnalda(Math.max(360,document.documentElement.clientWidth));el.parentNode.insertBefore(g,el)})}
+// 17/12/2026: la guirnalda va ADENTRO de su sección (antes iba al lado y otro código reordenaba las secciones cada segundo: aparecía y desaparecía)
+function ponerG(){[['[data-store="home-banner-news"]',"fz-gu-r"],["footer.js-footer, body>footer","fz-gu-f"]].forEach(function(p){var el=document.querySelector(p[0]);if(!el)return;var ya=document.querySelector("."+p[1]);if(ya&&ya.parentNode===el)return;if(ya)ya.remove();
+  var g=document.createElement("div");g.className="fz-gu "+p[1];g.innerHTML=guirnalda(Math.max(360,document.documentElement.clientWidth));el.insertBefore(g,el.firstChild);el.classList.add("fz-con-"+p[1].slice(-1))})}
 addEventListener("resize",poner);poner();ponerG();extras();var k=0,iv=setInterval(function(){poner();ponerG();extras();if(++k>30)clearInterval(iv)},1000);
 })();

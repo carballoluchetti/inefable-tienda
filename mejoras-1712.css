@@ -4,3 +4,5 @@
 /* 16/12/2026: en la ficha (celular), la barra "Comprar" sube mientras se ve el aviso de cookies */
 @media(max-width:767px){body.ck-show .sb{bottom:var(--ckh,66px)}}
 @media(max-width:767px){body.ck-show.sb-show .wa-fl{bottom:calc(var(--ckh,66px) + 88px)!important}}
+/* 17/12/2026: en "Diseñá tu mueble" se sacó "¿No sabés cuál elegir?" (pedido de Astor): queda un solo botón */
+.dzh .ixt{grid-template-columns:1fr}

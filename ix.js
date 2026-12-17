@@ -1798,7 +1798,7 @@ window.ixVigilar=function(fn,o){o=o||{};
           a +
           'dz5.mp4" aria-label="Video del diseñador: medidas, colores y puertas que se abren"></video>',
         n =
-          '<section class="dzh"><div class="dzh-in"><div class="dzh-tx"><p class="dzh-eb">DISEÑÁ TU MUEBLE</p><h2>Elegí la medida y el color.<br><span>Miralo en 3D antes de pedirlo.</span></h2><p>Cambiás las medidas y los colores, y ves el precio al instante.</p><a class="dzh-bt" href="/disena-tu-mueble/">Diseñar mi mueble <i>→</i></a><div class="ixt"><button type="button" class="ixt-b" data-t="amb"><b>Armá tu ambiente en 3D</b><span>Juntá varios muebles y miralos en un living, dormitorio o cocina</span></button><button type="button" class="ixt-b" data-t="quiz"><b>¿No sabés cuál elegir?</b><span>Encontrá tu mueble en 4 preguntas</span></button></div></div><a class="dzh-ph" href="/disena-tu-mueble/" aria-label="Ir a Diseñá tu mueble">' +
+          '<section class="dzh"><div class="dzh-in"><div class="dzh-tx"><p class="dzh-eb">DISEÑÁ TU MUEBLE</p><h2>Elegí la medida y el color.<br><span>Miralo en 3D antes de pedirlo.</span></h2><p>Cambiás las medidas y los colores, y ves el precio al instante.</p><a class="dzh-bt" href="/disena-tu-mueble/">Diseñar mi mueble <i>→</i></a><div class="ixt"><button type="button" class="ixt-b" data-t="amb"><b>Armá tu ambiente en 3D</b><span>Juntá varios muebles y miralos en un living, dormitorio o cocina</span></button></div></div><a class="dzh-ph" href="/disena-tu-mueble/" aria-label="Ir a Diseñá tu mueble">' +
           o +
           "</a></div></section>";
       (t.insertAdjacentHTML("afterend", n),
@@ -11810,7 +11810,16 @@ function resenas(){
   var C=s.constructor;s.destroy(true,true);
   var ns=new C(c,{loop:true,slidesPerView:1.15,spaceBetween:15,breakpoints:{768:{slidesPerView:3},1200:{slidesPerView:4}},speed:innerWidth<768?4800:3800,autoplay:{delay:0,disableOnInteraction:false}});
   // se frena cuando no está en pantalla (16/12/2026)
-  if("IntersectionObserver"in window&&ns.autoplay)new IntersectionObserver(function(e){try{e[0].isIntersecting?ns.autoplay.start():ns.autoplay.stop()}catch(x){}}).observe(c);
+  // 17/12/2026: a veces quedaba trabado a mitad de un movimiento (no terminaba nunca). Si está en pantalla y no se movió en 2 s, se reinicia.
+  if(!ns.autoplay)return;
+  var tocando=false,ult=null,vig=null,ver=false;
+  c.addEventListener("pointerdown",function(){tocando=true},{passive:true});
+  addEventListener("pointerup",function(){tocando=false},{passive:true});addEventListener("pointercancel",function(){tocando=false},{passive:true});
+  function revivir(){try{ns.autoplay.stop();ns.animating=false;ns.autoplay.paused=false;ns.setTransition(0);ns.slideTo(ns.activeIndex,0,false);ns.autoplay.start()}catch(x){}}
+  function mirar(){if(!ver||tocando||document.hidden){ult=null;return}var t=Math.round(ns.getTranslate());if(ult!==null&&t===ult)revivir();ult=t}
+  if("IntersectionObserver"in window)new IntersectionObserver(function(e){ver=e[0].isIntersecting;ult=null;
+    if(ver){revivir();if(!vig)vig=setInterval(mirar,2000)}else{try{ns.autoplay.stop()}catch(x){}clearInterval(vig);vig=null}}).observe(c);
+  else setInterval(function(){ver=true;mirar()},2000);
 }
 function tapa(){
   var w=q(".wa-fl");if(!w)return;var si=false;
@@ -11991,8 +12000,9 @@ function extras(){
     var e=document.createElement("span");e.className="fz-es";e.setAttribute("aria-hidden","true");e.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 1 L14.2 9.8 L23 12 L14.2 14.2 L12 23 L9.8 14.2 L1 12 L9.8 9.8 Z" fill="#d4a940"/></svg>';nw.appendChild(e);h.appendChild(nw)}}
   var fb=document.querySelector("footer .ftn-b > p");if(fb&&!document.querySelector(".fz-msj")){var p=document.createElement("p");p.className="fz-msj";p.innerHTML='¡Felices fiestas! 🎄 Gracias por elegirnos este año.';fb.parentNode.insertBefore(p,fb)}
 }
-function ponerG(){[['[data-store="home-banner-news"]',"fz-gu-r"],["footer.js-footer, body>footer","fz-gu-f"]].forEach(function(p){var el=document.querySelector(p[0]);if(!el)return;var ya=document.querySelector("."+p[1]);if(ya){if(ya.nextElementSibling!==el)el.parentNode.insertBefore(ya,el);return}
-  var g=document.createElement("div");g.className="fz-gu "+p[1];g.innerHTML=guirnalda(Math.max(360,document.documentElement.clientWidth));el.parentNode.insertBefore(g,el)})}
+// 17/12/2026: la guirnalda va ADENTRO de su sección (antes iba al lado y otro código reordenaba las secciones cada segundo: aparecía y desaparecía)
+function ponerG(){[['[data-store="home-banner-news"]',"fz-gu-r"],["footer.js-footer, body>footer","fz-gu-f"]].forEach(function(p){var el=document.querySelector(p[0]);if(!el)return;var ya=document.querySelector("."+p[1]);if(ya&&ya.parentNode===el)return;if(ya)ya.remove();
+  var g=document.createElement("div");g.className="fz-gu "+p[1];g.innerHTML=guirnalda(Math.max(360,document.documentElement.clientWidth));el.insertBefore(g,el.firstChild);el.classList.add("fz-con-"+p[1].slice(-1))})}
 addEventListener("resize",poner);poner();ponerG();extras();var k=0,iv=setInterval(function(){poner();ponerG();extras();if(++k>30)clearInterval(iv)},1000);
 })();
 
@@ -12100,4 +12110,14 @@ function iniciar(s,E){
  elegir(0);
 }
 ixVigilar(poner,{seg:10});
+})();
+
+/* ===== mejoras-1712.js ===== */
+// 17/12/2026, pedido por Astor: en el inicio el menú de arriba es transparente desde que abre la página.
+// Se pinta solo cuando la persona baja (clase hx-sc en <html>).
+(function(){
+if(!document.body||!document.body.classList.contains("template-home"))return;
+var de=document.documentElement,pend=0;
+function paso(){pend=0;de.classList.toggle("hx-sc",scrollY>=30)}
+paso();addEventListener("scroll",function(){if(!pend){pend=1;requestAnimationFrame(paso)}},{passive:true});
 })();

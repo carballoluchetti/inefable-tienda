@@ -515,7 +515,7 @@
           a +
           'dz5.mp4" aria-label="Video del diseñador: medidas, colores y puertas que se abren"></video>',
         n =
-          '<section class="dzh"><div class="dzh-in"><div class="dzh-tx"><p class="dzh-eb">DISEÑÁ TU MUEBLE</p><h2>Elegí la medida y el color.<br><span>Miralo en 3D antes de pedirlo.</span></h2><p>Cambiás las medidas y los colores, y ves el precio al instante.</p><a class="dzh-bt" href="/disena-tu-mueble/">Diseñar mi mueble <i>→</i></a><div class="ixt"><button type="button" class="ixt-b" data-t="amb"><b>Armá tu ambiente en 3D</b><span>Juntá varios muebles y miralos en un living, dormitorio o cocina</span></button><button type="button" class="ixt-b" data-t="quiz"><b>¿No sabés cuál elegir?</b><span>Encontrá tu mueble en 4 preguntas</span></button></div></div><a class="dzh-ph" href="/disena-tu-mueble/" aria-label="Ir a Diseñá tu mueble">' +
+          '<section class="dzh"><div class="dzh-in"><div class="dzh-tx"><p class="dzh-eb">DISEÑÁ TU MUEBLE</p><h2>Elegí la medida y el color.<br><span>Miralo en 3D antes de pedirlo.</span></h2><p>Cambiás las medidas y los colores, y ves el precio al instante.</p><a class="dzh-bt" href="/disena-tu-mueble/">Diseñar mi mueble <i>→</i></a><div class="ixt"><button type="button" class="ixt-b" data-t="amb"><b>Armá tu ambiente en 3D</b><span>Juntá varios muebles y miralos en un living, dormitorio o cocina</span></button></div></div><a class="dzh-ph" href="/disena-tu-mueble/" aria-label="Ir a Diseñá tu mueble">' +
           o +
           "</a></div></section>";
       (t.insertAdjacentHTML("afterend", n),

@@ -23,7 +23,16 @@ function resenas(){
   var C=s.constructor;s.destroy(true,true);
   var ns=new C(c,{loop:true,slidesPerView:1.15,spaceBetween:15,breakpoints:{768:{slidesPerView:3},1200:{slidesPerView:4}},speed:innerWidth<768?4800:3800,autoplay:{delay:0,disableOnInteraction:false}});
   // se frena cuando no está en pantalla (16/12/2026)
-  if("IntersectionObserver"in window&&ns.autoplay)new IntersectionObserver(function(e){try{e[0].isIntersecting?ns.autoplay.start():ns.autoplay.stop()}catch(x){}}).observe(c);
+  // 17/12/2026: a veces quedaba trabado a mitad de un movimiento (no terminaba nunca). Si está en pantalla y no se movió en 2 s, se reinicia.
+  if(!ns.autoplay)return;
+  var tocando=false,ult=null,vig=null,ver=false;
+  c.addEventListener("pointerdown",function(){tocando=true},{passive:true});
+  addEventListener("pointerup",function(){tocando=false},{passive:true});addEventListener("pointercancel",function(){tocando=false},{passive:true});
+  function revivir(){try{ns.autoplay.stop();ns.animating=false;ns.autoplay.paused=false;ns.setTransition(0);ns.slideTo(ns.activeIndex,0,false);ns.autoplay.start()}catch(x){}}
+  function mirar(){if(!ver||tocando||document.hidden){ult=null;return}var t=Math.round(ns.getTranslate());if(ult!==null&&t===ult)revivir();ult=t}
+  if("IntersectionObserver"in window)new IntersectionObserver(function(e){ver=e[0].isIntersecting;ult=null;
+    if(ver){revivir();if(!vig)vig=setInterval(mirar,2000)}else{try{ns.autoplay.stop()}catch(x){}clearInterval(vig);vig=null}}).observe(c);
+  else setInterval(function(){ver=true;mirar()},2000);
 }
 function tapa(){
   var w=q(".wa-fl");if(!w)return;var si=false;

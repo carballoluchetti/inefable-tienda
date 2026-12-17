@@ -4,7 +4,8 @@
 .fz-g svg{display:block;width:100%;height:auto;overflow:visible}
 .fz-gu{position:relative;height:58px;overflow:hidden;pointer-events:none;line-height:0}
 .fz-gu svg{display:block}
-.fz-gu-r{margin-bottom:-24px;z-index:2}
+.fz-gu-r{position:absolute;left:0;right:0;top:-34px;z-index:2}
+.fz-con-r{margin-top:34px!important}
 .fz-gu-f{margin-bottom:-26px;z-index:2}
 .fz-lw .fz-g{filter:drop-shadow(0 1.5px 1.5px rgba(0,0,0,.3))}
 a .fz-mn{position:absolute;width:19px;top:50%;margin-top:-15px;left:2px;pointer-events:none;line-height:0;z-index:2;transform:rotate(-12deg);filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
