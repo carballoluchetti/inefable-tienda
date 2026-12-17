@@ -1,9 +1,9 @@
 ;(function(){
 // 17/12/2026 — Inicio: sección "Mirá cómo abren sus cajones" (de la maqueta del inicio nuevo).
 // Un mueble en 3D (el mismo armador que el diseñador y "Ver en 3D"): el cliente desliza el dedo y se abren cajones y puertas.
-// Va donde estaba "Hecho a medida" (debajo de los videos). three.js se carga recién cuando la sección se acerca a la pantalla,
-// y solo se dibuja mientras se ve.
-var d=document;if(location.pathname!=="/"||d.querySelector(".ixcj"))return;
+// Es una segunda pestaña dentro de "Diseñá tu mueble" (pedido de Astor: no sumar secciones). three.js se carga recién
+// cuando el cliente toca la pestaña, y solo se dibuja mientras lo mueve.
+var d=document;if(location.pathname!=="/"||d.querySelector(".ixcj-in"))return;
 var T="";
 var MODS=[
  {b:"Cómoda",t:"Cómoda 6 Cajones 1.60m",s:"comoda-6-cajones-grande",m:[160,75,40],col:0,pal:"J",u:"/productos/comoda-6-cajones-grande/",v:"Ver la cómoda",tx:["Deslizá el dedo para abrir los cajones.","Cajones amplios, de punta a punta del mueble.","Si querés, los pedís con correderas telescópicas: abren hasta el fondo.","La hacemos en tu medida y en tus colores, y te llega armada."]},
@@ -19,19 +19,26 @@ var HEX={Blanco:"#f3f1ec",Negro:"#2b2b2b",Wengue:"#4b382c",Riviera:"#bb9670",Lar
 function circ(p){var a=HEX[p[1]],b=HEX[p[3]||p[2]];return '<i style="background:'+(a===b?a:"linear-gradient(135deg,"+a+" 50%,"+b+" 50%)")+'"></i>'}
 
 function poner(){
- if(d.querySelector(".ixcj"))return true;
- var ref=d.querySelector(".ixv-w")||d.querySelector(".ivr");if(!ref||!ref.parentNode)return false;
+ if(d.querySelector(".ixcj-in"))return true;
+ var sec=d.querySelector(".dzh"),din=sec&&sec.querySelector(".dzh-in");if(!din)return false;
  if(typeof window.__ixKt!=="function"||typeof window.__ixThree!=="function")return false;
- var s=d.createElement("section");s.className="ixcj";s.setAttribute("aria-label","Mirá cómo abren sus cajones");
- s.innerHTML='<div class="ixcj-in"><div class="ixcj-top"><p class="ixcj-k" id="ixcjK">Cómoda 6 Cajones · en 3D</p><h2 id="ixcjH">Mirá cómo abren sus cajones</h2></div>'+
+ // dos pestañas dentro de la misma sección: "Diseñá tu mueble" (lo de siempre) y el 3D que se abre
+ var tabs=d.createElement("div");tabs.className="ixcj-tabs";tabs.setAttribute("role","tablist");
+ tabs.innerHTML='<button type="button" role="tab" aria-selected="true" class="on" data-p="dz">Diseñá tu mueble</button><button type="button" role="tab" aria-selected="false" data-p="cj">Mirá cómo se abre</button>';
+ var s=d.createElement("div");s.className="ixcj-in";s.hidden=true;s.setAttribute("role","tabpanel");
+ s.innerHTML='<div class="ixcj-top"><p class="ixcj-k" id="ixcjK">Cómoda 6 Cajones · en 3D</p><h2 id="ixcjH">Mirá cómo abren sus cajones</h2></div>'+
   '<div class="ixcj-mods">'+MODS.map(function(o,i){return '<button type="button" data-i="'+i+'"'+(i?"":' class="on"')+'>'+o.b+'</button>'}).join("")+'</div>'+
   '<div class="ixcj-esc"><div class="ixcj-hint">Deslizá el dedo sobre el mueble para abrirlo <i>→</i></div><div class="ixcj-ld">Cargando 3D…</div></div>'+
   '<div class="ixcj-pie"><div class="ixcj-sw"></div><div class="ixcj-cn">Colores: <b></b></div><p class="ixcj-tx">'+MODS[0].tx[0]+'</p>'+
-  '<div class="ixcj-bts"><a class="ixcj-bt p" href="/disena-tu-mueble/?m='+MODS[0].s+'">Diseñá el tuyo</a><a class="ixcj-bt ixcj-ver" href="'+MODS[0].u+'">'+MODS[0].v+'</a></div></div></div>';
- ref.parentNode.insertBefore(s,ref.nextSibling);
- var lejos=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;lejos.disconnect();
-   window.__ixThree().then(function(E){try{iniciar(s,E)}catch(e){fallo(s)}},function(){fallo(s)})},{rootMargin:"900px 0px"});
- lejos.observe(s);
+  '<div class="ixcj-bts"><a class="ixcj-bt p" href="/disena-tu-mueble/?m='+MODS[0].s+'">Diseñá el tuyo</a><a class="ixcj-bt ixcj-ver" href="'+MODS[0].u+'">'+MODS[0].v+'</a></div></div>';
+ sec.classList.add("ixcj-sec");sec.insertBefore(tabs,din);din.after(s);
+ var cargado=false;
+ tabs.addEventListener("click",function(e){var bt=e.target.closest("button");if(!bt)return;var cj=bt.dataset.p==="cj";
+  [].forEach.call(tabs.children,function(x){var on=x===bt;x.classList.toggle("on",on);x.setAttribute("aria-selected",on?"true":"false")});
+  din.hidden=cj;s.hidden=!cj;
+  var v=din.querySelector("video");if(v&&cj)try{v.pause()}catch(x){}
+  if(cj&&!cargado){cargado=true;window.__ixThree().then(function(E){try{iniciar(s,E)}catch(x){fallo(s)}},function(){fallo(s)})}
+  });
  return true;
 }
 function fallo(s){var l=s.querySelector(".ixcj-ld");if(l)l.textContent="No pudimos cargar el 3D en este dispositivo."}

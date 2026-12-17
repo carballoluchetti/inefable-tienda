@@ -6899,11 +6899,14 @@ header svg.cart-icon{overflow:visible}
 
 /* ===== cajones.css ===== */
 /* 17/12/2026 — Inicio: "Mirá cómo abren sus cajones" (cajones.js) */
-.ixcj{padding:28px 16px 22px}
-.ixcj-in{background:#f6efe6;border-radius:18px;overflow:hidden;max-width:760px;margin:0 auto;padding-bottom:20px}
+.ixcj-tabs{display:flex;gap:4px;max-width:440px;margin:0 auto 12px;padding:4px;background:#efe5d8;border-radius:999px}
+.ixcj-tabs button{flex:1;min-height:40px;border:0;border-radius:999px;background:none;color:#4a4038;font:700 14px Manrope,sans-serif;cursor:pointer;padding:0 10px}
+.ixcj-tabs button.on{background:#1e1e1e;color:#fff}
+.dzh .dzh-in[hidden],.ixcj-in[hidden]{display:none!important}
+.ixcj-in{background:#f6efe6;border-radius:18px;overflow:hidden;max-width:1140px;margin:0 auto;padding-bottom:20px}
 .ixcj-top{padding:24px 18px 0;text-align:center}
 .ixcj-k{margin:0;font:700 13px Montserrat,sans-serif;letter-spacing:.06em;color:#9b7444}
-.ixcj h2{margin:6px 0 0;font:700 24px/1.15 Montserrat,sans-serif;color:#1e1e1e}
+.ixcj-in h2{margin:6px 0 0;font:700 24px/1.15 Montserrat,sans-serif;color:#1e1e1e}
 .ixcj-mods{display:flex;gap:6px;overflow-x:auto;padding:14px 18px 0;scrollbar-width:none}
 .ixcj-mods::-webkit-scrollbar{display:none}
 .ixcj-mods button{flex:none;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid #cdbca6;background:#fff;color:#1e1e1e;font:700 13.5px Manrope,sans-serif;cursor:pointer}
@@ -6926,7 +6929,7 @@ header svg.cart-icon{overflow:visible}
 .ixcj-bts{display:flex;gap:8px;max-width:440px;margin:0 auto}
 .ixcj-bt{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 12px;border-radius:999px;font:700 14.5px Manrope,sans-serif;border:1.5px solid #1e1e1e;background:#fff;color:#1e1e1e!important;text-decoration:none!important;text-align:center}
 .ixcj-bt.p{background:#1e1e1e;color:#fff!important}
-@media(min-width:768px){.ixcj{padding:40px 16px 30px}.ixcj h2{font-size:30px}.ixcj-esc{height:420px}.ixcj-mods{justify-content:center}}
+@media(min-width:768px){.ixcj-in h2{font-size:30px}.ixcj-esc{height:420px}.ixcj-mods{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.ixcj-hint i{animation:none}}
 
 /* ===== mejoras-1712.css ===== */
