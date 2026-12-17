@@ -45,7 +45,7 @@ function armar(){
  var s=document.querySelector("section.cbh");if(!s||s.getAttribute("data-ix"))return !!s;
  var row=s.querySelector(".cbh-row"),cs=[].slice.call(s.querySelectorAll(".cbh-c"));if(!row||!cs.length)return false;
  s.setAttribute("data-ix","1");
- var h2=s.querySelector("h2"),p=s.querySelector(".cbh-hd p");
+ var h2=s.querySelector("h2"),p=s.querySelector(".cbh-hd p:not(.cbh-eb)");
  if(h2)h2.innerHTML="Armá tu combo y <span>ahorrá hasta $30.000</span>";
  if(p)p.textContent="Mismos colores en todo el combo y elegís los modelos. El descuento es pagando en efectivo.";
  var cuenta={};
