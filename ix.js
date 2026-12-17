@@ -11869,8 +11869,8 @@ var sec=document.querySelector('[data-store="home-banner-promotional"]');if(!sec
 // Portada: 2 muebles que pasan solos cada 6 segundos (se frena si el cliente la toca).
 var F="https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@c1b35a7/pt/";
 var PORTADA=[
- // 17/12/2026 remate (1 sola unidad). Cuando se venda: borrar esta línea y el aviso de mejoras-1712.js. "antes" = precio normal en efectivo.
- {slug:"placard-oxford-en-stock-pcqr8",nombre:"Placard Oxford Kendall y blanco",etiqueta:"Remate · 1 sola unidad",antes:384600,cel:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@1cfc8e6d43/pt/placard-cel.jpg",pc:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@1cfc8e6d43/pt/placard-pc.jpg"},
+ // 17/12/2026 placard en stock, oferta única (1 sola unidad). Cuando se venda: borrar esta línea y el aviso de mejoras-1712.js. "antes" = precio normal en efectivo.
+ {slug:"placard-oxford-en-stock-pcqr8",nombre:"Placard Oxford Kendall y blanco",etiqueta:"Stock · Oferta única",antes:384600,cel:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@1cfc8e6d43/pt/placard-cel.jpg",pc:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@9d3c256ea5/pt/placard-pc2.jpg"},
  {slug:"modulo-moderno-2-40",nombre:"Módulo para TV Moderno 2.40m",etiqueta:"#1 más vendido",cel:F+"modulo-cel.jpg",pc:F+"modulo-pc.jpg"},
  {slug:"comoda-9-cajones-grande",nombre:"Cómoda 9 Cajones 1.80m",etiqueta:"#2 más vendido",cel:F+"comoda-cel.jpg",pc:F+"comoda-pc.jpg"},
 ];
@@ -12135,7 +12135,7 @@ function poner(){
  var t=(document.querySelector("h1")||{}).textContent||"";if(!/placard/i.test(t))return true;
  var ref=document.querySelector(".js-product-form");if(!ref)return false;
  var a=document.createElement("a");a.className="ixofa";a.href=URL_OF;
- a.innerHTML='<i style="background-image:url('+IMG+')"></i><div><b>Tenemos un Placard Oxford a precio de remate</b>Kendall con frente blanco, 1 sola unidad: $350.000 en efectivo (precio normal $384.600). <u>Ver oferta →</u></div>';
+ a.innerHTML='<i style="background-image:url('+IMG+')"></i><div><b>Placard Oxford en stock · Oferta única</b>Kendall con frente blanco, 1 sola unidad: $350.000 en efectivo (precio normal $384.600). <u>Ver oferta →</u></div>';
  ref.parentNode.insertBefore(a,ref);return true}
 if(!poner()){var n=0,iv=setInterval(function(){if(poner()||++n>20)clearInterval(iv)},500)}
 })();

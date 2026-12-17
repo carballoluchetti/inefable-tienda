@@ -18,7 +18,7 @@ function poner(){
  var t=(document.querySelector("h1")||{}).textContent||"";if(!/placard/i.test(t))return true;
  var ref=document.querySelector(".js-product-form");if(!ref)return false;
  var a=document.createElement("a");a.className="ixofa";a.href=URL_OF;
- a.innerHTML='<i style="background-image:url('+IMG+')"></i><div><b>Tenemos un Placard Oxford a precio de remate</b>Kendall con frente blanco, 1 sola unidad: $350.000 en efectivo (precio normal $384.600). <u>Ver oferta →</u></div>';
+ a.innerHTML='<i style="background-image:url('+IMG+')"></i><div><b>Placard Oxford en stock · Oferta única</b>Kendall con frente blanco, 1 sola unidad: $350.000 en efectivo (precio normal $384.600). <u>Ver oferta →</u></div>';
  ref.parentNode.insertBefore(a,ref);return true}
 if(!poner()){var n=0,iv=setInterval(function(){if(poner()||++n>20)clearInterval(iv)},500)}
 })();
