@@ -708,7 +708,7 @@
           u(".ab"),
           u(".ivh"),
           u(".ixv-w") || u(".ivr"),
-          u(".tm"),
+          u(".ixcj"),
           u(".ig2"),
           u(".wrs-w"),
         ].filter(function (r) {
