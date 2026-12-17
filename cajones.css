@@ -29,5 +29,6 @@
 .ixcj-bts{display:flex;gap:8px;max-width:440px;margin:0 auto}
 .ixcj-bt{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 12px;border-radius:999px;font:700 14.5px Manrope,sans-serif;border:1.5px solid #1e1e1e;background:#fff;color:#1e1e1e!important;text-decoration:none!important;text-align:center}
 .ixcj-bt.p{background:#1e1e1e;color:#fff!important}
-@media(min-width:768px){.ixcj-in h2{font-size:30px}.ixcj-esc{height:420px}.ixcj-mods{justify-content:center}}
+@media(min-width:768px){.ixcj-in h2{font-size:30px}.ixcj-esc{height:420px;max-width:760px;margin:0 auto}.ixcj-mods{justify-content:center}}
+.ixcj-in p,.ixcj-cn{text-align:center!important}
 @media(prefers-reduced-motion:reduce){.ixcj-hint i{animation:none}}

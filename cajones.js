@@ -15,6 +15,9 @@ var MODS=[
 // colores que se venden: [nombre, cuerpo, frente, tapa]
 var PAL={J:[["Kendall y blanco","Kendall","Blanco"],["Blanco","Blanco","Blanco"],["Negro y blanco","Negro","Blanco"],["Todo Kendall","Kendall","Kendall"],["Wengue y blanco","Wengue","Blanco"],["Gris y blanco","Macadam","Blanco"]],
  L:[["Negro y Riviera","Negro","Negro","Riviera"],["Blanco","Blanco","Blanco"],["Negro","Negro","Negro"],["Riviera","Riviera","Riviera"],["Wengue","Wengue","Wengue"],["Larice","Larice","Larice"]]};
+// en la compu se arrastra con el mouse
+var MOUSE=window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches;
+function txt(t){return MOUSE?t.replace("Deslizá el dedo sobre el mueble","Arrastrá el mueble con el mouse").replace("Deslizá el dedo","Arrastrá con el mouse"):t}
 var HEX={Blanco:"#f3f1ec",Negro:"#2b2b2b",Wengue:"#4b382c",Riviera:"#bb9670",Larice:"#cdbba5",Kendall:"#d2bd9d",Macadam:"#858783"};
 function circ(p){var a=HEX[p[1]],b=HEX[p[3]||p[2]];return '<i style="background:'+(a===b?a:"linear-gradient(135deg,"+a+" 50%,"+b+" 50%)")+'"></i>'}
 
@@ -28,8 +31,8 @@ function poner(){
  var s=d.createElement("div");s.className="ixcj-in";s.hidden=true;s.setAttribute("role","tabpanel");
  s.innerHTML='<div class="ixcj-top"><p class="ixcj-k" id="ixcjK">Cómoda 6 Cajones · en 3D</p><h2 id="ixcjH">Mirá cómo abren sus cajones</h2></div>'+
   '<div class="ixcj-mods">'+MODS.map(function(o,i){return '<button type="button" data-i="'+i+'"'+(i?"":' class="on"')+'>'+o.b+'</button>'}).join("")+'</div>'+
-  '<div class="ixcj-esc"><div class="ixcj-hint">Deslizá el dedo sobre el mueble para abrirlo <i>→</i></div><div class="ixcj-ld">Cargando 3D…</div></div>'+
-  '<div class="ixcj-pie"><div class="ixcj-sw"></div><div class="ixcj-cn">Colores: <b></b></div><p class="ixcj-tx">'+MODS[0].tx[0]+'</p>'+
+  '<div class="ixcj-esc"><div class="ixcj-hint">'+txt("Deslizá el dedo sobre el mueble para abrirlo")+' <i>→</i></div><div class="ixcj-ld">Cargando 3D…</div></div>'+
+  '<div class="ixcj-pie"><div class="ixcj-sw"></div><div class="ixcj-cn">Colores: <b></b></div><p class="ixcj-tx">'+txt(MODS[0].tx[0])+'</p>'+
   '<div class="ixcj-bts"><a class="ixcj-bt p" href="/disena-tu-mueble/?m='+MODS[0].s+'">Diseñá el tuyo</a><a class="ixcj-bt ixcj-ver" href="'+MODS[0].u+'">'+MODS[0].v+'</a></div></div>';
  sec.classList.add("ixcj-sec");sec.insertBefore(tabs,din);din.after(s);
  var cargado=false;
@@ -86,7 +89,7 @@ function iniciar(s,E){
   if(!visible){corre=false;return}
   if(val!==ultV){ultV=val;var n=mov.length;
    mov.forEach(function(c,i){var a=Math.min(1,Math.max(0,val*n-i)),e=a<.5?2*a*a:1-Math.pow(-2*a+2,2)/2;mover(c,e)});
-   var tx=MODS[cur].tx;q(".ixcj-tx").textContent=tx[Math.min(tx.length-1,Math.floor(val*tx.length*.999))];dib=1}
+   var tx=MODS[cur].tx;q(".ixcj-tx").textContent=txt(tx[Math.min(tx.length-1,Math.floor(val*tx.length*.999))]);dib=1}
   if(dib){dib=0;var soloCaj=nd===mov.length;piv.rotation.y=soloCaj?-.28:-.14;
    var dir=new E.Vector3(.16,.5,1).normalize().multiplyScalar(dist);cam.position.copy(dir).add(new E.Vector3(0,tam.y/2,0));cam.lookAt(0,tam.y*.5,0);r.render(sc,cam)}
   if(px===null&&val===ultV&&performance.now()>hasta){corre=false;return} // quieto: no gasta batería
