@@ -121,17 +121,7 @@
       }));
     // (el carrusel continuo de reseñas lo arma mejoras-1512.js)
   }
-  var se = a('[data-store="home-products-featured"]');
-  se &&
-    !a(".tm") &&
-    se.insertAdjacentHTML(
-      "afterend",
-      '<section class="tm"><div class="tm-in"><div class="tm-ph"><img src="https://dcdn-us.mitiendanube.com/stores/005/222/383/products/img_6955-704c064575a5f7f8f517945992335880-1024-1024.webp" alt="Rack flotante blanco"></div><div class="tm-tx"><p class="tm-eb">HECHO A MEDIDA</p><h2>Tu espacio manda,<br><span>el mueble se adapta.</span></h2><p>¿Encontraste el mueble ideal pero te sobran o te faltan unos centímetros? Lo fabricamos con el ancho, el alto, la profundidad y el color que necesites.</p><a class="wa-btn" target="_blank" rel="noopener" href="' +
-        W("¡Hola! Quiero un mueble a medida. ¿Me pasan un presupuesto?") +
-        '">' +
-        Z +
-        'Contanos qué necesitás</a><small class="tm-note">Te pasamos el presupuesto por WhatsApp.</small></div></div></section>',
-    );
+  // (17/12/2026: se sacó la sección "Hecho a medida" del inicio, pedido de Astor)
   var ce = a('[data-store="home-banner-featured"]');
   if (C && !a(".ks")) {
     var Ae =

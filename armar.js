@@ -10,12 +10,14 @@ var JS = [
   "busqueda.js", "contadores.js",
   "mejoras-1012.js", "mejoras-1112.js", "mejoras-1312.js", "mejoras-1412.js", "mejoras-1512.js", "mejoras-1612.js",
   "fiestas.js",
+  "cajones.js",       // inicio: "Mirá cómo abren sus cajones" (17/12/2026)
   "mejoras-1712.js"
 ];
 var CSS = [
   "sello-viejo.css", "ix-base.css",
   "mejoras-1012.css", "mejoras-1112.css", "mejoras-1312.css", "mejoras-1412.css", "mejoras-1512.css", "mejoras-1612.css",
   "fiestas.css",
+  "cajones.css",
   "mejoras-1712.css"
 ];
 function juntar(lista) {

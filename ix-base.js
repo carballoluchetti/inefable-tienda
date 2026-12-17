@@ -4732,6 +4732,8 @@
       patas: i.base === "l" && !!i.base,
     };
   }
+  // para cajones.js (sección "Mirá cómo abren sus cajones" del inicio): el mismo armador 3D del diseñador
+  ((window.__ixKt = Kt), (window.__ixThree = Zt));
   function Qn(e) {
     var t = { az: 0.42, el: 0.2, dist: 3, tgt: null, rq: 0, base: 0.42, last: 0, vis: !0 },
       a,

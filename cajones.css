@@ -1,0 +1,30 @@
+/* 17/12/2026 — Inicio: "Mirá cómo abren sus cajones" (cajones.js) */
+.ixcj{padding:28px 16px 22px}
+.ixcj-in{background:#f6efe6;border-radius:18px;overflow:hidden;max-width:760px;margin:0 auto;padding-bottom:20px}
+.ixcj-top{padding:24px 18px 0;text-align:center}
+.ixcj-k{margin:0;font:700 13px Montserrat,sans-serif;letter-spacing:.06em;color:#9b7444}
+.ixcj h2{margin:6px 0 0;font:700 24px/1.15 Montserrat,sans-serif;color:#1e1e1e}
+.ixcj-mods{display:flex;gap:6px;overflow-x:auto;padding:14px 18px 0;scrollbar-width:none}
+.ixcj-mods::-webkit-scrollbar{display:none}
+.ixcj-mods button{flex:none;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid #cdbca6;background:#fff;color:#1e1e1e;font:700 13.5px Manrope,sans-serif;cursor:pointer}
+.ixcj-mods button.on{background:#1e1e1e;border-color:#1e1e1e;color:#fff}
+.ixcj-esc{position:relative;height:360px;touch-action:pan-y;cursor:grab}
+.ixcj-esc.arr{cursor:grabbing}
+.ixcj-esc canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.ixcj-ld{position:absolute;inset:0;display:grid;place-items:center;color:#8a7a66;font-size:14px}
+.ixcj-hint{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:2;background:#fff;border-radius:999px;padding:7px 13px;font:700 13px Manrope,sans-serif;white-space:nowrap;display:flex;align-items:center;gap:6px;transition:opacity .4s;pointer-events:none;color:#1e1e1e}
+.ixcj-hint i{font-style:normal;display:inline-block;animation:ixcjd 1.6s ease-in-out infinite}
+.ixcj-hint.off{opacity:0}
+@keyframes ixcjd{0%,100%{transform:translateX(-5px)}50%{transform:translateX(7px)}}
+.ixcj-pie{padding:0 18px;text-align:center}
+.ixcj-sw{display:flex;justify-content:center;gap:10px;margin:4px 0 8px}
+.ixcj-sw button{width:36px;height:36px;border:0;padding:0;border-radius:50%;background:none;cursor:pointer}
+.ixcj-sw button i{display:block;width:100%;height:100%;border-radius:50%;border:.8px solid rgba(0,0,0,.18)}
+.ixcj-sw button.on{outline:1.6px solid #1e1e1e;outline-offset:2.4px}
+.ixcj-cn{font-size:13.5px;color:#4a4038}
+.ixcj-tx{margin:8px 0 14px;color:#4a4038;font-size:15px;min-height:3em}
+.ixcj-bts{display:flex;gap:8px;max-width:440px;margin:0 auto}
+.ixcj-bt{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 12px;border-radius:999px;font:700 14.5px Manrope,sans-serif;border:1.5px solid #1e1e1e;background:#fff;color:#1e1e1e!important;text-decoration:none!important;text-align:center}
+.ixcj-bt.p{background:#1e1e1e;color:#fff!important}
+@media(min-width:768px){.ixcj{padding:40px 16px 30px}.ixcj h2{font-size:30px}.ixcj-esc{height:420px}.ixcj-mods{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.ixcj-hint i{animation:none}}

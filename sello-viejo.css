@@ -46,11 +46,6 @@ body .js-item-name.item-name {
   line-height: 1.45 !important;
   margin: 0 !important;
 }
-.tm-ph {
-  border-radius: 18px;
-  overflow: hidden;
-  aspect-ratio: 4/3;
-}
 .cb-it img {
   width: 100%;
   aspect-ratio: 1/1;
