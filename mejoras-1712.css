@@ -6,7 +6,18 @@
 @media(max-width:767px){body.ck-show.sb-show .wa-fl{bottom:calc(var(--ckh,66px) + 88px)!important}}
 /* 17/12/2026: en "Diseñá tu mueble" se sacó "¿No sabés cuál elegir?" (pedido de Astor): queda un solo botón */
 .dzh .ixt{grid-template-columns:1fr}
-/* 17/12/2026 remate Placard Oxford: aviso en fichas de placards (mejoras-1712.js). Borrar cuando se venda. */
+/* 17/12/2026 Placard Oxford en stock: aviso en fichas de placards + "¡Último!" y WhatsApp en su ficha (mejoras-1712.js). Borrar cuando se venda. */
+@keyframes ixofp{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(226,35,26,.55)}50%{opacity:.35;box-shadow:0 0 0 5px rgba(226,35,26,0)}}
 .ixofa{display:flex;gap:12px;align-items:center;margin:14px 0;padding:12px;border:1.5px solid #c79f6b;border-radius:14px;background:#fbf6ef;color:#1e1e1e!important;text-decoration:none!important}
-.ixofa i{flex:0 0 64px;height:64px;border-radius:10px;background:#fff center/cover no-repeat}
-.ixofa div{font-size:13.5px;line-height:1.35}.ixofa b{display:block;font:700 14px Montserrat,sans-serif;margin-bottom:2px}.ixofa u{color:#9b7444;font-weight:700;text-decoration:none}
+.ixofa i{flex:0 0 72px;height:72px;border-radius:10px;background:#fff center/cover no-repeat}
+.ixofa div{font-size:13px;line-height:1.35;color:#4a4038}.ixofa b{display:block;font:700 14px Montserrat,sans-serif;color:#1e1e1e}
+.ixofa .pr{display:flex;align-items:center;gap:7px;margin:3px 0 2px;font:800 21px/1.1 Montserrat,sans-serif;color:#1e1e1e}.ixofa .pr small{font:600 12px Manrope,sans-serif;color:#4a4038}
+.ixofa .pr em,.ixof-ult i{flex:none;display:inline-block;width:10px;height:10px;border-radius:50%;background:#e2231a;animation:ixofp 1.2s ease-in-out infinite}
+.ixofa u{color:#9b7444;font-weight:700;text-decoration:none;white-space:nowrap}
+.ixof-ult{display:flex;align-items:center;gap:8px;margin:-6px 0 10px;font:700 14px Manrope,sans-serif;color:#c01810}
+.ixof-wa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:12px 0 14px;border-radius:999px;background:#25d366;color:#fff!important;font:800 15px Manrope,sans-serif;text-decoration:none!important}
+@media(prefers-reduced-motion:reduce){.ixofa .pr em,.ixof-ult i{animation:none}}
+/* 17/12/2026 logo más grande en compu (en celular lo maneja el CSS avanzado) */
+@media(min-width:768px){.logo-img{object-fit:cover;max-height:none!important;height:56px!important;width:172px!important;max-width:none!important}}
+/* 17/12/2026 foto del placard en la portada un poco más abajo, para que el buscador no tape la parte de arriba */
+.hx-s.hx-baja .hx-f img{top:-1%}

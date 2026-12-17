@@ -7,7 +7,7 @@ var sec=document.querySelector('[data-store="home-banner-promotional"]');if(!sec
 var F="https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@c1b35a7/pt/";
 var PORTADA=[
  // 17/12/2026 placard en stock, oferta única (1 sola unidad). Cuando se venda: borrar esta línea y el aviso de mejoras-1712.js. "antes" = precio normal en efectivo.
- {slug:"placard-oxford-en-stock-pcqr8",nombre:"Placard Oxford Kendall y blanco",etiqueta:"Stock · Oferta única",antes:384600,cel:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@2c18e4b67f/pt/placard-cel.jpg",pc:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@2c18e4b67f/pt/placard-pc.jpg"},
+ {slug:"placard-oxford-en-stock-pcqr8",nombre:"Placard Oxford Kendall y blanco",etiqueta:"Stock · Oferta única",antes:384600,baja:1,cel:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@2c18e4b67f/pt/placard-cel.jpg",pc:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@2c18e4b67f/pt/placard-pc.jpg"},
  {slug:"modulo-moderno-2-40",nombre:"Módulo para TV Moderno 2.40m",etiqueta:"#1 más vendido",cel:F+"modulo-cel.jpg",pc:F+"modulo-pc.jpg"},
  {slug:"comoda-9-cajones-grande",nombre:"Cómoda 9 Cajones 1.80m",etiqueta:"#2 más vendido",cel:F+"comoda-cel.jpg",pc:F+"comoda-pc.jpg"},
 ];
@@ -27,7 +27,7 @@ var pagina=function(u){return fetch(u).then(function(r){return r.text()}).then(f
 // los banners viejos se esconden (CSS)
 
 sec.insertAdjacentHTML("beforebegin",
- '<section class="hx"><div class="hx-r">'+PORTADA.map(function(p,i){return '<div class="hx-s" data-i="'+i+'"><a class="hx-f" href="/productos/'+p.slug+'/" tabindex="-1"><picture><source media="(min-width:768px)" srcset="'+p.pc+'"><img src="'+p.cel+'" alt=""'+(i?' loading="lazy"':' fetchpriority="high"')+'></picture></a>'+
+ '<section class="hx"><div class="hx-r">'+PORTADA.map(function(p,i){return '<div class="hx-s'+(p.baja?' hx-baja':'')+'" data-i="'+i+'"><a class="hx-f" href="/productos/'+p.slug+'/" tabindex="-1"><picture><source media="(min-width:768px)" srcset="'+p.pc+'"><img src="'+p.cel+'" alt=""'+(i?' loading="lazy"':' fetchpriority="high"')+'></picture></a>'+
  '<div class="hx-x"><span class="hx-k">'+p.etiqueta+'</span><h2 class="hx-n">'+(p.nombre||"&nbsp;")+'</h2>'+
  '<p class="hx-p"><b class="hx-ef">&nbsp;</b> <span>en efectivo</span><span class="hx-a"></span></p>'+
  '<div class="hx-bs"><a class="b1" href="/productos/'+p.slug+'/">VER EL MUEBLE</a><a class="b2" href="/productos/">VER TODOS</a></div></div></div>'}).join("")+
