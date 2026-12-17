@@ -6878,13 +6878,31 @@ html:not(.hx-sc) body.template-home header.js-head-main .js-search-form button s
 /* 16/12/2026: el zoom se frena cuando la portada no está en pantalla */
 .hx-quieto .hx-f img{animation-play-state:paused}
 
+/* 18/12/2026, pedido por Astor: categorías centradas y que entren en cualquier compu (antes se cortaban a la derecha según el ancho de pantalla) */
+@media(min-width:768px){
+ .js-menu-and-banners-row>.row{justify-content:center;flex-wrap:nowrap}
+ .js-menu-and-banners-row .js-desktop-nav-col{flex:0 1 auto;width:auto;max-width:none;min-width:0}
+ .js-menu-and-banners-row .js-nav-desktop-list{display:flex;justify-content:center;align-items:stretch;flex-wrap:nowrap}
+}
+@media(min-width:768px) and (max-width:1439px){.js-menu-and-banners-row .js-nav-desktop-list>li>.nav-item-container>a,.js-menu-and-banners-row .js-nav-desktop-list>li>a{font-size:13px}}
+@media(min-width:768px) and (max-width:1299px){.js-nav-desktop-list>li:has(>a[href*="materiales"]),.js-nav-desktop-list>li:has(>.nav-item-container>a[href*="materiales"]){display:none!important}}
+@media(min-width:768px) and (max-width:1179px){.js-nav-desktop-list>li:has(a[href*="preguntas-frecuentes"]){display:none!important}}
+@media(min-width:768px) and (max-width:1039px){.js-nav-desktop-list>li:has(a[href*="mas-vendidos"]){display:none!important}}
+
+/* 18/12/2026: el menú sigue transparente arriba de la portada, pero con una sombra suave arriba de la foto y en las letras para que se lea sobre fotos claras (solo compu) */
+@media(min-width:768px){
+ html:not(.hx-sc) body.template-home header.js-head-main::before{content:"";position:absolute;left:0;right:0;top:0;height:150%;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(15,10,5,.62) 0%,rgba(15,10,5,.38) 50%,rgba(15,10,5,0) 100%)}
+ html:not(.hx-sc) body.template-home header.js-head-main>*{position:relative;z-index:1}
+ html:not(.hx-sc) body.template-home header.js-head-main a,html:not(.hx-sc) body.template-home header.js-head-main a *{text-shadow:0 1px 2px rgba(0,0,0,.7),0 0 10px rgba(0,0,0,.4)!important}
+}
+
 /* ===== fiestas.css ===== */
 /* Fiestas 2026: gorrito de Navidad (se prende solo del 16/12 al 6/1) */
 .fz-lw{position:relative;display:inline-block;line-height:0;vertical-align:middle}
 .fz-lw .fz-g{position:absolute;pointer-events:none;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.25))}
 .fz-g svg{display:block;width:100%;height:auto;overflow:visible}
 .fz-gu{position:relative;height:58px;overflow:hidden;pointer-events:none;line-height:0}
-.fz-gu svg{display:block}
+.fz-gu svg{display:block;position:absolute;left:50%;top:0;transform:translateX(-50%);max-width:none}
 .fz-gu-r{position:absolute;left:0;right:0;top:-34px;z-index:2}
 .fz-con-r{margin-top:34px!important}
 .fz-gu-f{margin-bottom:-26px;z-index:2}

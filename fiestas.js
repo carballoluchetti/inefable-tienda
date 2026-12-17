@@ -70,6 +70,6 @@ function extras(){
 }
 // 17/12/2026: la guirnalda va ADENTRO de su sección (antes iba al lado y otro código reordenaba las secciones cada segundo: aparecía y desaparecía)
 function ponerG(){[['[data-store="home-banner-news"]',"fz-gu-r"],["footer.js-footer, body>footer","fz-gu-f"]].forEach(function(p){var el=document.querySelector(p[0]);if(!el)return;var ya=document.querySelector("."+p[1]);if(ya&&ya.parentNode===el)return;if(ya)ya.remove();
-  var g=document.createElement("div");g.className="fz-gu "+p[1];g.innerHTML=guirnalda(Math.max(360,document.documentElement.clientWidth));el.insertBefore(g,el.firstChild);el.classList.add("fz-con-"+p[1].slice(-1))})}
+  var g=document.createElement("div");g.className="fz-gu "+p[1];g.innerHTML=guirnalda(Math.max(2600,document.documentElement.clientWidth,screen.width||0));/* 18/12: ancha y centrada, así no queda cortada si la ventana se agranda o el zoom cambia */el.insertBefore(g,el.firstChild);el.classList.add("fz-con-"+p[1].slice(-1))})}
 addEventListener("resize",poner);poner();ponerG();extras();var k=0,iv=setInterval(function(){poner();ponerG();extras();if(++k>30)clearInterval(iv)},1000);
 })();

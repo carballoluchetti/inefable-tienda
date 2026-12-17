@@ -3,7 +3,7 @@
 .fz-lw .fz-g{position:absolute;pointer-events:none;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.25))}
 .fz-g svg{display:block;width:100%;height:auto;overflow:visible}
 .fz-gu{position:relative;height:58px;overflow:hidden;pointer-events:none;line-height:0}
-.fz-gu svg{display:block}
+.fz-gu svg{display:block;position:absolute;left:50%;top:0;transform:translateX(-50%);max-width:none}
 .fz-gu-r{position:absolute;left:0;right:0;top:-34px;z-index:2}
 .fz-con-r{margin-top:34px!important}
 .fz-gu-f{margin-bottom:-26px;z-index:2}
