@@ -6899,20 +6899,20 @@ header svg.cart-icon{overflow:visible}
 @media(prefers-reduced-motion:reduce){.fz-es svg{animation:none}}
 
 /* ===== cajones.css ===== */
-/* 17/12/2026 — Inicio: "Mirá cómo abren sus cajones" (cajones.js) */
+/* 17/12/2026 (achicado 17/12 a pedido de Astor) — Inicio: "Mirá cómo abren sus cajones" (cajones.js) */
 .ixcj-tabs{display:flex;gap:4px;max-width:440px;margin:0 auto 12px;padding:4px;background:#efe5d8;border-radius:999px}
 .ixcj-tabs button{flex:1;min-height:40px;border:0;border-radius:999px;background:none;color:#4a4038;font:700 14px Manrope,sans-serif;cursor:pointer;padding:0 10px}
 .ixcj-tabs button.on{background:#1e1e1e;color:#fff}
 .dzh .dzh-in[hidden],.ixcj-in[hidden]{display:none!important}
-.ixcj-in{background:#f6efe6;border-radius:18px;overflow:hidden;max-width:1140px;margin:0 auto;padding-bottom:20px}
-.ixcj-top{padding:24px 18px 0;text-align:center}
+.ixcj-in{background:#f6efe6;border-radius:18px;overflow:hidden;max-width:1140px;margin:0 auto;padding-bottom:16px}
+.ixcj-top{padding:16px 16px 0;text-align:center}
 .ixcj-k{margin:0;font:700 13px Montserrat,sans-serif;letter-spacing:.06em;color:#9b7444}
-.ixcj-in h2{margin:6px 0 0;font:700 24px/1.15 Montserrat,sans-serif;color:#1e1e1e}
-.ixcj-mods{display:flex;gap:6px;overflow-x:auto;padding:14px 18px 0;scrollbar-width:none}
+.ixcj-in h2{margin:6px 0 0;font:700 20px/1.15 Montserrat,sans-serif;color:#1e1e1e}
+.ixcj-mods{display:flex;gap:6px;overflow-x:auto;padding:10px 16px 0;scrollbar-width:none}
 .ixcj-mods::-webkit-scrollbar{display:none}
 .ixcj-mods button{flex:none;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid #cdbca6;background:#fff;color:#1e1e1e;font:700 13.5px Manrope,sans-serif;cursor:pointer}
 .ixcj-mods button.on{background:#1e1e1e;border-color:#1e1e1e;color:#fff}
-.ixcj-esc{position:relative;height:360px;touch-action:pan-y;cursor:grab}
+.ixcj-esc{position:relative;height:270px;touch-action:pan-y;cursor:grab}
 .ixcj-esc.arr{cursor:grabbing}
 .ixcj-esc canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
 .ixcj-ld{position:absolute;inset:0;display:grid;place-items:center;color:#8a7a66;font-size:14px}
@@ -6922,15 +6922,15 @@ header svg.cart-icon{overflow:visible}
 @keyframes ixcjd{0%,100%{transform:translateX(-5px)}50%{transform:translateX(7px)}}
 .ixcj-pie{padding:0 18px;text-align:center}
 .ixcj-sw{display:flex;justify-content:center;gap:10px;margin:4px 0 8px}
-.ixcj-sw button{width:36px;height:36px;border:0;padding:0;border-radius:50%;background:none;cursor:pointer}
+.ixcj-sw button{width:30px;height:30px;border:0;padding:0;border-radius:50%;background:none;cursor:pointer}
 .ixcj-sw button i{display:block;width:100%;height:100%;border-radius:50%;border:.8px solid rgba(0,0,0,.18)}
 .ixcj-sw button.on{outline:1.6px solid #1e1e1e;outline-offset:2.4px}
 .ixcj-cn{font-size:13.5px;color:#4a4038}
-.ixcj-tx{margin:8px 0 14px;color:#4a4038;font-size:15px;min-height:3em}
+.ixcj-tx{margin:6px 0 10px;color:#4a4038;font-size:14px;min-height:2.6em}
 .ixcj-bts{display:flex;gap:8px;max-width:440px;margin:0 auto}
-.ixcj-bt{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 12px;border-radius:999px;font:700 14.5px Manrope,sans-serif;border:1.5px solid #1e1e1e;background:#fff;color:#1e1e1e!important;text-decoration:none!important;text-align:center}
+.ixcj-bt{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border-radius:999px;font:700 14.5px Manrope,sans-serif;border:1.5px solid #1e1e1e;background:#fff;color:#1e1e1e!important;text-decoration:none!important;text-align:center}
 .ixcj-bt.p{background:#1e1e1e;color:#fff!important}
-@media(min-width:768px){.ixcj-in h2{font-size:30px}.ixcj-esc{height:420px;max-width:760px;margin:0 auto}.ixcj-mods{justify-content:center}}
+@media(min-width:768px){.ixcj-in h2{font-size:24px}.ixcj-esc{height:320px;max-width:600px;margin:0 auto}.ixcj-mods{justify-content:center}}
 .ixcj-in p,.ixcj-cn{text-align:center!important}
 .ixcj-in p{max-width:560px!important;margin-left:auto!important;margin-right:auto!important}
 @media(prefers-reduced-motion:reduce){.ixcj-hint i{animation:none}}
