@@ -6880,11 +6880,12 @@ html:not(.hx-sc) body.template-home header.js-head-main .js-search-form button s
 
 /* 18/12/2026, pedido por Astor: categorías centradas y que entren en cualquier compu (antes se cortaban a la derecha según el ancho de pantalla) */
 @media(min-width:768px){
- .js-menu-and-banners-row>.row{justify-content:center;flex-wrap:nowrap;transform:translateX(15px)}
+ .js-menu-and-banners-row>.row{justify-content:center;flex-wrap:nowrap}
  .js-menu-and-banners-row .js-desktop-nav-col{flex:0 1 auto;width:auto;max-width:none;min-width:0}
  .js-menu-and-banners-row .js-nav-desktop-list{display:flex;justify-content:center;align-items:stretch;flex-wrap:nowrap}
 }
 @media(min-width:768px) and (max-width:1439px){.js-menu-and-banners-row .js-nav-desktop-list>li>.nav-item-container>a,.js-menu-and-banners-row .js-nav-desktop-list>li>a{font-size:13px}}
+@media(min-width:1400px){.js-menu-and-banners-row>.row{transform:translateX(15px)}}
 @media(min-width:768px){.js-menu-and-banners-row .js-nav-desktop-list>li,.js-menu-and-banners-row .js-nav-desktop-list>li a{white-space:nowrap}}
 /* si no entran todas en una línea, se esconden las menos importantes (están también en el pie y en el menú del celular) */
 @media(min-width:768px) and (max-width:1339px){.js-nav-desktop-list>li:has(a[href*="/materiales/"]){display:none!important}}
