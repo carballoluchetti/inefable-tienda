@@ -7,7 +7,7 @@ var sec=document.querySelector('[data-store="home-banner-promotional"]');if(!sec
 var F="https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@c1b35a7/pt/";
 var PORTADA=[
  // 17/12/2026 placard en stock, oferta única (1 sola unidad). Cuando se venda: borrar esta línea y el aviso de mejoras-1712.js. "antes" = precio normal en efectivo.
- {slug:"placard-oxford-en-stock-pcqr8",nombre:"Placard Oxford Kendall y blanco",etiqueta:"Stock · Oferta única",antes:384600,cel:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@1cfc8e6d43/pt/placard-cel.jpg",pc:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@9d3c256ea5/pt/placard-pc2.jpg"},
+ {slug:"placard-oxford-en-stock-pcqr8",nombre:"Placard Oxford Kendall y blanco",etiqueta:"Stock · Oferta única",antes:384600,cel:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@2c18e4b67f/pt/placard-cel.jpg",pc:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@2c18e4b67f/pt/placard-pc.jpg"},
  {slug:"modulo-moderno-2-40",nombre:"Módulo para TV Moderno 2.40m",etiqueta:"#1 más vendido",cel:F+"modulo-cel.jpg",pc:F+"modulo-pc.jpg"},
  {slug:"comoda-9-cajones-grande",nombre:"Cómoda 9 Cajones 1.80m",etiqueta:"#2 más vendido",cel:F+"comoda-cel.jpg",pc:F+"comoda-pc.jpg"},
 ];
