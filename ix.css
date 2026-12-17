@@ -6880,14 +6880,17 @@ html:not(.hx-sc) body.template-home header.js-head-main .js-search-form button s
 
 /* 18/12/2026, pedido por Astor: categorías centradas y que entren en cualquier compu (antes se cortaban a la derecha según el ancho de pantalla) */
 @media(min-width:768px){
- .js-menu-and-banners-row>.row{justify-content:center;flex-wrap:nowrap}
+ .js-menu-and-banners-row>.row{justify-content:center;flex-wrap:nowrap;transform:translateX(15px)}
  .js-menu-and-banners-row .js-desktop-nav-col{flex:0 1 auto;width:auto;max-width:none;min-width:0}
  .js-menu-and-banners-row .js-nav-desktop-list{display:flex;justify-content:center;align-items:stretch;flex-wrap:nowrap}
 }
 @media(min-width:768px) and (max-width:1439px){.js-menu-and-banners-row .js-nav-desktop-list>li>.nav-item-container>a,.js-menu-and-banners-row .js-nav-desktop-list>li>a{font-size:13px}}
-@media(min-width:768px) and (max-width:1299px){.js-nav-desktop-list>li:has(>a[href*="materiales"]),.js-nav-desktop-list>li:has(>.nav-item-container>a[href*="materiales"]){display:none!important}}
-@media(min-width:768px) and (max-width:1179px){.js-nav-desktop-list>li:has(a[href*="preguntas-frecuentes"]){display:none!important}}
-@media(min-width:768px) and (max-width:1039px){.js-nav-desktop-list>li:has(a[href*="mas-vendidos"]){display:none!important}}
+@media(min-width:768px){.js-menu-and-banners-row .js-nav-desktop-list>li,.js-menu-and-banners-row .js-nav-desktop-list>li a{white-space:nowrap}}
+/* si no entran todas en una línea, se esconden las menos importantes (están también en el pie y en el menú del celular) */
+@media(min-width:768px) and (max-width:1339px){.js-nav-desktop-list>li:has(a[href*="/materiales/"]){display:none!important}}
+@media(min-width:768px) and (max-width:1239px){.js-nav-desktop-list>li:has(a[href*="/preguntas-frecuentes/"]){display:none!important}}
+@media(min-width:768px) and (max-width:1119px){.js-nav-desktop-list>li:has(a[href*="/los-mas-vendidos/"]){display:none!important}}
+@media(min-width:768px) and (max-width:999px){.js-nav-desktop-list>li:has(a[href*="/disena-tu-mueble/"]){display:none!important}}
 
 /* 18/12/2026: el menú sigue transparente arriba de la portada, pero con una sombra suave arriba de la foto y en las letras para que se lea sobre fotos claras (solo compu) */
 @media(min-width:768px){
