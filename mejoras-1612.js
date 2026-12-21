@@ -7,7 +7,7 @@ var sec=document.querySelector('[data-store="home-banner-promotional"]');if(!sec
 var F="https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@c1b35a7/pt/";
 var PORTADA=[
  // 21/12/2026 muebles en stock: el precio "Desde" lo pone mejoras-1712.js (lista STOCK); si no queda ninguno, esta foto se saca sola.
- {stock:1,nombre:"Muebles en stock, a precio especial",etiqueta:"Stock · Oferta única",baja:1,cel:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@e168dfacb6a/pt/stock-cel.jpg",pc:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@2c18e4b67f/pt/placard-pc.jpg"},
+ {stock:1,nombre:"Muebles en stock, a precio especial",etiqueta:"Stock · Oferta única",baja:1,cel:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@b464c6a11661/pt/stock-cel2.jpg",pc:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@2c18e4b67f/pt/placard-pc.jpg"},
  {slug:"modulo-moderno-2-40",nombre:"Módulo para TV Moderno 2.40m",etiqueta:"#1 más vendido",cel:F+"modulo-cel.jpg",pc:F+"modulo-pc.jpg"},
  {slug:"comoda-9-cajones-grande",nombre:"Cómoda 9 Cajones 1.80m",etiqueta:"#2 más vendido",cel:F+"comoda-cel.jpg",pc:F+"comoda-pc.jpg"},
 ];
