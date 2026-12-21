@@ -7,7 +7,7 @@
 /* 17/12/2026: en "Diseñá tu mueble" se sacó "¿No sabés cuál elegir?" (pedido de Astor): queda un solo botón */
 .dzh .ixt{grid-template-columns:1fr}
 /* 21/12/2026 sección "En stock" del inicio (mejoras-1712.js) */
-.stk{scroll-margin-top:90px;padding:30px 16px 8px;max-width:1240px;margin:0 auto}
+.stk{scroll-margin-top:148px;padding:30px 16px 8px;max-width:1240px;margin:0 auto}
 .stk h2{font:800 25px/1.15 Manrope,sans-serif;color:#1e1e1e;margin:0 0 6px;text-align:left;text-transform:none;letter-spacing:0}
 .stk>p{font:500 14.5px/1.45 Manrope,sans-serif;color:#5a4f46;margin:0 0 16px}
 .stk-r{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -16px;padding:0 16px 8px;scroll-padding-left:16px}
