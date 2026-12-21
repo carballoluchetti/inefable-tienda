@@ -6993,6 +6993,7 @@ header svg.cart-icon{overflow:visible}
 .ixofa .pr{display:flex;align-items:center;gap:7px;margin:3px 0 2px;font:800 21px/1.1 Montserrat,sans-serif;color:#1e1e1e}.ixofa .pr small{font:600 12px Manrope,sans-serif;color:#4a4038}
 .ixofa .pr em,.ixof-ult i{flex:none;display:inline-block;width:10px;height:10px;border-radius:50%;background:#e2231a;animation:ixofp 1.2s ease-in-out infinite}
 .ixofa u{color:#9b7444;font-weight:700;text-decoration:none;white-space:nowrap}
+.ix-stock .pm-ft{display:none}
 .ixof-ult{display:flex;align-items:center;gap:8px;margin:-6px 0 10px;font:700 14px Manrope,sans-serif;color:#c01810}
 .ixof-wa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:12px 0 14px;border-radius:999px;background:#25d366;color:#fff!important;font:800 15px Manrope,sans-serif;text-decoration:none!important}
 @media(prefers-reduced-motion:reduce){.ixofa .pr em,.ixof-ult i{animation:none}}

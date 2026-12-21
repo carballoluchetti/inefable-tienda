@@ -5917,7 +5917,7 @@
   };
   function uo() {
     var e = Pa();
-    if (/^(comoda|cama)-/.test(e)) {
+    if (/^(comoda|cama)-/.test(e) && !/-en-stock/.test(e)) {
       var t = /^cama/.test(e) ? "cama" : "cómoda";
       y(".cb .cb-it").forEach(function (a) {
         if (!u(".cb-ah", a)) {
@@ -8763,7 +8763,7 @@
   }
   function Ho() {
     var e = Pa();
-    if (!(!/^comoda-/.test(e) || qa[e] || u(".cmb-up"))) {
+    if (!(!/^comoda-/.test(e) || /-en-stock/.test(e) || qa[e] || u(".cmb-up"))) {
       var t = u(".js-product-form");
       if (t) {
         var a = Wn(e),
@@ -8834,7 +8834,7 @@
         if (!a) {
           var o = e.find(function (c) {
             var f = t(c).match(/\/productos\/(comoda-[^/?]+)/);
-            return f && !qa[f[1]];
+            return f && !/-en-stock/.test(f[1]) && !qa[f[1]];
           });
           if (o) {
             var n = t(o).match(/\/productos\/(comoda-[^/?]+)/)[1],
