@@ -7,31 +7,58 @@ function paso(){pend=0;de.classList.toggle("hx-sc",scrollY>=30)}
 paso();addEventListener("scroll",function(){if(!pend){pend=1;requestAnimationFrame(paso)}},{passive:true});
 })();
 
-// 17/12/2026 Placard Oxford en stock (oferta única, 1 unidad), pedido por Astor:
-// en su ficha: punto rojo que titila "¡Último!" y botón de WhatsApp; en las fichas de los otros placards: aviso con el precio.
-// Cuando se venda: borrar este bloque, su CSS en mejoras-1712.css y la línea del placard en PORTADA (mejoras-1612.js).
+// Muebles en stock (1 unidad de cada uno), pedido por Astor el 17/12 y el 21/12/2026:
+//  - inicio: sección "En stock, a precio especial" debajo de la portada
+//  - en su ficha: punto rojo "¡Último!" y botón de WhatsApp
+//  - en las fichas de muebles parecidos ("en"): aviso con el precio
+// El precio se lee de Tiendanube. Si un mueble queda sin stock o se oculta, se saca solo de la sección y de los avisos.
+// Si se vende por WhatsApp: ponerle stock 0 en Tiendanube. Para sumar otro, agregar una línea.
+// El banner "Muebles en stock" de la portada (mejoras-1612.js) usa el precio más bajo de esta lista.
 (function(){
-var URL_OF="/productos/placard-oxford-en-stock-pcqr8/",P=location.pathname;
+var FO="https://acdn-us.mitiendanube.com/stores/005/222/383/products/";
+var STOCK=[
+ {slug:"comoda-6-cajones-1-20m-en-stock-ledxx",n:"Cómoda 6 Cajones 1.20m",c:"Kendall con frente blanco",antes:311800,en:/c[oó]moda/i,f:FO+"comoda-6-cajones-kendall-frente-blanco-r2-e1d12dde0a6ade3b1117950120963904-640-0.webp"},
+ {slug:"comoda-8-cajones-1-60m-en-stock-1oovj",n:"Cómoda 8 Cajones 1.60m",c:"Blanco",antes:417100,en:/c[oó]moda/i,f:FO+"comoda-8-cajones-blanca-r0-f741821389c36137b817950120775708-640-0.webp"},
+ {slug:"placard-oxford-en-stock-pcqr8",n:"Placard Oxford",c:"Kendall con frente blanco",antes:384600,en:/placard/i,f:FO+"placard-oxford-kendall-frente-blanco-0bcd16f8167574e35e17960875328415-640-0.webp"}
+];
+var P=location.pathname,pe=function(n){return "$"+Math.round(n).toLocaleString("es-AR")};
+// lee la ficha: devuelve el precio en efectivo, o 0 si ya no está a la venta
+function mirar(x){return fetch("/productos/"+x.slug+"/").then(function(r){return r.ok?r.text():""}).then(function(t){
+ var m=t.match(/data-variants="([^"]*)"/);if(!m)return 0;
+ var v=JSON.parse(m[1].replace(/&quot;/g,'"').replace(/&amp;/g,"&"))[0];
+ if(!v||!v.available||v.stock===0)return 0;
+ return Math.round(+String(v.price_with_payment_discount_short||"").replace(/[^\d,]/g,"").replace(",","."))||0}).catch(function(){return 0})}
+function hay(l){return Promise.all(l.map(mirar)).then(function(ps){return l.map(function(x,i){return {x:x,p:ps[i]}}).filter(function(o){return o.p>0})})}
+
+// inicio
+if(document.body&&document.body.classList.contains("template-home")){
+ hay(STOCK).then(function(l){var hx=document.querySelector("section.hx"),b=document.querySelector(".hx-stk");
+  if(b){if(l.length)b.querySelector(".hx-ef").textContent=pe(Math.min.apply(null,l.map(function(o){return o.p})));else{var d=document.querySelector(".hx-dots");if(d)d.lastChild.remove();b.remove()}}
+  if(!hx||!l.length||document.querySelector(".stk"))return;
+  var s=document.createElement("section");s.className="stk";s.id="en-stock";
+  s.innerHTML="<h2>En stock, a precio especial</h2><p>"+(l.length>1?"Queda una sola unidad de cada uno, en este color y esta medida.":"Queda una sola unidad, en este color y esta medida.")+"</p><div class='stk-r'>"+l.map(function(o){return "<a class='stk-c' href='/productos/"+o.x.slug+"/'><span class='f'><img src='"+o.x.f+"' alt='"+o.x.n+" "+o.x.c+"' loading='lazy'></span><b>"+o.x.n+"</b><small>"+o.x.c+"</small><span class='p'>"+pe(o.p)+" <i>en efectivo</i></span>"+(o.x.antes>o.p?"<s>Antes "+pe(o.x.antes)+"</s>":"")+"<span class='u'>Queda 1 unidad</span></a>"}).join("")+"</div>";
+  hx.after(s)});
+ return}
+
 if(P.indexOf("/productos/")!==0)return;
-var IMG="https://acdn-us.mitiendanube.com/stores/005/222/383/products/placard-oxford-kendall-frente-blanco-0bcd16f8167574e35e17960875328415-640-0.webp";
-var WA="https://wa.me/5491124684500?text="+encodeURIComponent("Hola! Me interesa el Placard Oxford en stock (Kendall con frente blanco) a $350.000. ¿Sigue disponible?");
+var yo=STOCK.filter(function(x){return P.indexOf("/productos/"+x.slug)===0})[0];
 function ficha(){
  var h=document.querySelector("h1.js-product-name");if(!h)return;
  if(!document.querySelector(".ixof-ult")){var u=document.createElement("p");u.className="ixof-ult";u.innerHTML="<i></i>¡Último! Queda 1 sola unidad en stock";h.after(u)}
  if(!document.querySelector(".ixof-wa")){var ref=document.querySelector(".price-container .nf-a")||document.querySelector(".price-container");if(!ref)return;
-  var a=document.createElement("a");a.className="ixof-wa";a.href=WA;a.target="_blank";a.rel="noopener";
+  var a=document.createElement("a");a.className="ixof-wa";a.target="_blank";a.rel="noopener";
+  a.href="https://wa.me/5491124684500?text="+encodeURIComponent("Hola! Me interesa "+(/^C/.test(yo.n)?"la ":"el ")+yo.n+" en stock ("+yo.c+"). ¿Sigue disponible?");
   a.innerHTML="<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1a16 16 0 0 1-1.6-.6 12.6 12.6 0 0 1-4.8-4.3c-.4-.5-1-1.5-1-2.8 0-1.3.7-2 1-2.3.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z\"/></svg>Consultá por WhatsApp";
   if(ref.classList.contains("nf-a"))ref.after(a);else ref.appendChild(a)}
 }
-function aviso(){
- if(document.querySelector(".ixofa"))return true;
- var t=(document.querySelector("h1")||{}).textContent||"";if(!/placard/i.test(t))return true;
- var ref=document.querySelector(".js-product-form");if(!ref)return false;
- var a=document.createElement("a");a.className="ixofa";a.href=URL_OF;
- a.innerHTML="<i style=\"background-image:url("+IMG+")\"></i><div><b>Placard Oxford en stock · Oferta única</b><span class=\"pr\"><em></em>$350.000 <small>en efectivo</small></span>Kendall con frente blanco · 1 sola unidad <u>Ver oferta →</u></div>";
- ref.parentNode.insertBefore(a,ref);return true}
-var n=0,iv=setInterval(function(){if(P===URL_OF)ficha();else if(aviso())clearInterval(iv);if(++n>30)clearInterval(iv)},500);
-if(P===URL_OF)ficha();else aviso();
+if(yo){ficha();var n=0,iv=setInterval(function(){ficha();if(++n>30)clearInterval(iv)},500);return}
+var t=(document.querySelector("h1")||{}).textContent||"";if(/combo/i.test(t))return;
+var l0=STOCK.filter(function(x){return x.en.test(t)});if(!l0.length)return;
+hay(l0).then(function(l){if(!l.length)return;var k=0;(function poner(){
+ var ref=document.querySelector(".js-product-form");if(!ref){if(++k<30)setTimeout(poner,500);return}
+ l.forEach(function(o){var a=document.createElement("a");a.className="ixofa";a.href="/productos/"+o.x.slug+"/";
+ a.innerHTML="<i style=\"background-image:url("+o.x.f+")\"></i><div><b>"+o.x.n+" en stock · Oferta única</b><span class=\"pr\"><em></em>"+pe(o.p)+" <small>en efectivo</small></span>"+o.x.c+" · 1 sola unidad <u>Ver oferta →</u></div>";
+ ref.parentNode.insertBefore(a,ref)})})()});
 })();
 
 // 17/12/2026 Combos del inicio (.cbh, lo arma ix-base.js): filtros por tipo, precio "separados" tachado y flechas en compu.

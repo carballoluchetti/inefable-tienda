@@ -6966,8 +6966,27 @@ header svg.cart-icon{overflow:visible}
 @media(max-width:767px){body.ck-show.sb-show .wa-fl{bottom:calc(var(--ckh,66px) + 88px)!important}}
 /* 17/12/2026: en "Diseñá tu mueble" se sacó "¿No sabés cuál elegir?" (pedido de Astor): queda un solo botón */
 .dzh .ixt{grid-template-columns:1fr}
-/* 17/12/2026 Placard Oxford en stock: aviso en fichas de placards + "¡Último!" y WhatsApp en su ficha (mejoras-1712.js). Borrar cuando se venda. */
+/* 21/12/2026 sección "En stock" del inicio (mejoras-1712.js) */
+.stk{scroll-margin-top:90px;padding:30px 16px 8px;max-width:1240px;margin:0 auto}
+.stk h2{font:800 25px/1.15 Manrope,sans-serif;color:#1e1e1e;margin:0 0 6px;text-align:left;text-transform:none;letter-spacing:0}
+.stk>p{font:500 14.5px/1.45 Manrope,sans-serif;color:#5a4f46;margin:0 0 16px}
+.stk-r{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -16px;padding:0 16px 8px;scroll-padding-left:16px}
+.stk-r::-webkit-scrollbar{display:none}
+.stk-c{flex:0 0 min(236px,66vw);scroll-snap-align:start;color:#1e1e1e!important;text-decoration:none!important}
+.stk-c span.f{display:block;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#f3ede5}
+.stk-c .f img{display:block;width:100%;height:100%;object-fit:cover}
+.stk-c b{display:block;font:700 15.5px/1.3 Manrope,sans-serif;margin:10px 0 2px}
+.stk-c small{display:block;font:500 13px/1.4 Manrope,sans-serif;color:#5a4f46}
+.stk-c .p{display:flex;align-items:baseline;gap:7px;margin:6px 0 2px;font:800 21px/1.1 Manrope,sans-serif}
+.stk-c .p i{font:500 13px Manrope,sans-serif;color:#5a4f46}
+.stk-c s{font:500 13px Manrope,sans-serif;color:#7d7168}
+.stk-c .u{display:flex;align-items:center;gap:7px;margin-top:7px;font:700 13px Manrope,sans-serif;color:#c01810}
+@media(prefers-reduced-motion:no-preference){.stk-c .u:before{animation:ixofp 1.2s ease-in-out infinite}}
+.stk-c .u:before{content:"";width:8px;height:8px;border-radius:50%;background:#e2231a}
+@media(min-width:768px){.stk{padding:44px 40px 12px}.stk h2{font-size:32px}.stk-r{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:0;padding:0}.stk-c span.f{aspect-ratio:4/3}.stk-c b{font-size:18px}.stk-c .p{font-size:25px}}
+/* 17/12/2026 Muebles en stock: aviso en fichas parecidas + "¡Último!" y WhatsApp en su ficha (mejoras-1712.js). */
 @keyframes ixofp{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(226,35,26,.55)}50%{opacity:.35;box-shadow:0 0 0 5px rgba(226,35,26,0)}}
+.ixofa+.ixofa{margin-top:-4px}
 .ixofa{display:flex;gap:12px;align-items:center;margin:14px 0;padding:12px;border:1.5px solid #c79f6b;border-radius:14px;background:#fbf6ef;color:#1e1e1e!important;text-decoration:none!important}
 .ixofa i{flex:0 0 72px;height:72px;border-radius:10px;background:#fff center/cover no-repeat}
 .ixofa div{font-size:13px;line-height:1.35;color:#4a4038}.ixofa b{display:block;font:700 14px Montserrat,sans-serif;color:#1e1e1e}

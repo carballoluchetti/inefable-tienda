@@ -6,8 +6,8 @@ var sec=document.querySelector('[data-store="home-banner-promotional"]');if(!sec
 // Portada: 2 muebles que pasan solos cada 6 segundos (se frena si el cliente la toca).
 var F="https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@c1b35a7/pt/";
 var PORTADA=[
- // 17/12/2026 placard en stock, oferta única (1 sola unidad). Cuando se venda: borrar esta línea y el aviso de mejoras-1712.js. "antes" = precio normal en efectivo.
- {slug:"placard-oxford-en-stock-pcqr8",nombre:"Placard Oxford Kendall y blanco",etiqueta:"Stock · Oferta única",antes:384600,baja:1,cel:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@2c18e4b67f/pt/placard-cel.jpg",pc:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@2c18e4b67f/pt/placard-pc.jpg"},
+ // 21/12/2026 muebles en stock: el precio "Desde" lo pone mejoras-1712.js (lista STOCK); si no queda ninguno, esta foto se saca sola.
+ {stock:1,nombre:"Muebles en stock, a precio especial",etiqueta:"Stock · Oferta única",baja:1,cel:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@e168dfacb6a/pt/stock-cel.jpg",pc:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@2c18e4b67f/pt/placard-pc.jpg"},
  {slug:"modulo-moderno-2-40",nombre:"Módulo para TV Moderno 2.40m",etiqueta:"#1 más vendido",cel:F+"modulo-cel.jpg",pc:F+"modulo-pc.jpg"},
  {slug:"comoda-9-cajones-grande",nombre:"Cómoda 9 Cajones 1.80m",etiqueta:"#2 más vendido",cel:F+"comoda-cel.jpg",pc:F+"comoda-pc.jpg"},
 ];
@@ -27,15 +27,15 @@ var pagina=function(u){return fetch(u).then(function(r){return r.text()}).then(f
 // los banners viejos se esconden (CSS)
 
 sec.insertAdjacentHTML("beforebegin",
- '<section class="hx"><div class="hx-r">'+PORTADA.map(function(p,i){return '<div class="hx-s'+(p.baja?' hx-baja':'')+'" data-i="'+i+'"><a class="hx-f" href="/productos/'+p.slug+'/" tabindex="-1"><picture><source media="(min-width:768px)" srcset="'+p.pc+'"><img src="'+p.cel+'" alt=""'+(i?' loading="lazy"':' fetchpriority="high"')+'></picture></a>'+
+ '<section class="hx"><div class="hx-r">'+PORTADA.map(function(p,i){var ir=p.stock?'#en-stock':'/productos/'+p.slug+'/';return '<div class="hx-s'+(p.baja?' hx-baja':'')+(p.stock?' hx-stk':'')+'" data-i="'+i+'"><a class="hx-f" href="'+ir+'" tabindex="-1"><picture><source media="(min-width:768px)" srcset="'+p.pc+'"><img src="'+p.cel+'" alt=""'+(i?' loading="lazy"':' fetchpriority="high"')+'></picture></a>'+
  '<div class="hx-x"><span class="hx-k">'+p.etiqueta+'</span><h2 class="hx-n">'+(p.nombre||"&nbsp;")+'</h2>'+
- '<p class="hx-p"><b class="hx-ef">&nbsp;</b> <span>en efectivo</span><span class="hx-a"></span></p>'+
- '<div class="hx-bs"><a class="b1" href="/productos/'+p.slug+'/">VER EL MUEBLE</a><a class="b2" href="/productos/">VER TODOS</a></div></div></div>'}).join("")+
+ '<p class="hx-p">'+(p.stock?'<span>Desde</span> ':'')+'<b class="hx-ef">&nbsp;</b> <span>en efectivo</span><span class="hx-a"></span></p>'+
+ '<div class="hx-bs"><a class="b1" href="'+ir+'">'+(p.stock?'VER MUEBLES':'VER EL MUEBLE')+'</a><a class="b2" href="/productos/">VER TODOS</a></div></div></div>'}).join("")+
  '</div>'+(PORTADA.length>1?'<div class="hx-dots">'+PORTADA.map(function(p,i){return '<button type="button" aria-label="Mueble '+(i+1)+'"'+(i?"":' class="on"')+'></button>'}).join("")+'</div>':"")+'</section>'+
  '<section class="tjc"><div class="tjc-r">'+TARJ.map(function(c,i){return '<a data-i="'+i+'" href="'+c.l+'" style="background-image:url('+c.f+')"><div><b>'+c.t+'</b><span>'+c.d+'</span><i>Ver →</i></div></a>'}).join("")+'</div></section>');
 
 // portada: nombre y precio desde la ficha de cada mueble
-PORTADA.forEach(function(p,i){var sl=$('.hx-s[data-i="'+i+'"]');pagina("/productos/"+p.slug+"/").then(function(d){
+PORTADA.forEach(function(p,i){if(p.stock)return;var sl=$('.hx-s[data-i="'+i+'"]');pagina("/productos/"+p.slug+"/").then(function(d){
   var n=($('[data-store^="product-name-"]',d)||{}).textContent,ef=num(($(".js-payment-discount-price-product",d)||{}).textContent),li=num(($(".js-price-display",d)||{}).textContent);
   if(n&&!p.antes)$(".hx-n",sl).textContent=n.trim();if(ef){$(".hx-ef",sl).textContent=pe(ef);if(p.antes)$(".hx-a",sl).innerHTML="Antes <s>"+pe(p.antes)+"</s>";else if(li>ef)$(".hx-a",sl).textContent="Ahorrás "+pe(li-ef)}}).catch(function(){})});
 var rr=$(".hx-r"),dots=$(".hx-dots");
@@ -45,7 +45,7 @@ if(dots){rr.addEventListener("scroll",function(){var k=Math.round(rr.scrollLeft/
 if(dots&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var parado=0,vis=1,k=0;
   rr.addEventListener("pointerdown",function(){parado=1});rr.addEventListener("touchstart",function(){parado=1},{passive:true});
   new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(rr);
-  setInterval(function(){if(parado||!vis||document.hidden)return;k=(Math.round(rr.scrollLeft/rr.clientWidth)+1)%PORTADA.length;rr.scrollTo({left:k*rr.clientWidth,behavior:"smooth"})},6000)}
+  setInterval(function(){if(parado||!vis||document.hidden)return;k=(Math.round(rr.scrollLeft/rr.clientWidth)+1)%rr.children.length;rr.scrollTo({left:k*rr.clientWidth,behavior:"smooth"})},6000)}
 // el zoom lento de las fotos se frena cuando la portada no está en pantalla (16/12/2026)
 var hxr=document.querySelector(".hx");if(hxr&&"IntersectionObserver"in window)new IntersectionObserver(function(e){hxr.classList.toggle("hx-quieto",!e[0].isIntersecting)}).observe(hxr);
 // tarjetas: el test y el 3D se abren en la misma página; "Así quedaron en casa" baja a las reseñas

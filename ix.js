@@ -11892,8 +11892,8 @@ var sec=document.querySelector('[data-store="home-banner-promotional"]');if(!sec
 // Portada: 2 muebles que pasan solos cada 6 segundos (se frena si el cliente la toca).
 var F="https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@c1b35a7/pt/";
 var PORTADA=[
- // 17/12/2026 placard en stock, oferta única (1 sola unidad). Cuando se venda: borrar esta línea y el aviso de mejoras-1712.js. "antes" = precio normal en efectivo.
- {slug:"placard-oxford-en-stock-pcqr8",nombre:"Placard Oxford Kendall y blanco",etiqueta:"Stock · Oferta única",antes:384600,baja:1,cel:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@2c18e4b67f/pt/placard-cel.jpg",pc:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@2c18e4b67f/pt/placard-pc.jpg"},
+ // 21/12/2026 muebles en stock: el precio "Desde" lo pone mejoras-1712.js (lista STOCK); si no queda ninguno, esta foto se saca sola.
+ {stock:1,nombre:"Muebles en stock, a precio especial",etiqueta:"Stock · Oferta única",baja:1,cel:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@e168dfacb6a/pt/stock-cel.jpg",pc:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@2c18e4b67f/pt/placard-pc.jpg"},
  {slug:"modulo-moderno-2-40",nombre:"Módulo para TV Moderno 2.40m",etiqueta:"#1 más vendido",cel:F+"modulo-cel.jpg",pc:F+"modulo-pc.jpg"},
  {slug:"comoda-9-cajones-grande",nombre:"Cómoda 9 Cajones 1.80m",etiqueta:"#2 más vendido",cel:F+"comoda-cel.jpg",pc:F+"comoda-pc.jpg"},
 ];
@@ -11913,15 +11913,15 @@ var pagina=function(u){return fetch(u).then(function(r){return r.text()}).then(f
 // los banners viejos se esconden (CSS)
 
 sec.insertAdjacentHTML("beforebegin",
- '<section class="hx"><div class="hx-r">'+PORTADA.map(function(p,i){return '<div class="hx-s'+(p.baja?' hx-baja':'')+'" data-i="'+i+'"><a class="hx-f" href="/productos/'+p.slug+'/" tabindex="-1"><picture><source media="(min-width:768px)" srcset="'+p.pc+'"><img src="'+p.cel+'" alt=""'+(i?' loading="lazy"':' fetchpriority="high"')+'></picture></a>'+
+ '<section class="hx"><div class="hx-r">'+PORTADA.map(function(p,i){var ir=p.stock?'#en-stock':'/productos/'+p.slug+'/';return '<div class="hx-s'+(p.baja?' hx-baja':'')+(p.stock?' hx-stk':'')+'" data-i="'+i+'"><a class="hx-f" href="'+ir+'" tabindex="-1"><picture><source media="(min-width:768px)" srcset="'+p.pc+'"><img src="'+p.cel+'" alt=""'+(i?' loading="lazy"':' fetchpriority="high"')+'></picture></a>'+
  '<div class="hx-x"><span class="hx-k">'+p.etiqueta+'</span><h2 class="hx-n">'+(p.nombre||"&nbsp;")+'</h2>'+
- '<p class="hx-p"><b class="hx-ef">&nbsp;</b> <span>en efectivo</span><span class="hx-a"></span></p>'+
- '<div class="hx-bs"><a class="b1" href="/productos/'+p.slug+'/">VER EL MUEBLE</a><a class="b2" href="/productos/">VER TODOS</a></div></div></div>'}).join("")+
+ '<p class="hx-p">'+(p.stock?'<span>Desde</span> ':'')+'<b class="hx-ef">&nbsp;</b> <span>en efectivo</span><span class="hx-a"></span></p>'+
+ '<div class="hx-bs"><a class="b1" href="'+ir+'">'+(p.stock?'VER MUEBLES':'VER EL MUEBLE')+'</a><a class="b2" href="/productos/">VER TODOS</a></div></div></div>'}).join("")+
  '</div>'+(PORTADA.length>1?'<div class="hx-dots">'+PORTADA.map(function(p,i){return '<button type="button" aria-label="Mueble '+(i+1)+'"'+(i?"":' class="on"')+'></button>'}).join("")+'</div>':"")+'</section>'+
  '<section class="tjc"><div class="tjc-r">'+TARJ.map(function(c,i){return '<a data-i="'+i+'" href="'+c.l+'" style="background-image:url('+c.f+')"><div><b>'+c.t+'</b><span>'+c.d+'</span><i>Ver →</i></div></a>'}).join("")+'</div></section>');
 
 // portada: nombre y precio desde la ficha de cada mueble
-PORTADA.forEach(function(p,i){var sl=$('.hx-s[data-i="'+i+'"]');pagina("/productos/"+p.slug+"/").then(function(d){
+PORTADA.forEach(function(p,i){if(p.stock)return;var sl=$('.hx-s[data-i="'+i+'"]');pagina("/productos/"+p.slug+"/").then(function(d){
   var n=($('[data-store^="product-name-"]',d)||{}).textContent,ef=num(($(".js-payment-discount-price-product",d)||{}).textContent),li=num(($(".js-price-display",d)||{}).textContent);
   if(n&&!p.antes)$(".hx-n",sl).textContent=n.trim();if(ef){$(".hx-ef",sl).textContent=pe(ef);if(p.antes)$(".hx-a",sl).innerHTML="Antes <s>"+pe(p.antes)+"</s>";else if(li>ef)$(".hx-a",sl).textContent="Ahorrás "+pe(li-ef)}}).catch(function(){})});
 var rr=$(".hx-r"),dots=$(".hx-dots");
@@ -11931,7 +11931,7 @@ if(dots){rr.addEventListener("scroll",function(){var k=Math.round(rr.scrollLeft/
 if(dots&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var parado=0,vis=1,k=0;
   rr.addEventListener("pointerdown",function(){parado=1});rr.addEventListener("touchstart",function(){parado=1},{passive:true});
   new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(rr);
-  setInterval(function(){if(parado||!vis||document.hidden)return;k=(Math.round(rr.scrollLeft/rr.clientWidth)+1)%PORTADA.length;rr.scrollTo({left:k*rr.clientWidth,behavior:"smooth"})},6000)}
+  setInterval(function(){if(parado||!vis||document.hidden)return;k=(Math.round(rr.scrollLeft/rr.clientWidth)+1)%rr.children.length;rr.scrollTo({left:k*rr.clientWidth,behavior:"smooth"})},6000)}
 // el zoom lento de las fotos se frena cuando la portada no está en pantalla (16/12/2026)
 var hxr=document.querySelector(".hx");if(hxr&&"IntersectionObserver"in window)new IntersectionObserver(function(e){hxr.classList.toggle("hx-quieto",!e[0].isIntersecting)}).observe(hxr);
 // tarjetas: el test y el 3D se abren en la misma página; "Así quedaron en casa" baja a las reseñas
@@ -12147,31 +12147,58 @@ function paso(){pend=0;de.classList.toggle("hx-sc",scrollY>=30)}
 paso();addEventListener("scroll",function(){if(!pend){pend=1;requestAnimationFrame(paso)}},{passive:true});
 })();
 
-// 17/12/2026 Placard Oxford en stock (oferta única, 1 unidad), pedido por Astor:
-// en su ficha: punto rojo que titila "¡Último!" y botón de WhatsApp; en las fichas de los otros placards: aviso con el precio.
-// Cuando se venda: borrar este bloque, su CSS en mejoras-1712.css y la línea del placard en PORTADA (mejoras-1612.js).
+// Muebles en stock (1 unidad de cada uno), pedido por Astor el 17/12 y el 21/12/2026:
+//  - inicio: sección "En stock, a precio especial" debajo de la portada
+//  - en su ficha: punto rojo "¡Último!" y botón de WhatsApp
+//  - en las fichas de muebles parecidos ("en"): aviso con el precio
+// El precio se lee de Tiendanube. Si un mueble queda sin stock o se oculta, se saca solo de la sección y de los avisos.
+// Si se vende por WhatsApp: ponerle stock 0 en Tiendanube. Para sumar otro, agregar una línea.
+// El banner "Muebles en stock" de la portada (mejoras-1612.js) usa el precio más bajo de esta lista.
 (function(){
-var URL_OF="/productos/placard-oxford-en-stock-pcqr8/",P=location.pathname;
+var FO="https://acdn-us.mitiendanube.com/stores/005/222/383/products/";
+var STOCK=[
+ {slug:"comoda-6-cajones-1-20m-en-stock-ledxx",n:"Cómoda 6 Cajones 1.20m",c:"Kendall con frente blanco",antes:311800,en:/c[oó]moda/i,f:FO+"comoda-6-cajones-kendall-frente-blanco-r2-e1d12dde0a6ade3b1117950120963904-640-0.webp"},
+ {slug:"comoda-8-cajones-1-60m-en-stock-1oovj",n:"Cómoda 8 Cajones 1.60m",c:"Blanco",antes:417100,en:/c[oó]moda/i,f:FO+"comoda-8-cajones-blanca-r0-f741821389c36137b817950120775708-640-0.webp"},
+ {slug:"placard-oxford-en-stock-pcqr8",n:"Placard Oxford",c:"Kendall con frente blanco",antes:384600,en:/placard/i,f:FO+"placard-oxford-kendall-frente-blanco-0bcd16f8167574e35e17960875328415-640-0.webp"}
+];
+var P=location.pathname,pe=function(n){return "$"+Math.round(n).toLocaleString("es-AR")};
+// lee la ficha: devuelve el precio en efectivo, o 0 si ya no está a la venta
+function mirar(x){return fetch("/productos/"+x.slug+"/").then(function(r){return r.ok?r.text():""}).then(function(t){
+ var m=t.match(/data-variants="([^"]*)"/);if(!m)return 0;
+ var v=JSON.parse(m[1].replace(/&quot;/g,'"').replace(/&amp;/g,"&"))[0];
+ if(!v||!v.available||v.stock===0)return 0;
+ return Math.round(+String(v.price_with_payment_discount_short||"").replace(/[^\d,]/g,"").replace(",","."))||0}).catch(function(){return 0})}
+function hay(l){return Promise.all(l.map(mirar)).then(function(ps){return l.map(function(x,i){return {x:x,p:ps[i]}}).filter(function(o){return o.p>0})})}
+
+// inicio
+if(document.body&&document.body.classList.contains("template-home")){
+ hay(STOCK).then(function(l){var hx=document.querySelector("section.hx"),b=document.querySelector(".hx-stk");
+  if(b){if(l.length)b.querySelector(".hx-ef").textContent=pe(Math.min.apply(null,l.map(function(o){return o.p})));else{var d=document.querySelector(".hx-dots");if(d)d.lastChild.remove();b.remove()}}
+  if(!hx||!l.length||document.querySelector(".stk"))return;
+  var s=document.createElement("section");s.className="stk";s.id="en-stock";
+  s.innerHTML="<h2>En stock, a precio especial</h2><p>"+(l.length>1?"Queda una sola unidad de cada uno, en este color y esta medida.":"Queda una sola unidad, en este color y esta medida.")+"</p><div class='stk-r'>"+l.map(function(o){return "<a class='stk-c' href='/productos/"+o.x.slug+"/'><span class='f'><img src='"+o.x.f+"' alt='"+o.x.n+" "+o.x.c+"' loading='lazy'></span><b>"+o.x.n+"</b><small>"+o.x.c+"</small><span class='p'>"+pe(o.p)+" <i>en efectivo</i></span>"+(o.x.antes>o.p?"<s>Antes "+pe(o.x.antes)+"</s>":"")+"<span class='u'>Queda 1 unidad</span></a>"}).join("")+"</div>";
+  hx.after(s)});
+ return}
+
 if(P.indexOf("/productos/")!==0)return;
-var IMG="https://acdn-us.mitiendanube.com/stores/005/222/383/products/placard-oxford-kendall-frente-blanco-0bcd16f8167574e35e17960875328415-640-0.webp";
-var WA="https://wa.me/5491124684500?text="+encodeURIComponent("Hola! Me interesa el Placard Oxford en stock (Kendall con frente blanco) a $350.000. ¿Sigue disponible?");
+var yo=STOCK.filter(function(x){return P.indexOf("/productos/"+x.slug)===0})[0];
 function ficha(){
  var h=document.querySelector("h1.js-product-name");if(!h)return;
  if(!document.querySelector(".ixof-ult")){var u=document.createElement("p");u.className="ixof-ult";u.innerHTML="<i></i>¡Último! Queda 1 sola unidad en stock";h.after(u)}
  if(!document.querySelector(".ixof-wa")){var ref=document.querySelector(".price-container .nf-a")||document.querySelector(".price-container");if(!ref)return;
-  var a=document.createElement("a");a.className="ixof-wa";a.href=WA;a.target="_blank";a.rel="noopener";
+  var a=document.createElement("a");a.className="ixof-wa";a.target="_blank";a.rel="noopener";
+  a.href="https://wa.me/5491124684500?text="+encodeURIComponent("Hola! Me interesa "+(/^C/.test(yo.n)?"la ":"el ")+yo.n+" en stock ("+yo.c+"). ¿Sigue disponible?");
   a.innerHTML="<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1a16 16 0 0 1-1.6-.6 12.6 12.6 0 0 1-4.8-4.3c-.4-.5-1-1.5-1-2.8 0-1.3.7-2 1-2.3.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z\"/></svg>Consultá por WhatsApp";
   if(ref.classList.contains("nf-a"))ref.after(a);else ref.appendChild(a)}
 }
-function aviso(){
- if(document.querySelector(".ixofa"))return true;
- var t=(document.querySelector("h1")||{}).textContent||"";if(!/placard/i.test(t))return true;
- var ref=document.querySelector(".js-product-form");if(!ref)return false;
- var a=document.createElement("a");a.className="ixofa";a.href=URL_OF;
- a.innerHTML="<i style=\"background-image:url("+IMG+")\"></i><div><b>Placard Oxford en stock · Oferta única</b><span class=\"pr\"><em></em>$350.000 <small>en efectivo</small></span>Kendall con frente blanco · 1 sola unidad <u>Ver oferta →</u></div>";
- ref.parentNode.insertBefore(a,ref);return true}
-var n=0,iv=setInterval(function(){if(P===URL_OF)ficha();else if(aviso())clearInterval(iv);if(++n>30)clearInterval(iv)},500);
-if(P===URL_OF)ficha();else aviso();
+if(yo){ficha();var n=0,iv=setInterval(function(){ficha();if(++n>30)clearInterval(iv)},500);return}
+var t=(document.querySelector("h1")||{}).textContent||"";if(/combo/i.test(t))return;
+var l0=STOCK.filter(function(x){return x.en.test(t)});if(!l0.length)return;
+hay(l0).then(function(l){if(!l.length)return;var k=0;(function poner(){
+ var ref=document.querySelector(".js-product-form");if(!ref){if(++k<30)setTimeout(poner,500);return}
+ l.forEach(function(o){var a=document.createElement("a");a.className="ixofa";a.href="/productos/"+o.x.slug+"/";
+ a.innerHTML="<i style=\"background-image:url("+o.x.f+")\"></i><div><b>"+o.x.n+" en stock · Oferta única</b><span class=\"pr\"><em></em>"+pe(o.p)+" <small>en efectivo</small></span>"+o.x.c+" · 1 sola unidad <u>Ver oferta →</u></div>";
+ ref.parentNode.insertBefore(a,ref)})})()});
 })();
 
 // 17/12/2026 Combos del inicio (.cbh, lo arma ix-base.js): filtros por tipo, precio "separados" tachado y flechas en compu.
