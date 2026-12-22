@@ -8219,7 +8219,7 @@
   function yo() {
     if (!nn) {
       var e = u('script[src*="inefable-tienda@"]'),
-        t = e ? e.src.replace(/ix\.js.*$/, "cmb.json") : "";
+        t = e ? e.src.replace(/ix(\.min)?\.js.*$/, "cmb.json") : "";
       nn = t
         ? fetch(t)
             .then(function (a) {
@@ -9014,7 +9014,7 @@
         a = u('script[src*="inefable-tienda@"]');
       if (a) {
         var o = t.indexOf("combo-") === 0 || t === "par-de-mesas";
-        fetch(a.src.replace(/ix\.js.*$/, "rv.json"))
+        fetch(a.src.replace(/ix(\.min)?\.js.*$/, "rv.json"))
           .then(function (n) {
             return n.json();
           })
@@ -9326,7 +9326,7 @@
         i([]);
         return;
       }
-      fetch(a.src.replace(/ix\.js.*$/, "rv.json"))
+      fetch(a.src.replace(/ix(\.min)?\.js.*$/, "rv.json"))
         .then(function (d) {
           return d.json();
         })

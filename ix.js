@@ -9507,7 +9507,7 @@ window.ixVigilar=function(fn,o){o=o||{};
   function yo() {
     if (!nn) {
       var e = u('script[src*="inefable-tienda@"]'),
-        t = e ? e.src.replace(/ix\.js.*$/, "cmb.json") : "";
+        t = e ? e.src.replace(/ix(\.min)?\.js.*$/, "cmb.json") : "";
       nn = t
         ? fetch(t)
             .then(function (a) {
@@ -10302,7 +10302,7 @@ window.ixVigilar=function(fn,o){o=o||{};
         a = u('script[src*="inefable-tienda@"]');
       if (a) {
         var o = t.indexOf("combo-") === 0 || t === "par-de-mesas";
-        fetch(a.src.replace(/ix\.js.*$/, "rv.json"))
+        fetch(a.src.replace(/ix(\.min)?\.js.*$/, "rv.json"))
           .then(function (n) {
             return n.json();
           })
@@ -10614,7 +10614,7 @@ window.ixVigilar=function(fn,o){o=o||{};
         i([]);
         return;
       }
-      fetch(a.src.replace(/ix\.js.*$/, "rv.json"))
+      fetch(a.src.replace(/ix(\.min)?\.js.*$/, "rv.json"))
         .then(function (d) {
           return d.json();
         })
@@ -11665,7 +11665,9 @@ function pintar(r){
     }
     a.innerHTML=h;
     var pag=!r.classList.contains("js-ajax-cart-panel");
-    n.innerHTML="Al pagar, elegí <b>“"+esc(t.nom)+"”</b>.";
+    var tl=num((q(".js-cart-total",r)||{}).textContent);
+    // 22/12/2026: el pago arranca mostrando el precio de lista; se avisa antes para que no parezca que aumentó
+    n.innerHTML="En la próxima pantalla vas a ver "+(tl>t.ef?"<b>"+pl(tl)+"</b>, que es el precio de lista":"el precio de lista")+". Al elegir <b>“"+esc(t.nom)+"”</b> se aplica el descuento.";
     z.innerHTML=""+
       (t.f1?'<div class="nc-e">🚚 Te lo entregamos <b>armado</b> entre el <b>'+t.f1+"</b> y el <b>"+t.f2+"</b><small>Fecha estimada · la coordinamos por WhatsApp</small></div>":"")+
       (pago==="ef"?'<div class="nc-q"><h3>Qué pasa después</h3><ol><li><i>1</i><div>Elegís y pagás<small>Al pagar, elegí <b>“'+esc(t.nom)+'”</b>.</small></div></li><li><i>2</i><div>Transferís la seña de '+pl(t.sena)+"<small>Te mostramos los datos al terminar y nos mandás el comprobante por WhatsApp.</small></div></li><li><i>3</i><div>Lo fabricamos<small>En "+t.dias+", en los colores que elegiste.</small></div></li><li><i>4</i><div>Te llega armado<small>Coordinamos día y horario por WhatsApp. El resto se paga en efectivo al recibir.</small></div></li></ol></div>":"")+
