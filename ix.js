@@ -11265,7 +11265,7 @@ function galeria(it){
   var g=d.createElement("div");g.className="ixg";
   g.innerHTML='<div class="ixg-t"></div><div class="ixg-p"></div><button type="button" class="ixg-a ixg-l" aria-label="Foto anterior">‹</button><button type="button" class="ixg-a ixg-r" aria-label="Foto siguiente">›</button>';
   var t=q(".ixg-t",g),pts=q(".ixg-p",g),pedido=0;
-  function slide(u){var s=d.createElement("a");s.className="ixg-s";s.href=a.href;s.setAttribute("tabindex","-1");if(u){var im=d.createElement("img");im.loading="lazy";im.alt="";im.src=u;s.appendChild(im);s.classList.add("ixg-f")}return s}
+  function slide(u){var s=d.createElement("a");s.className="ixg-s";s.href=a.href;s.title=a.title||"";s.setAttribute("tabindex","-1");if(u){var im=d.createElement("img");im.loading="lazy";im.alt="";im.src=u;s.appendChild(im);s.classList.add("ixg-f")}return s}
   function puntos(){var n=t.children.length;pts.innerHTML=n>1?new Array(n+1).join("<i></i>"):"";g.classList.toggle("ixg-1",n<2);marcar()}
   var pc=window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches,cur=0;if(pc)g.classList.add("ixg-pc");
   function idx(){return pc?cur:Math.round(t.scrollLeft/Math.max(1,t.clientWidth))}
