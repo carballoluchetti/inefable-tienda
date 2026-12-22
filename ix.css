@@ -7019,3 +7019,14 @@ html:not(.hx-sc) body.template-home header.js-head-main .ixs a.ixs-all{color:#a0
 html:not(.hx-sc) body.template-home header.js-head-main .ixs .ixs-l a{color:#128c4b!important}
 html:not(.hx-sc) body.template-home header.js-head-main .ixs a,html:not(.hx-sc) body.template-home header.js-head-main .ixs a *{text-shadow:none!important}
 @media(min-width:768px){html:not(.hx-sc) body.template-home header.js-head-main>.head-logo-row{z-index:2}}
+
+/* ===== mejoras-2212.css ===== */
+/* 22/12/2026: botones de medida del Módulo Moderno + casas reales y opiniones más arriba */
+.mdm{max-width:520px;margin:0 0 16px;font-family:Manrope,sans-serif;color:#1d1915}
+.mdm-l{font-size:14px;margin-bottom:8px}
+.mdm-b{display:flex;flex-wrap:wrap;gap:8px}
+.mdm-b a,.mdm-b span,.mdm-b button{flex:1 1 0;min-width:58px;min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 6px;border:1.5px solid #e0d8cd;border-radius:10px;background:#fff;color:#1d1915;font:700 14px/1 Manrope,sans-serif;white-space:nowrap;text-decoration:none;cursor:pointer}
+.mdm-b .on{border-color:#1d1915;background:#1d1915;color:#fff;cursor:default}
+.mdm-b a:hover,.mdm-b button:hover{border-color:#1d1915}
+.mdm~.om{display:none}
+section.sub-cel{margin-left:-15px;margin-right:-15px;margin-bottom:28px}
