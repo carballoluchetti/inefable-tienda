@@ -12196,9 +12196,11 @@ function ficha(){
   a.innerHTML="<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1a16 16 0 0 1-1.6-.6 12.6 12.6 0 0 1-4.8-4.3c-.4-.5-1-1.5-1-2.8 0-1.3.7-2 1-2.3.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z\"/></svg>Consultá por WhatsApp";
   if(ref.classList.contains("nf-a"))ref.after(a);else ref.appendChild(a)}
 }
+// ya se vendió (stock 0 en Tiendanube): sin "¡Último!" ni botón de WhatsApp
+function vendido(){var e=document.querySelector("[data-variants]");if(!e)return false;try{var v=JSON.parse(e.getAttribute("data-variants"))[0];return !!v&&(!v.available||v.stock===0)}catch(x){return false}}
 // esta unidad ya está hecha: sin "pedilo a medida" (CSS) y el paso 3 no dice "en los colores que elegiste"
 function pasos(){[].forEach.call(document.querySelectorAll(".ix-steps li span"),function(s){var b=s.querySelector("b");if(b&&b.textContent==="Lo fabricamos"){b.textContent="Lo preparamos";if(b.nextSibling)b.nextSibling.textContent="En 8 a 10 días hábiles"}})}
-if(yo){document.documentElement.classList.add("ix-stock");var ficha0=ficha;ficha=function(){ficha0();pasos()};ficha();var n=0,iv=setInterval(function(){ficha();if(++n>30)clearInterval(iv)},500);return}
+if(yo){document.documentElement.classList.add("ix-stock");var ficha0=ficha;ficha=function(){if(vendido()){[].forEach.call(document.querySelectorAll(".ixof-ult,.ixof-wa"),function(e){e.remove()});return}ficha0();pasos()};ficha();var n=0,iv=setInterval(function(){ficha();if(++n>30)clearInterval(iv)},500);return}
 var t=(document.querySelector("h1")||{}).textContent||"";if(/combo/i.test(t))return;
 var l0=STOCK.filter(function(x){return x.en.test(t)});if(!l0.length)return;
 hay(l0).then(function(l){if(!l.length)return;var k=0;(function poner(){
