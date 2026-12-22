@@ -28,7 +28,21 @@ function mirar(x){return fetch("/productos/"+x.slug+"/").then(function(r){return
  var v=JSON.parse(m[1].replace(/&quot;/g,'"').replace(/&amp;/g,"&"))[0];
  if(!v||!v.available||v.stock===0)return 0;
  return Math.round(+String(v.price_with_payment_discount_short||"").replace(/[^\d,]/g,"").replace(",","."))||0}).catch(function(){return 0})}
-function hay(l){return Promise.all(l.map(mirar)).then(function(ps){return l.map(function(x,i){return {x:x,p:ps[i]}}).filter(function(o){return o.p>0})})}
+// 22/12/2026: los precios salen de una sola página (el buscador de la tienda con "en stock", ~77 KB) en vez de una ficha entera por mueble (~140 KB
+// cada una), y se recuerdan 10 minutos. Por eso el nombre en Tiendanube tiene que decir "En stock". Si el buscador no trae ninguno, se miran las fichas.
+var KS="ixstk1";
+function buscar(){
+ try{var g=JSON.parse(localStorage.getItem(KS)||"null");if(g&&Date.now()-g.t<6e5)return Promise.resolve(g.m)}catch(e){}
+ return fetch("/search/?q=en+stock").then(function(r){return r.ok?r.text():""}).then(function(t){
+  var doc=new DOMParser().parseFromString(t,"text/html"),m={},hubo=0;
+  [].forEach.call(doc.querySelectorAll(".js-item-product"),function(c){
+   var a=c.querySelector('a[href*="/productos/"]'),s=a&&(a.getAttribute("href").match(/\/productos\/([^\/?#]+)/)||[])[1],
+       p=c.querySelector(".js-payment-discount-price-product"),n=p?Math.round(+p.textContent.replace(/[^\d,]/g,"").replace(",","."))||0:0;
+   if(s&&n&&!/schema\.org\/OutOfStock/.test(c.innerHTML)&&STOCK.some(function(x){return x.slug===s})){m[s]=n;hubo=1}});
+  if(!hubo)return null;
+  try{localStorage.setItem(KS,JSON.stringify({t:Date.now(),m:m}))}catch(e){}
+  return m}).catch(function(){return null})}
+function hay(l){return buscar().then(function(m){return m?l.map(function(x){return m[x.slug]||0}):Promise.all(l.map(mirar))}).then(function(ps){return l.map(function(x,i){return {x:x,p:ps[i]}}).filter(function(o){return o.p>0})})}
 
 // inicio
 if(document.body&&document.body.classList.contains("template-home")){
@@ -58,11 +72,11 @@ function pasos(){[].forEach.call(document.querySelectorAll(".ix-steps li span"),
 if(yo){document.documentElement.classList.add("ix-stock");var ficha0=ficha;ficha=function(){if(vendido()){[].forEach.call(document.querySelectorAll(".ixof-ult,.ixof-wa"),function(e){e.remove()});return}ficha0();pasos()};ficha();var n=0,iv=setInterval(function(){ficha();if(++n>30)clearInterval(iv)},500);return}
 var t=(document.querySelector("h1")||{}).textContent||"";if(/combo/i.test(t))return;
 var l0=STOCK.filter(function(x){return x.en.test(t)});if(!l0.length)return;
-hay(l0).then(function(l){if(!l.length)return;var k=0;(function poner(){
+ixCerca(document.querySelector(".js-product-form"),function(){hay(l0).then(function(l){if(!l.length)return;var k=0;(function poner(){
  var ref=document.querySelector(".js-product-form");if(!ref){if(++k<30)setTimeout(poner,500);return}
  l.forEach(function(o){var a=document.createElement("a");a.className="ixofa";a.href="/productos/"+o.x.slug+"/";
  a.innerHTML="<i style=\"background-image:url("+o.x.f+")\"></i><div><b>"+o.x.n+" en stock · Oferta única</b><span class=\"pr\"><em></em>"+pe(o.p)+" <small>en efectivo</small></span>"+o.x.c+" · 1 sola unidad <u>Ver oferta →</u></div>";
- ref.parentNode.insertBefore(a,ref)})})()});
+ ref.parentNode.insertBefore(a,ref)})})()})},250);
 })();
 
 // 17/12/2026 Combos del inicio (.cbh, lo arma ix-base.js): filtros por tipo, precio "separados" tachado y flechas en compu.
@@ -102,5 +116,5 @@ function armar(){
  fi.onclick=function(){row.scrollBy({left:-row.clientWidth*.9,behavior:"smooth"})};fd.onclick=function(){row.scrollBy({left:row.clientWidth*.9,behavior:"smooth"})};
  row.addEventListener("scroll",flechas,{passive:true});addEventListener("resize",flechas);flechas();
  return true}
-if(!armar()){var n=0,iv=setInterval(function(){if(armar()||++n>40)clearInterval(iv)},500)}
+ixVigilar(armar,{cada:500,seg:8});/* los combos ahora llegan cuando la persona baja: se espera a que aparezcan */
 })();

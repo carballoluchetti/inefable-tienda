@@ -35,8 +35,10 @@ sec.insertAdjacentHTML("beforebegin",
  '<section class="tjc"><div class="tjc-r">'+TARJ.map(function(c,i){return '<a data-i="'+i+'" href="'+c.l+'" style="background-image:url('+c.f+')"><div><b>'+c.t+'</b><span>'+c.d+'</span><i>Ver →</i></div></a>'}).join("")+'</div></section>');
 
 // portada: nombre y precio desde la ficha de cada mueble
-PORTADA.forEach(function(p,i){if(p.stock)return;var sl=$('.hx-s[data-i="'+i+'"]');pagina("/productos/"+p.slug+"/").then(function(d){
-  var n=($('[data-store^="product-name-"]',d)||{}).textContent,ef=num(($(".js-payment-discount-price-product",d)||{}).textContent),li=num(($(".js-price-display",d)||{}).textContent);
+// 22/12/2026: si el mueble ya está en "Más vendidos" (en esta misma página) se lee de ahí y no se baja su ficha entera (~160 KB cada una).
+function enInicio(slug){var a=$('.js-item-product a[href*="/productos/'+slug+'/"]'),c=a&&a.closest(".js-item-product");return c&&num(($(".js-payment-discount-price-product",c)||{}).textContent)&&$(".js-item-name",c)?Promise.resolve(c):pagina("/productos/"+slug+"/")}
+PORTADA.forEach(function(p,i){if(p.stock)return;var sl=$('.hx-s[data-i="'+i+'"]');enInicio(p.slug).then(function(d){
+  var n=($('[data-store^="product-name-"],.js-item-name',d)||{}).textContent,ef=num(($(".js-payment-discount-price-product",d)||{}).textContent),li=num(($(".js-price-display",d)||{}).textContent);
   if(n&&!p.antes)$(".hx-n",sl).textContent=n.trim();if(ef){$(".hx-ef",sl).textContent=pe(ef);if(p.antes)$(".hx-a",sl).innerHTML="Antes <s>"+pe(p.antes)+"</s>";else if(li>ef)$(".hx-a",sl).textContent="Ahorrás "+pe(li-ef)}}).catch(function(){})});
 var rr=$(".hx-r"),dots=$(".hx-dots");
 if(dots){rr.addEventListener("scroll",function(){var k=Math.round(rr.scrollLeft/rr.clientWidth);[].forEach.call(dots.children,function(b,j){b.classList.toggle("on",j===k)})},{passive:true});

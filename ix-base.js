@@ -593,6 +593,9 @@
           return /^combos$/i.test(n.textContent.trim()) && !/linea-/.test(n.getAttribute("href") || "");
         })[0],
         o = a ? a.getAttribute("href") : "/combos-ltm0n/";
+      // Los combos se piden cuando la persona está por llegar (22/12/2026)
+      // ("Más vendidos" está unas dos pantallas antes de los combos: alcanza para que ya estén cuando llega)
+      ixCerca(t, function () {
       ixPag(o)
         .then(function (n) {
           var i = new DOMParser().parseFromString(n, "text/html"),
@@ -672,6 +675,7 @@
         .catch(function () {
           window.__cbhL = 0;
         });
+      }, 60);
     }
   }
   function Ot() {
@@ -1734,6 +1738,10 @@
         var c = function (b) {
           return "$" + Math.round(b).toLocaleString("es-AR");
         };
+        // Este cartel hoy está oculto (lo reemplaza la portada .hx): sus precios se piden solo si llega a verse (22/12/2026)
+        setTimeout(function () {
+        var hv = u(".hb", e);
+        if (!hv || !hv.getClientRects().length) return;
         Vt.forEach(function (b, k) {
           var w = u('.hb-sub[data-i="' + k + '"]', e);
           if (
@@ -1788,6 +1796,7 @@
             });
           }
         });
+        }, 2500);
         var f = u(".hb", e),
           v = y(".hb-s", f),
           s = y(".hb-dt button", f),
@@ -8781,17 +8790,23 @@
     var e = Pa();
     if (!(!/^comoda-/.test(e) || /-en-stock/.test(e) || qa[e] || u(".cmb-up"))) {
       var t = u(".js-product-form");
-      if (t) {
+      if (t && !window.__ixUp) {
+        window.__ixUp = 1;
+        // La mesa de luz del combo se pide cuando el botón de comprar está por verse (22/12/2026).
+        // Su lugar se reserva desde el principio, para que quede en el mismo orden que los otros avisos.
+        var i = document.createElement("div");
+        i.className = "cmb-up";
+        i.style.display = "none";
+        var d = u("input.js-addtocart", t),
+          l = d && d.parentElement && d.parentElement.parentElement;
+        l && l.parentNode ? l.parentNode.insertBefore(i, l.nextSibling) : t.parentNode.insertBefore(i, t.nextSibling);
+        ixCerca(t, function () {
         var a = Wn(e),
           o = wa(document, location.pathname);
         o &&
           en(a.ml).then(function (n) {
-            if (!(!n || u(".cmb-up"))) {
-              var i = document.createElement("div");
-              i.className = "cmb-up";
-              var d = u("input.js-addtocart", t),
-                l = d && d.parentElement && d.parentElement.parentElement;
-              l && l.parentNode ? l.parentNode.insertBefore(i, l.nextSibling) : t.parentNode.insertBefore(i, t.nextSibling);
+            if (n) {
+              i.style.display = "";
               var c = function () {
                 var f = Mt(),
                   v = La(n, f.cu, f.fr, f.tele),
@@ -8833,6 +8848,7 @@
                 }));
             }
           });
+        }, 300);
       }
     }
   }
@@ -9529,6 +9545,19 @@
       });
     }
   }
+  /* "Combinalo con" ahora llega cuando la persona baja: al aparecer se le pone el ahorro y su lugar en compu */
+  document.addEventListener("ixcb", function () {
+    [60, 900].forEach(function (d) {
+      setTimeout(function () {
+        try {
+          so() && uo();
+        } catch (l) {}
+        try {
+          Cr();
+        } catch (l) {}
+      }, d);
+    });
+  });
   document.readyState === "loading"
     ? document.addEventListener("DOMContentLoaded", function () {
         setTimeout(nr, 300);

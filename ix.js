@@ -7,6 +7,11 @@
 // 21/12/2026: lo que toca el cliente (elegir medida, color…) corre siempre, aunque se haya llegado al tope: antes ese cambio se perdía
 // y quedaba a la vista el precio de la medida anterior. Si el tope frena un cambio de la página, se hace apenas se libera.
 if(window.ixVigilar)return;
+// 22/12/2026 (tienda más liviana): ixCerca(el, fn, px) corre fn una sola vez, cuando la persona está por llegar a ese lugar de la página
+// (px antes de que se vea). Si el lugar no existe, está escondido o el navegador es viejo, corre enseguida.
+window.ixCerca=function(el,fn,px){
+ if(!el||!("IntersectionObserver"in window)||!el.getClientRects().length)return fn();
+ var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();fn()}},{rootMargin:(px||800)+"px 0px"});io.observe(el)};
 window.ixVigilar=function(fn,o){o=o||{};
  var cada=o.cada||500,seg=o.seg||8,t0=Date.now(),pend=0,luego=0,t1,t2,n=0,ven=Date.now();
  function correr(){pend=0;if(document.hidden)return;var a=Date.now();if(a-ven>10000){ven=a;n=0}
@@ -479,6 +484,8 @@ window.ixVigilar=function(fn,o){o=o||{};
     Ce &&
       !a(".cb") &&
       (qe || Be) &&
+      // Se piden recién cuando la persona está por llegar a esa parte de la página (22/12/2026)
+      ixCerca((innerWidth >= 768 && E && E.closest('.col,[class*="col-md-5"]')) ? E : Be || qe, function () {
       Promise.all(
         Ce.map(function (t) {
           return fetch(t)
@@ -567,8 +574,10 @@ window.ixVigilar=function(fn,o){o=o||{};
               addEventListener("resize", o),
               addEventListener("load", o));
           } else (Q || Be).insertAdjacentHTML("afterend", c);
+          document.dispatchEvent(new Event("ixcb"));
         }
       });
+      }, 500);
   }
   if ("IntersectionObserver" in window && !de) {
     document.documentElement.classList.add("rv-on");
@@ -1077,6 +1086,17 @@ window.ixVigilar=function(fn,o){o=o||{};
     try {
       O = JSON.parse(sessionStorage.getItem("rw1") || "null");
     } catch (t) {}
+    // 22/12/2026: esta franja queda siempre tapada por "Opiniones de clientes" (.prv) y para armarla se bajaba el inicio entero.
+    // Ahora se deja solo su lugar (ix-base.js ubica ahí las opiniones) y se arma únicamente si a los 9 segundos las opiniones no aparecieron.
+    var lug = document.createElement("section"),
+      rp = e('section[data-store="related-products"]'),
+      ft = e("footer");
+    lug.className = "rw";
+    lug.style.display = "none";
+    rp ? rp.insertAdjacentElement("afterend", lug) : ft && ft.insertAdjacentElement("beforebegin", lug);
+    setTimeout(function () {
+    if (e(".prv")) return;
+    lug.remove();
     O
       ? ae(O)
       : fetch("/")
@@ -1110,6 +1130,7 @@ window.ixVigilar=function(fn,o){o=o||{};
             }
           })
           .catch(function () {});
+    }, 9000);
   }
 })();
 
@@ -1881,6 +1902,9 @@ window.ixVigilar=function(fn,o){o=o||{};
           return /^combos$/i.test(n.textContent.trim()) && !/linea-/.test(n.getAttribute("href") || "");
         })[0],
         o = a ? a.getAttribute("href") : "/combos-ltm0n/";
+      // Los combos se piden cuando la persona está por llegar (22/12/2026)
+      // ("Más vendidos" está unas dos pantallas antes de los combos: alcanza para que ya estén cuando llega)
+      ixCerca(t, function () {
       ixPag(o)
         .then(function (n) {
           var i = new DOMParser().parseFromString(n, "text/html"),
@@ -1960,6 +1984,7 @@ window.ixVigilar=function(fn,o){o=o||{};
         .catch(function () {
           window.__cbhL = 0;
         });
+      }, 60);
     }
   }
   function Ot() {
@@ -3022,6 +3047,10 @@ window.ixVigilar=function(fn,o){o=o||{};
         var c = function (b) {
           return "$" + Math.round(b).toLocaleString("es-AR");
         };
+        // Este cartel hoy está oculto (lo reemplaza la portada .hx): sus precios se piden solo si llega a verse (22/12/2026)
+        setTimeout(function () {
+        var hv = u(".hb", e);
+        if (!hv || !hv.getClientRects().length) return;
         Vt.forEach(function (b, k) {
           var w = u('.hb-sub[data-i="' + k + '"]', e);
           if (
@@ -3076,6 +3105,7 @@ window.ixVigilar=function(fn,o){o=o||{};
             });
           }
         });
+        }, 2500);
         var f = u(".hb", e),
           v = y(".hb-s", f),
           s = y(".hb-dt button", f),
@@ -10069,17 +10099,23 @@ window.ixVigilar=function(fn,o){o=o||{};
     var e = Pa();
     if (!(!/^comoda-/.test(e) || /-en-stock/.test(e) || qa[e] || u(".cmb-up"))) {
       var t = u(".js-product-form");
-      if (t) {
+      if (t && !window.__ixUp) {
+        window.__ixUp = 1;
+        // La mesa de luz del combo se pide cuando el botón de comprar está por verse (22/12/2026).
+        // Su lugar se reserva desde el principio, para que quede en el mismo orden que los otros avisos.
+        var i = document.createElement("div");
+        i.className = "cmb-up";
+        i.style.display = "none";
+        var d = u("input.js-addtocart", t),
+          l = d && d.parentElement && d.parentElement.parentElement;
+        l && l.parentNode ? l.parentNode.insertBefore(i, l.nextSibling) : t.parentNode.insertBefore(i, t.nextSibling);
+        ixCerca(t, function () {
         var a = Wn(e),
           o = wa(document, location.pathname);
         o &&
           en(a.ml).then(function (n) {
-            if (!(!n || u(".cmb-up"))) {
-              var i = document.createElement("div");
-              i.className = "cmb-up";
-              var d = u("input.js-addtocart", t),
-                l = d && d.parentElement && d.parentElement.parentElement;
-              l && l.parentNode ? l.parentNode.insertBefore(i, l.nextSibling) : t.parentNode.insertBefore(i, t.nextSibling);
+            if (n) {
+              i.style.display = "";
               var c = function () {
                 var f = Mt(),
                   v = La(n, f.cu, f.fr, f.tele),
@@ -10121,6 +10157,7 @@ window.ixVigilar=function(fn,o){o=o||{};
                 }));
             }
           });
+        }, 300);
       }
     }
   }
@@ -10817,6 +10854,19 @@ window.ixVigilar=function(fn,o){o=o||{};
       });
     }
   }
+  /* "Combinalo con" ahora llega cuando la persona baja: al aparecer se le pone el ahorro y su lugar en compu */
+  document.addEventListener("ixcb", function () {
+    [60, 900].forEach(function (d) {
+      setTimeout(function () {
+        try {
+          so() && uo();
+        } catch (l) {}
+        try {
+          Cr();
+        } catch (l) {}
+      }, d);
+    });
+  });
   document.readyState === "loading"
     ? document.addEventListener("DOMContentLoaded", function () {
         setTimeout(nr, 300);
@@ -11943,8 +11993,10 @@ sec.insertAdjacentHTML("beforebegin",
  '<section class="tjc"><div class="tjc-r">'+TARJ.map(function(c,i){return '<a data-i="'+i+'" href="'+c.l+'" style="background-image:url('+c.f+')"><div><b>'+c.t+'</b><span>'+c.d+'</span><i>Ver →</i></div></a>'}).join("")+'</div></section>');
 
 // portada: nombre y precio desde la ficha de cada mueble
-PORTADA.forEach(function(p,i){if(p.stock)return;var sl=$('.hx-s[data-i="'+i+'"]');pagina("/productos/"+p.slug+"/").then(function(d){
-  var n=($('[data-store^="product-name-"]',d)||{}).textContent,ef=num(($(".js-payment-discount-price-product",d)||{}).textContent),li=num(($(".js-price-display",d)||{}).textContent);
+// 22/12/2026: si el mueble ya está en "Más vendidos" (en esta misma página) se lee de ahí y no se baja su ficha entera (~160 KB cada una).
+function enInicio(slug){var a=$('.js-item-product a[href*="/productos/'+slug+'/"]'),c=a&&a.closest(".js-item-product");return c&&num(($(".js-payment-discount-price-product",c)||{}).textContent)&&$(".js-item-name",c)?Promise.resolve(c):pagina("/productos/"+slug+"/")}
+PORTADA.forEach(function(p,i){if(p.stock)return;var sl=$('.hx-s[data-i="'+i+'"]');enInicio(p.slug).then(function(d){
+  var n=($('[data-store^="product-name-"],.js-item-name',d)||{}).textContent,ef=num(($(".js-payment-discount-price-product",d)||{}).textContent),li=num(($(".js-price-display",d)||{}).textContent);
   if(n&&!p.antes)$(".hx-n",sl).textContent=n.trim();if(ef){$(".hx-ef",sl).textContent=pe(ef);if(p.antes)$(".hx-a",sl).innerHTML="Antes <s>"+pe(p.antes)+"</s>";else if(li>ef)$(".hx-a",sl).textContent="Ahorrás "+pe(li-ef)}}).catch(function(){})});
 var rr=$(".hx-r"),dots=$(".hx-dots");
 if(dots){rr.addEventListener("scroll",function(){var k=Math.round(rr.scrollLeft/rr.clientWidth);[].forEach.call(dots.children,function(b,j){b.classList.toggle("on",j===k)})},{passive:true});
@@ -12190,7 +12242,21 @@ function mirar(x){return fetch("/productos/"+x.slug+"/").then(function(r){return
  var v=JSON.parse(m[1].replace(/&quot;/g,'"').replace(/&amp;/g,"&"))[0];
  if(!v||!v.available||v.stock===0)return 0;
  return Math.round(+String(v.price_with_payment_discount_short||"").replace(/[^\d,]/g,"").replace(",","."))||0}).catch(function(){return 0})}
-function hay(l){return Promise.all(l.map(mirar)).then(function(ps){return l.map(function(x,i){return {x:x,p:ps[i]}}).filter(function(o){return o.p>0})})}
+// 22/12/2026: los precios salen de una sola página (el buscador de la tienda con "en stock", ~77 KB) en vez de una ficha entera por mueble (~140 KB
+// cada una), y se recuerdan 10 minutos. Por eso el nombre en Tiendanube tiene que decir "En stock". Si el buscador no trae ninguno, se miran las fichas.
+var KS="ixstk1";
+function buscar(){
+ try{var g=JSON.parse(localStorage.getItem(KS)||"null");if(g&&Date.now()-g.t<6e5)return Promise.resolve(g.m)}catch(e){}
+ return fetch("/search/?q=en+stock").then(function(r){return r.ok?r.text():""}).then(function(t){
+  var doc=new DOMParser().parseFromString(t,"text/html"),m={},hubo=0;
+  [].forEach.call(doc.querySelectorAll(".js-item-product"),function(c){
+   var a=c.querySelector('a[href*="/productos/"]'),s=a&&(a.getAttribute("href").match(/\/productos\/([^\/?#]+)/)||[])[1],
+       p=c.querySelector(".js-payment-discount-price-product"),n=p?Math.round(+p.textContent.replace(/[^\d,]/g,"").replace(",","."))||0:0;
+   if(s&&n&&!/schema\.org\/OutOfStock/.test(c.innerHTML)&&STOCK.some(function(x){return x.slug===s})){m[s]=n;hubo=1}});
+  if(!hubo)return null;
+  try{localStorage.setItem(KS,JSON.stringify({t:Date.now(),m:m}))}catch(e){}
+  return m}).catch(function(){return null})}
+function hay(l){return buscar().then(function(m){return m?l.map(function(x){return m[x.slug]||0}):Promise.all(l.map(mirar))}).then(function(ps){return l.map(function(x,i){return {x:x,p:ps[i]}}).filter(function(o){return o.p>0})})}
 
 // inicio
 if(document.body&&document.body.classList.contains("template-home")){
@@ -12220,11 +12286,11 @@ function pasos(){[].forEach.call(document.querySelectorAll(".ix-steps li span"),
 if(yo){document.documentElement.classList.add("ix-stock");var ficha0=ficha;ficha=function(){if(vendido()){[].forEach.call(document.querySelectorAll(".ixof-ult,.ixof-wa"),function(e){e.remove()});return}ficha0();pasos()};ficha();var n=0,iv=setInterval(function(){ficha();if(++n>30)clearInterval(iv)},500);return}
 var t=(document.querySelector("h1")||{}).textContent||"";if(/combo/i.test(t))return;
 var l0=STOCK.filter(function(x){return x.en.test(t)});if(!l0.length)return;
-hay(l0).then(function(l){if(!l.length)return;var k=0;(function poner(){
+ixCerca(document.querySelector(".js-product-form"),function(){hay(l0).then(function(l){if(!l.length)return;var k=0;(function poner(){
  var ref=document.querySelector(".js-product-form");if(!ref){if(++k<30)setTimeout(poner,500);return}
  l.forEach(function(o){var a=document.createElement("a");a.className="ixofa";a.href="/productos/"+o.x.slug+"/";
  a.innerHTML="<i style=\"background-image:url("+o.x.f+")\"></i><div><b>"+o.x.n+" en stock · Oferta única</b><span class=\"pr\"><em></em>"+pe(o.p)+" <small>en efectivo</small></span>"+o.x.c+" · 1 sola unidad <u>Ver oferta →</u></div>";
- ref.parentNode.insertBefore(a,ref)})})()});
+ ref.parentNode.insertBefore(a,ref)})})()})},250);
 })();
 
 // 17/12/2026 Combos del inicio (.cbh, lo arma ix-base.js): filtros por tipo, precio "separados" tachado y flechas en compu.
@@ -12264,7 +12330,7 @@ function armar(){
  fi.onclick=function(){row.scrollBy({left:-row.clientWidth*.9,behavior:"smooth"})};fd.onclick=function(){row.scrollBy({left:row.clientWidth*.9,behavior:"smooth"})};
  row.addEventListener("scroll",flechas,{passive:true});addEventListener("resize",flechas);flechas();
  return true}
-if(!armar()){var n=0,iv=setInterval(function(){if(armar()||++n>40)clearInterval(iv)},500)}
+ixVigilar(armar,{cada:500,seg:8});/* los combos ahora llegan cuando la persona baja: se espera a que aparezcan */
 })();
 
 /* ===== mejoras-2212.js ===== */

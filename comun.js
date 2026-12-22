@@ -6,6 +6,11 @@
 // 21/12/2026: lo que toca el cliente (elegir medida, color…) corre siempre, aunque se haya llegado al tope: antes ese cambio se perdía
 // y quedaba a la vista el precio de la medida anterior. Si el tope frena un cambio de la página, se hace apenas se libera.
 if(window.ixVigilar)return;
+// 22/12/2026 (tienda más liviana): ixCerca(el, fn, px) corre fn una sola vez, cuando la persona está por llegar a ese lugar de la página
+// (px antes de que se vea). Si el lugar no existe, está escondido o el navegador es viejo, corre enseguida.
+window.ixCerca=function(el,fn,px){
+ if(!el||!("IntersectionObserver"in window)||!el.getClientRects().length)return fn();
+ var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();fn()}},{rootMargin:(px||800)+"px 0px"});io.observe(el)};
 window.ixVigilar=function(fn,o){o=o||{};
  var cada=o.cada||500,seg=o.seg||8,t0=Date.now(),pend=0,luego=0,t1,t2,n=0,ven=Date.now();
  function correr(){pend=0;if(document.hidden)return;var a=Date.now();if(a-ven>10000){ven=a;n=0}

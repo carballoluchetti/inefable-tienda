@@ -453,6 +453,8 @@
     Ce &&
       !a(".cb") &&
       (qe || Be) &&
+      // Se piden recién cuando la persona está por llegar a esa parte de la página (22/12/2026)
+      ixCerca((innerWidth >= 768 && E && E.closest('.col,[class*="col-md-5"]')) ? E : Be || qe, function () {
       Promise.all(
         Ce.map(function (t) {
           return fetch(t)
@@ -541,8 +543,10 @@
               addEventListener("resize", o),
               addEventListener("load", o));
           } else (Q || Be).insertAdjacentHTML("afterend", c);
+          document.dispatchEvent(new Event("ixcb"));
         }
       });
+      }, 500);
   }
   if ("IntersectionObserver" in window && !de) {
     document.documentElement.classList.add("rv-on");
@@ -1051,6 +1055,17 @@
     try {
       O = JSON.parse(sessionStorage.getItem("rw1") || "null");
     } catch (t) {}
+    // 22/12/2026: esta franja queda siempre tapada por "Opiniones de clientes" (.prv) y para armarla se bajaba el inicio entero.
+    // Ahora se deja solo su lugar (ix-base.js ubica ahí las opiniones) y se arma únicamente si a los 9 segundos las opiniones no aparecieron.
+    var lug = document.createElement("section"),
+      rp = e('section[data-store="related-products"]'),
+      ft = e("footer");
+    lug.className = "rw";
+    lug.style.display = "none";
+    rp ? rp.insertAdjacentElement("afterend", lug) : ft && ft.insertAdjacentElement("beforebegin", lug);
+    setTimeout(function () {
+    if (e(".prv")) return;
+    lug.remove();
     O
       ? ae(O)
       : fetch("/")
@@ -1084,6 +1099,7 @@
             }
           })
           .catch(function () {});
+    }, 9000);
   }
 })();
 
