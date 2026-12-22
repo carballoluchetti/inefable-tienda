@@ -52,3 +52,10 @@
 .cbh-fl{display:none}
 @media(min-width:768px){.cbh-fl{display:grid;place-items:center;position:absolute;top:calc(50% - 60px);width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#1e1e1e;font:400 30px/1 Manrope,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.18);cursor:pointer;z-index:2;padding-bottom:4px}
 .cbh-fl[hidden]{display:none}.cbh-fl-i{left:-16px}.cbh-fl-d{right:-16px}.cbh-fl:hover{background:#1e1e1e;color:#fff}}
+
+/* 22/12/2026: buscador con el menú transparente (inicio, arriba de todo): los resultados van sobre fondo blanco, así que llevan sus colores de siempre y no el blanco del menú; y en compu la lista queda por encima de las categorías */
+html:not(.hx-sc) body.template-home header.js-head-main .ixs a{color:#1f1f1f!important}
+html:not(.hx-sc) body.template-home header.js-head-main .ixs a.ixs-all{color:#a07c4f!important}
+html:not(.hx-sc) body.template-home header.js-head-main .ixs .ixs-l a{color:#128c4b!important}
+html:not(.hx-sc) body.template-home header.js-head-main .ixs a,html:not(.hx-sc) body.template-home header.js-head-main .ixs a *{text-shadow:none!important}
+@media(min-width:768px){html:not(.hx-sc) body.template-home header.js-head-main>.head-logo-row{z-index:2}}
