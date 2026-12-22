@@ -16,8 +16,7 @@ function ofertas(){
 }
 ixVigilar(ofertas,{cada:600,seg:12});
 // Para sumar una medida: crear el producto en Tiendanube y agregarlo acá.
-// (El de 2 m, "modulo-moderno-2-00", ya está creado y oculto: falta que el script de la planilla lo mande a la fábrica como 2 m.)
-var MED=[["1,60 m","modulo-moderno-1-60"],["1,80 m","modulo-moderno-chico"],["2,40 m","modulo-moderno-2-40"]],K="ixmoderno";
+var MED=[["1,60 m","modulo-moderno-1-60"],["1,80 m","modulo-moderno-chico"],["2 m","modulo-moderno-2-00"],["2,40 m","modulo-moderno-2-40"]],K="ixmoderno";
 if(!MED.some(function(m){return m[1]===h}))return;
 function q(s,r){return(r||d).querySelector(s)}
 function sel(){return[].slice.call(d.querySelectorAll("#product_form select.js-variation-option"))}

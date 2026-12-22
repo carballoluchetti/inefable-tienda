@@ -2444,6 +2444,7 @@ window.ixVigilar=function(fn,o){o=o||{};
     "rack-moderno": [[85, "2,40 m"]],
     "modulo-moderno-chico": [[65, "1,80 m"]],
     "modulo-moderno-1-60": [[55, "1,60 m"]],
+    "modulo-moderno-2-00": [[75, "2 m"]],
   };
   function jr() {
     var e = location.pathname;
@@ -3955,6 +3956,9 @@ window.ixVigilar=function(fn,o){o=o||{};
       /* Moderno 1,60 m (oferta especial, Astor 22/12/2026): mismos adicionales que el de 1,80 */
       var mch = o["modulo-moderno-chico"];
       if (mch) o["modulo-moderno-1-60"] = Object.assign({}, mch, { e: 253900, li: 338500, b: [160, 40, 30] });
+      /* 2 m: mismo precio y adicionales que el de 2,40 */
+      var m24 = o["modulo-moderno-2-40"];
+      if (m24) o["modulo-moderno-2-00"] = Object.assign({}, m24, { b: [200, 40, 30], o: m24.o.filter(function (x) { return x[0] !== 0; }) });
       return (o["mesa-king-mediana"] && o["mesa-king-grande"] && (o["mesa-king-mediana"].k2 = o["mesa-king-grande"]),
         Object.keys(PNL).forEach(function (k) { o[k] && (o[k].cv = PNL[k]); }), o);
     } catch (n) {
@@ -4205,7 +4209,7 @@ window.ixVigilar=function(fn,o){o=o||{};
     ["vajillero-frank", "vajillero-frank-xl"],
     ["vajillero-noa-mediano", "vajillero-noa-grande"],
     ["vajillero-ares", "vajillero-ares-xl"],
-    ["modulo-moderno-1-60", "modulo-moderno-chico", "modulo-moderno-2-40"],
+    ["modulo-moderno-1-60", "modulo-moderno-chico", "modulo-moderno-2-00", "modulo-moderno-2-40"],
   ];
   function En(e, t) {
     t = t || kn();
@@ -4375,6 +4379,7 @@ window.ixVigilar=function(fn,o){o=o||{};
       "rack-34": ["Rack 34", "img_7565-9eec50984d4788bac517946005314655"],
       "rack-venecia": ["Rack Venecia", "rack-venecia-76dd01819af618172917407525256154"],
       "rack-kenai": ["Rack Kenai", "whatsapp-image-2026-11-13-at-17-29-47-a3224d6d3d28d8468817946020322061"],
+      "modulo-moderno-2-00": ["Módulo para TV Moderno 2.00m", "1000434059-8958bfa1d4dadc9aee17979683475361"],
       "modulo-moderno-2-40": ["Módulo para TV Moderno 2.40m", "img-20250823-wa0048-92d3b8dd610458c94417945992343407"],
       "modulo-inferior-vigilante": [
         "Módulo Inferior para TV Vigilante",
@@ -4870,6 +4875,7 @@ window.ixVigilar=function(fn,o){o=o||{};
       "rack-venecia": "Wengue,Wengue",
       "rack-kenai": "Blanco,Blanco",
       "modulo-moderno-2-40": "Riviera,Riviera",
+      "modulo-moderno-2-00": "Riviera,Riviera",
       "modulo-moderno-chico": "Blanco,Blanco",
       "modulo-moderno-1-60": "Blanco,Blanco",
       "modulo-inferior-vigilante": "Riviera,Riviera",
@@ -4940,6 +4946,7 @@ window.ixVigilar=function(fn,o){o=o||{};
       "rack-venecia": { t: "c(d,d)", b: "n", zp: 3, h: 45, d: 40, x: "wallv" },
       "rack-kenai": { t: "c(pl,r(n,n),pr)", b: "n", zp: 3, ds: 1 },
       "modulo-moderno-2-40": { t: "c(f,f,f,f)", b: "n" },
+      "modulo-moderno-2-00": { t: "c(f,f,f,f)", b: "n" },
       "modulo-moderno-chico": { t: "c(f,f,f)", b: "f", fy: 40, hd: "p" },
       "modulo-moderno-1-60": { t: "c(f,f,f)", b: "f", fy: 40, hd: "p" },
       "modulo-inferior-vigilante": { t: "c(f,2:r(n2,n2),f)", b: "n" },
@@ -6874,6 +6881,7 @@ window.ixVigilar=function(fn,o){o=o||{};
       "panel-mdq",
       "modulo-moderno-chico",
       "modulo-moderno-1-60",
+      "modulo-moderno-2-00",
       "rack-moderno",
       "rack-venecia",
       "rack-kenai",
@@ -10317,7 +10325,7 @@ window.ixVigilar=function(fn,o){o=o||{};
           .then(function (n) {
             if (!u(".prv")) {
               var i = tr(t),
-                her = t === "modulo-moderno-1-60" ? "modulo-moderno-chico" : "",
+                her = t === "modulo-moderno-1-60" ? "modulo-moderno-chico" : t === "modulo-moderno-2-00" ? "modulo-moderno-2-40" : "",
                 d = function (E) {
                   return String(E).replace(/[&<>"]/g, function (g) {
                     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[g];
@@ -11423,7 +11431,7 @@ function etiqueta(p,clave){
 var VAJ="vajilleros",PROD={
   "comoda-4-cajones":["comoda-4-cajones"],"barra-mn":["barra-mn"],"rack-34":["rack-34"],
   "mesa-ratona-elevable":["mesa-ratona-elevable"],"combo-living-rack-34-mesa-ratona-elevable":["rack-34","mesa-ratona-elevable"],
-  "modulo-moderno-2-40":["modulo-moderno"],"modulo-inferior-vigilante":["vigilante"],"biblioteca-venecia":["biblioteca-venecia"],
+  "modulo-moderno-2-40":["modulo-moderno"],"modulo-moderno-2-00":["modulo-moderno"],"modulo-inferior-vigilante":["vigilante"],"biblioteca-venecia":["biblioteca-venecia"],
   "comoda-6-cajones-chico":["historias-comoda-6"],"comoda-6-cajones-mediano":["historias-comoda-6"],"comoda-6-cajones-grande":["historias-comoda-6"],
   "vajillero-noa-mediano":[VAJ],"vajillero-noa-grande":[VAJ],"vajillero-hades":[VAJ],"vajillero-frank":[VAJ],"vajillero-frank-xl":[VAJ],
   "vajillero-ares":[VAJ],"vajillero-ares-xl":[VAJ],"vajillero-astuk":[VAJ],"vajillero-madrid-mediano":[VAJ],"vajillero-biblioteca":[VAJ]
@@ -11758,7 +11766,7 @@ ixVigilar(todo,{cada:400});
 // Ficha: instalación y soporte para TV junto a "Elegí cómo lo querés" (14/12/2026, aprobado por Astor). En la ficha no se muestran los valores con tarjeta.
 // Muebles para TV de más de 65": no se ofrece el soporte (ni en la ficha, ni en el carrito, ni en las preguntas).
 if(window.__ixad)return;window.__ixad=1;
-var d=document,GRANDE=/^(modulo-moderno-2-40|combo-living-modulo-moderno-2-40-mesa-ratona-clasica|modulo-inferior-vigilante|rack-moderno|rack-vigilante)$/,X=[
+var d=document,GRANDE=/^(modulo-moderno-2-40|modulo-moderno-2-00|combo-living-modulo-moderno-2-40-mesa-ratona-clasica|modulo-inferior-vigilante|rack-moderno|rack-vigilante)$/,X=[
  {k:"ins",id:"381282471",v:"1639824252",n:"Instalación a domicilio",t:"Instalación en la pared",s:"El día de la entrega",p:40000},
  {k:"sop",id:"381282528",v:"1639824493",n:"Soporte fijo",t:"Soporte fijo para TV",s:'Para TV de hasta 65"',p:20000}];
 function q(s,r){return(r||d).querySelector(s)}
@@ -12278,8 +12286,7 @@ function ofertas(){
 }
 ixVigilar(ofertas,{cada:600,seg:12});
 // Para sumar una medida: crear el producto en Tiendanube y agregarlo acá.
-// (El de 2 m, "modulo-moderno-2-00", ya está creado y oculto: falta que el script de la planilla lo mande a la fábrica como 2 m.)
-var MED=[["1,60 m","modulo-moderno-1-60"],["1,80 m","modulo-moderno-chico"],["2,40 m","modulo-moderno-2-40"]],K="ixmoderno";
+var MED=[["1,60 m","modulo-moderno-1-60"],["1,80 m","modulo-moderno-chico"],["2 m","modulo-moderno-2-00"],["2,40 m","modulo-moderno-2-40"]],K="ixmoderno";
 if(!MED.some(function(m){return m[1]===h}))return;
 function q(s,r){return(r||d).querySelector(s)}
 function sel(){return[].slice.call(d.querySelectorAll("#product_form select.js-variation-option"))}

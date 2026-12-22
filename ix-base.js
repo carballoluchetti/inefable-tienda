@@ -1156,6 +1156,7 @@
     "rack-moderno": [[85, "2,40 m"]],
     "modulo-moderno-chico": [[65, "1,80 m"]],
     "modulo-moderno-1-60": [[55, "1,60 m"]],
+    "modulo-moderno-2-00": [[75, "2 m"]],
   };
   function jr() {
     var e = location.pathname;
@@ -2667,6 +2668,9 @@
       /* Moderno 1,60 m (oferta especial, Astor 22/12/2026): mismos adicionales que el de 1,80 */
       var mch = o["modulo-moderno-chico"];
       if (mch) o["modulo-moderno-1-60"] = Object.assign({}, mch, { e: 253900, li: 338500, b: [160, 40, 30] });
+      /* 2 m: mismo precio y adicionales que el de 2,40 */
+      var m24 = o["modulo-moderno-2-40"];
+      if (m24) o["modulo-moderno-2-00"] = Object.assign({}, m24, { b: [200, 40, 30], o: m24.o.filter(function (x) { return x[0] !== 0; }) });
       return (o["mesa-king-mediana"] && o["mesa-king-grande"] && (o["mesa-king-mediana"].k2 = o["mesa-king-grande"]),
         Object.keys(PNL).forEach(function (k) { o[k] && (o[k].cv = PNL[k]); }), o);
     } catch (n) {
@@ -2917,7 +2921,7 @@
     ["vajillero-frank", "vajillero-frank-xl"],
     ["vajillero-noa-mediano", "vajillero-noa-grande"],
     ["vajillero-ares", "vajillero-ares-xl"],
-    ["modulo-moderno-1-60", "modulo-moderno-chico", "modulo-moderno-2-40"],
+    ["modulo-moderno-1-60", "modulo-moderno-chico", "modulo-moderno-2-00", "modulo-moderno-2-40"],
   ];
   function En(e, t) {
     t = t || kn();
@@ -3087,6 +3091,7 @@
       "rack-34": ["Rack 34", "img_7565-9eec50984d4788bac517946005314655"],
       "rack-venecia": ["Rack Venecia", "rack-venecia-76dd01819af618172917407525256154"],
       "rack-kenai": ["Rack Kenai", "whatsapp-image-2026-11-13-at-17-29-47-a3224d6d3d28d8468817946020322061"],
+      "modulo-moderno-2-00": ["Módulo para TV Moderno 2.00m", "1000434059-8958bfa1d4dadc9aee17979683475361"],
       "modulo-moderno-2-40": ["Módulo para TV Moderno 2.40m", "img-20250823-wa0048-92d3b8dd610458c94417945992343407"],
       "modulo-inferior-vigilante": [
         "Módulo Inferior para TV Vigilante",
@@ -3582,6 +3587,7 @@
       "rack-venecia": "Wengue,Wengue",
       "rack-kenai": "Blanco,Blanco",
       "modulo-moderno-2-40": "Riviera,Riviera",
+      "modulo-moderno-2-00": "Riviera,Riviera",
       "modulo-moderno-chico": "Blanco,Blanco",
       "modulo-moderno-1-60": "Blanco,Blanco",
       "modulo-inferior-vigilante": "Riviera,Riviera",
@@ -3652,6 +3658,7 @@
       "rack-venecia": { t: "c(d,d)", b: "n", zp: 3, h: 45, d: 40, x: "wallv" },
       "rack-kenai": { t: "c(pl,r(n,n),pr)", b: "n", zp: 3, ds: 1 },
       "modulo-moderno-2-40": { t: "c(f,f,f,f)", b: "n" },
+      "modulo-moderno-2-00": { t: "c(f,f,f,f)", b: "n" },
       "modulo-moderno-chico": { t: "c(f,f,f)", b: "f", fy: 40, hd: "p" },
       "modulo-moderno-1-60": { t: "c(f,f,f)", b: "f", fy: 40, hd: "p" },
       "modulo-inferior-vigilante": { t: "c(f,2:r(n2,n2),f)", b: "n" },
@@ -5586,6 +5593,7 @@
       "panel-mdq",
       "modulo-moderno-chico",
       "modulo-moderno-1-60",
+      "modulo-moderno-2-00",
       "rack-moderno",
       "rack-venecia",
       "rack-kenai",
@@ -9029,7 +9037,7 @@
           .then(function (n) {
             if (!u(".prv")) {
               var i = tr(t),
-                her = t === "modulo-moderno-1-60" ? "modulo-moderno-chico" : "",
+                her = t === "modulo-moderno-1-60" ? "modulo-moderno-chico" : t === "modulo-moderno-2-00" ? "modulo-moderno-2-40" : "",
                 d = function (E) {
                   return String(E).replace(/[&<>"]/g, function (g) {
                     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[g];

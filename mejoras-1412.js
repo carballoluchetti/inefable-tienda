@@ -2,7 +2,7 @@
 // Ficha: instalación y soporte para TV junto a "Elegí cómo lo querés" (14/12/2026, aprobado por Astor). En la ficha no se muestran los valores con tarjeta.
 // Muebles para TV de más de 65": no se ofrece el soporte (ni en la ficha, ni en el carrito, ni en las preguntas).
 if(window.__ixad)return;window.__ixad=1;
-var d=document,GRANDE=/^(modulo-moderno-2-40|combo-living-modulo-moderno-2-40-mesa-ratona-clasica|modulo-inferior-vigilante|rack-moderno|rack-vigilante)$/,X=[
+var d=document,GRANDE=/^(modulo-moderno-2-40|modulo-moderno-2-00|combo-living-modulo-moderno-2-40-mesa-ratona-clasica|modulo-inferior-vigilante|rack-moderno|rack-vigilante)$/,X=[
  {k:"ins",id:"381282471",v:"1639824252",n:"Instalación a domicilio",t:"Instalación en la pared",s:"El día de la entrega",p:40000},
  {k:"sop",id:"381282528",v:"1639824493",n:"Soporte fijo",t:"Soporte fijo para TV",s:'Para TV de hasta 65"',p:20000}];
 function q(s,r){return(r||d).querySelector(s)}
