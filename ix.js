@@ -2443,6 +2443,7 @@ window.ixVigilar=function(fn,o){o=o||{};
     "rack-34": [[65, "1,80 m"]],
     "rack-moderno": [[85, "2,40 m"]],
     "modulo-moderno-chico": [[65, "1,80 m"]],
+    "modulo-moderno-1-60": [[55, "1,60 m"]],
   };
   function jr() {
     var e = location.pathname;
@@ -3951,6 +3952,9 @@ window.ixVigilar=function(fn,o){o=o||{};
     try {
       for (var e = atob(zr), t = new Uint8Array(e.length), a = 0; a < e.length; a++) t[a] = e.charCodeAt(a) ^ An.charCodeAt(a % An.length);
       var o = JSON.parse(new TextDecoder().decode(t));
+      /* Moderno 1,60 m (oferta especial, Astor 22/12/2026): mismos adicionales que el de 1,80 */
+      var mch = o["modulo-moderno-chico"];
+      if (mch) o["modulo-moderno-1-60"] = Object.assign({}, mch, { e: 253900, li: 338500, b: [160, 40, 30] });
       return (o["mesa-king-mediana"] && o["mesa-king-grande"] && (o["mesa-king-mediana"].k2 = o["mesa-king-grande"]),
         Object.keys(PNL).forEach(function (k) { o[k] && (o[k].cv = PNL[k]); }), o);
     } catch (n) {
@@ -4201,7 +4205,7 @@ window.ixVigilar=function(fn,o){o=o||{};
     ["vajillero-frank", "vajillero-frank-xl"],
     ["vajillero-noa-mediano", "vajillero-noa-grande"],
     ["vajillero-ares", "vajillero-ares-xl"],
-    ["modulo-moderno-chico", "modulo-moderno-2-40"],
+    ["modulo-moderno-1-60", "modulo-moderno-chico", "modulo-moderno-2-40"],
   ];
   function En(e, t) {
     t = t || kn();
@@ -4376,6 +4380,7 @@ window.ixVigilar=function(fn,o){o=o||{};
         "Módulo Inferior para TV Vigilante",
         "screenshot_20261022_120126_instagram-cdce5db60e8ec5679f17946032283441",
       ],
+      "modulo-moderno-1-60": ["Módulo para TV Moderno 1.60m", "modulo-moderno-chico-r0-e731136659850f7de717979682789519"],
       "modulo-moderno-chico": ["Módulo para TV Moderno 1.80m", "62d66a0a-9621-4eb6-8273-bf7e733dd70b-90d4562dffcedbd66017300253885963"],
       "panel-101": ["Panel para TV 101", "panel-101-f391c7ba011ed4c62917407489002541"],
       "panel-102": ["Panel para TV 102", "panel-102-foto-1-ed59c040763b1497e217947620646035"],
@@ -4866,6 +4871,7 @@ window.ixVigilar=function(fn,o){o=o||{};
       "rack-kenai": "Blanco,Blanco",
       "modulo-moderno-2-40": "Riviera,Riviera",
       "modulo-moderno-chico": "Blanco,Blanco",
+      "modulo-moderno-1-60": "Blanco,Blanco",
       "modulo-inferior-vigilante": "Riviera,Riviera",
       "modulo-inferior-venecia": "Wengue,Wengue",
       "panel-101": "Wengue,Blanco",
@@ -4935,6 +4941,7 @@ window.ixVigilar=function(fn,o){o=o||{};
       "rack-kenai": { t: "c(pl,r(n,n),pr)", b: "n", zp: 3, ds: 1 },
       "modulo-moderno-2-40": { t: "c(f,f,f,f)", b: "n" },
       "modulo-moderno-chico": { t: "c(f,f,f)", b: "f", fy: 40, hd: "p" },
+      "modulo-moderno-1-60": { t: "c(f,f,f)", b: "f", fy: 40, hd: "p" },
       "modulo-inferior-vigilante": { t: "c(f,2:r(n2,n2),f)", b: "n" },
       "modulo-inferior-venecia": { t: "c(d,d)", b: "f", fy: 30 },
       "comoda-6-cajones-chico": { t: "c(r(d,d,d),r(d,d,d))" },
@@ -6866,6 +6873,7 @@ window.ixVigilar=function(fn,o){o=o||{};
       "rack-2",
       "panel-mdq",
       "modulo-moderno-chico",
+      "modulo-moderno-1-60",
       "rack-moderno",
       "rack-venecia",
       "rack-kenai",
@@ -10309,6 +10317,7 @@ window.ixVigilar=function(fn,o){o=o||{};
           .then(function (n) {
             if (!u(".prv")) {
               var i = tr(t),
+                her = t === "modulo-moderno-1-60" ? "modulo-moderno-chico" : "",
                 d = function (E) {
                   return String(E).replace(/[&<>"]/g, function (g) {
                     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[g];
@@ -10317,11 +10326,11 @@ window.ixVigilar=function(fn,o){o=o||{};
                 l = n.v
                   .map(function (E) {
                     var g = E.p.length > 0,
-                      V = g ? E.ps === t : E.m.indexOf(t) >= 0,
+                      V = g ? E.ps === t || E.ps === her : E.m.indexOf(t) >= 0 || E.m.indexOf(her) >= 0,
                       A = g && E.ps ? tr(E.ps) === i : E.f.indexOf(i) >= 0,
                       x =
                         (g ? 1e4 : 0) +
-                        (V && (!g || !E.ps || E.ps === t) ? 1e3 : 0) +
+                        (V && (!g || !E.ps || E.ps === t || E.ps === her) ? 1e3 : 0) +
                         (E.ps === t ? 500 : 0) +
                         (A ? 200 : 0) +
                         Math.min(40, E.t.length / 10);
@@ -12255,10 +12264,22 @@ if(!armar()){var n=0,iv=setInterval(function(){if(armar()||++n>40)clearInterval(
 // 1) Botones de medida arriba de los colores: cada medida es un producto propio y al cambiar se conservan los colores y la forma de colocarlo.
 //    (No puede ser una variante: Tiendanube deja 3 opciones por producto y ya están las 3 usadas.)
 // 2) "Así quedan en casas reales" y "Opiniones de clientes" más arriba: en celular antes de las preguntas, en compu antes de "Productos similares".
+// 3) Oferta especial del 1,60 m: $253.900 en efectivo (lo habitual por WhatsApp era $270.200). Para terminarla: subir el precio en Tiendanube,
+//    cambiarlo en ix-base.js (Ka) y borrar OF.
 (function(){
 var d=document,h=(location.pathname.match(/\/productos\/([^\/]+)/)||[])[1];
+var OF={h:"modulo-moderno-1-60",a:16300};
+function ofertas(){
+  [].forEach.call(d.querySelectorAll('.js-item-product a[href*="/productos/'+OF.h+'"]'),function(a){
+    var im=a.closest(".js-item-product").querySelector(".product-item-image-container,.item-image");
+    if(im&&!im.querySelector(".of-c"))im.insertAdjacentHTML("beforeend",'<span class="of-c">Oferta especial</span>')});
+  var p=h===OF.h&&d.querySelector("#single-product .price-container");
+  if(p&&!d.querySelector(".of-f"))p.insertAdjacentHTML("beforebegin",'<div class="of-f"><b>Oferta especial</b><span>$'+OF.a.toLocaleString("es-AR")+" menos que su precio habitual</span></div>");
+}
+ixVigilar(ofertas,{cada:600,seg:12});
 // Para sumar una medida: crear el producto en Tiendanube y agregarlo acá.
-var MED=[["1,60 m","modulo-moderno-1-60"],["1,80 m","modulo-moderno-chico"],["2 m","modulo-moderno-2-00"],["2,40 m","modulo-moderno-2-40"]],K="ixmoderno";
+// (El de 2 m, "modulo-moderno-2-00", ya está creado y oculto: falta que el script de la planilla lo mande a la fábrica como 2 m.)
+var MED=[["1,60 m","modulo-moderno-1-60"],["1,80 m","modulo-moderno-chico"],["2,40 m","modulo-moderno-2-40"]],K="ixmoderno";
 if(!MED.some(function(m){return m[1]===h}))return;
 function q(s,r){return(r||d).querySelector(s)}
 function sel(){return[].slice.call(d.querySelectorAll("#product_form select.js-variation-option"))}
@@ -12266,14 +12287,14 @@ function botones(){
   var v=q("#product_form .js-product-variants");if(!v||q(".mdm"))return;
   var c=d.createElement("div");c.className="mdm";
   c.innerHTML='<div class="mdm-l">Medida: <b>'+MED.filter(function(m){return m[1]===h})[0][0]+'</b></div><div class="mdm-b">'+MED.map(function(m){
-    return m[1]===h?'<span class="on" aria-current="true">'+m[0]+"</span>":'<a href="/productos/'+m[1]+'/">'+m[0]+"</a>"}).join("")+'<button type="button">Otra</button></div>';
+    return m[1]===h?'<span class="on" aria-current="true">'+m[0]+"</span>":'<a href="/productos/'+m[1]+'/">'+m[0]+(m[1]===OF.h?"<i>Oferta</i>":"")+"</a>"}).join("")+'<button type="button">Otra</button></div>';
   v.parentNode.insertBefore(c,v);
   c.addEventListener("click",function(e){
     var a=e.target.closest("a");
     if(a){try{sessionStorage[K]=JSON.stringify(sel().map(function(s){return s.value}))}catch(x){}}
     else if(e.target.closest("button")){var o=q(".om");o&&o.click();return}
     else return;
-    try{window.ixTrack&&ixTrack("ficha_medida",{medida:a.textContent})}catch(x){}
+    try{window.ixTrack&&ixTrack("ficha_medida",{medida:a.firstChild.textContent})}catch(x){}
   });
 }
 // Al llegar desde otra medida: mismos colores y misma forma de colocarlo

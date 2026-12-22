@@ -7027,6 +7027,13 @@ html:not(.hx-sc) body.template-home header.js-head-main .ixs a,html:not(.hx-sc) 
 .mdm-b{display:flex;flex-wrap:wrap;gap:8px}
 .mdm-b a,.mdm-b span,.mdm-b button{flex:1 1 0;min-width:58px;min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 6px;border:1.5px solid #e0d8cd;border-radius:10px;background:#fff;color:#1d1915;font:700 14px/1 Manrope,sans-serif;white-space:nowrap;text-decoration:none;cursor:pointer}
 .mdm-b .on{border-color:#1d1915;background:#1d1915;color:#fff;cursor:default}
+.mdm-b a{position:relative}
+.mdm-b i{position:absolute;top:-9px;left:50%;transform:translateX(-50%);padding:2px 7px;border-radius:20px;background:#1f7a4d;color:#fff;font:700 10px/1.3 Manrope,sans-serif}
 .mdm-b a:hover,.mdm-b button:hover{border-color:#1d1915}
 .mdm~.om{display:none}
 section.sub-cel{margin-left:-15px;margin-right:-15px;margin-bottom:28px}
+
+/* Oferta especial del 1,60 m */
+.of-f{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px;font:500 14px/1.3 Manrope,sans-serif;color:#1f7a4d}
+.of-f b{padding:5px 11px;border-radius:20px;background:#1f7a4d;color:#fff;font-weight:700;font-size:13px}
+.of-c{position:absolute;top:8px;left:8px;z-index:5;padding:5px 10px;border-radius:20px;background:#1f7a4d;color:#fff;font:700 11px/1.2 Manrope,sans-serif;pointer-events:none}
