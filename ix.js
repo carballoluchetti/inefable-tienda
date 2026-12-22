@@ -11665,9 +11665,7 @@ function pintar(r){
     }
     a.innerHTML=h;
     var pag=!r.classList.contains("js-ajax-cart-panel");
-    var tl=num((q(".js-cart-total",r)||{}).textContent);
-    // 22/12/2026: el pago arranca mostrando el precio de lista; se avisa antes para que no parezca que aumentó
-    n.innerHTML="En la próxima pantalla vas a ver "+(tl>t.ef?"<b>"+pl(tl)+"</b>, que es el precio de lista":"el precio de lista")+". Al elegir <b>“"+esc(t.nom)+"”</b> se aplica el descuento.";
+    n.innerHTML="Al pagar, elegí <b>“"+esc(t.nom)+"”</b>.";
     z.innerHTML=""+
       (t.f1?'<div class="nc-e">🚚 Te lo entregamos <b>armado</b> entre el <b>'+t.f1+"</b> y el <b>"+t.f2+"</b><small>Fecha estimada · la coordinamos por WhatsApp</small></div>":"")+
       (pago==="ef"?'<div class="nc-q"><h3>Qué pasa después</h3><ol><li><i>1</i><div>Elegís y pagás<small>Al pagar, elegí <b>“'+esc(t.nom)+'”</b>.</small></div></li><li><i>2</i><div>Transferís la seña de '+pl(t.sena)+"<small>Te mostramos los datos al terminar y nos mandás el comprobante por WhatsApp.</small></div></li><li><i>3</i><div>Lo fabricamos<small>En "+t.dias+", en los colores que elegiste.</small></div></li><li><i>4</i><div>Te llega armado<small>Coordinamos día y horario por WhatsApp. El resto se paga en efectivo al recibir.</small></div></li></ol></div>":"")+
