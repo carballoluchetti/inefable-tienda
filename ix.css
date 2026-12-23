@@ -7057,7 +7057,7 @@ body .wa-fl{transition:bottom .35s ease,transform .2s,opacity .2s,scale .16s var
 body a,body button{-webkit-tap-highlight-color:transparent}
 
 /* apretar: botones */
-body button:active,body .btn:active,body .b1:active,body .b2:active,body .dzh-bt:active,body .cbh-all:active,body .ab-cta:active,body .ig2-bt:active,body .ig2-cta:active,body .prv-b:active,body .cf-wa:active,body .mvb:active,body .ix-stars:active,body .mdm-b a:active,body .ftn-s:active,body .btn-add-to-cart:active,body label.ad-o:active{scale:.97}
+body button:active,body .btn:active,body .wa-btn:active,body .b1:active,body .b2:active,body .dzh-bt:active,body .cbh-all:active,body .ab-cta:active,body .ig2-bt:active,body .ig2-cta:active,body .prv-b:active,body .cf-wa:active,body .mvb:active,body .ix-stars:active,body .mdm-b a:active,body .ftn-s:active,body .btn-add-to-cart:active,body label.ad-o:active{scale:.97}
 body .wa-fl:active{scale:.93}
 /* apretar: tarjetas y botones de todo el ancho, más sutil */
 body .cbh-c:active,body .stk-c:active,body .ixofa:active,body .textbanner-link:active,body .dzh-ph:active,body .ig2-g:active,body .prv-g:active,body .prv-im:active,body .ixt-b:active,body .v3b:active,body .ix-share:active,body .ix-cmp-b:active,body .nf-o:active,body .js-item-product:has(a:active){scale:.985}
