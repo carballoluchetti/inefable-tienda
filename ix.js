@@ -590,7 +590,7 @@ window.ixVigilar=function(fn,o){o=o||{};
         { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
       ),
       Pe =
-        '.js-home-sections-container>*:not(:first-child),.js-item-product,.tm-ph,.tm-tx,.ivr>p,.cb,.pm,.product-description,[data-store="product-description"]',
+        '.js-home-sections-container>*:not(:first-child),.tm-ph,.tm-tx,.ivr>p,.cb,.pm,.product-description,[data-store="product-description"]',
       ae = function () {
         var t = innerHeight;
         f(Pe).forEach(function (e, n) {

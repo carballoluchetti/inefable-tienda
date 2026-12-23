@@ -27,3 +27,6 @@ details[open]>*:not(summary){animation:ixBaja .22s var(--ix-sal)}
 @media(prefers-reduced-motion:reduce){
 body a:active,body button:active,body .btn:active,body .nf-o:active,body label.ad-o:active,body .js-item-product:has(a:active){scale:none!important}
 .v3m>*,.cx-ov>*,.qzm>*,.a3m>*,details[open]>*:not(summary){animation-name:ixAbre}}
+
+/* Los muebles de las listas se ven de una, sin aparecer de a poco (había dos efectos encimados: el del tema y uno nuestro, sacado en sello-viejo.js) */
+body .js-item-product[data-transition]{opacity:1;transform:none;transition:scale .16s var(--ix-sal)}
