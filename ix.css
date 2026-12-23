@@ -333,10 +333,10 @@ body .js-item-name.item-name {
     background 0.2s,
     color 0.2s;
 }
-.ca-add:hover {
+@media (hover:hover) and (pointer:fine){.ca-add:hover{
   background: #2b2118;
   color: #fff;
-}
+}}
 .ca-add.ok {
   background: #c9a063;
   border-color: #c9a063;
@@ -1255,9 +1255,9 @@ body .js-item-name.item-name {
   inset: 0;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(30, 22, 15, 0.62) 100%);
 }
-.amb-c:hover img {
+@media (hover:hover) and (pointer:fine){.amb-c:hover img{
   transform: scale(1.05);
-}
+}}
 .amb-t {
   position: absolute;
   left: 18px;
@@ -1306,11 +1306,11 @@ body .js-item-name.item-name {
     color 0.25s,
     transform 0.25s;
 }
-.amb-c:hover .amb-ar {
+@media (hover:hover) and (pointer:fine){.amb-c:hover .amb-ar{
   background: #c9a063;
   color: #fff;
   transform: translateX(3px);
-}
+}}
 @media (max-width: 767px) {
   .amb {
     padding: 40px 0;
@@ -1408,9 +1408,9 @@ body .js-item-name.item-name {
   cursor: pointer;
   transition: background 0.2s;
 }
-.ix-share:hover {
+@media (hover:hover) and (pointer:fine){.ix-share:hover{
   background: #effcf3;
-}
+}}
 .ix-steps {
   margin: 16px 0 0;
   border: 1.5px solid #ece2d4;
@@ -1603,9 +1603,9 @@ body .js-item-name.item-name {
     sans-serif;
   color: #1f1f1f;
 }
-.cx-res button:hover {
+@media (hover:hover) and (pointer:fine){.cx-res button:hover{
   background: #f6efe6;
-}
+}}
 .cx-res img {
   width: 40px;
   height: 40px;
@@ -1663,9 +1663,9 @@ body .js-item-name.item-name {
   color: #2b2118;
   cursor: pointer;
 }
-.cx-sug button:hover {
+@media (hover:hover) and (pointer:fine){.cx-sug button:hover{
   border-color: #c9a063;
-}
+}}
 .cx-tb {
   overflow: auto;
   padding: 0 20px 20px;
@@ -2153,9 +2153,9 @@ body .js-item-name.item-name {
   text-decoration: none;
   border-bottom: 1px solid #f3ece2;
 }
-.ixs a:hover {
+@media (hover:hover) and (pointer:fine){.ixs a:hover{
   background: #fbf7f1;
-}
+}}
 .ixs img {
   width: 46px;
   height: 46px;
@@ -2287,9 +2287,9 @@ body .js-item-name.item-name {
   cursor: pointer;
   transition: all 0.15s;
 }
-.tvg-ch button:hover {
+@media (hover:hover) and (pointer:fine){.tvg-ch button:hover{
   border-color: #c79f6b;
-}
+}}
 .tvg-ch button.on {
   background: #1f1f1f;
   border-color: #1f1f1f;
@@ -2328,10 +2328,10 @@ body .js-item-name.item-name {
     transform 0.15s,
     box-shadow 0.15s;
 }
-.tvg-it:hover {
+@media (hover:hover) and (pointer:fine){.tvg-it:hover{
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(60, 40, 20, 0.12);
-}
+}}
 .tvg-it img {
   width: 100%;
   height: 120px;
@@ -2447,9 +2447,9 @@ body .js-item-name.item-name {
     sans-serif;
   color: #4a3d31;
 }
-.ixcol-it:hover {
+@media (hover:hover) and (pointer:fine){.ixcol-it:hover{
   border-color: #e2d3bd;
-}
+}}
 .ixcol-it.on {
   border-color: #1f1f1f;
 }
@@ -2678,9 +2678,9 @@ body .js-item-name.item-name {
     color: #3a2f25;
     cursor: pointer;
   }
-  .lk-nav button:hover {
+@media (hover:hover) and (pointer:fine){.lk-nav button:hover{
     border-color: #1f1f1f;
-  }
+  }}
 }
 @media (min-width: 768px) {
   .lk-one .lk-l {
@@ -2847,10 +2847,10 @@ body .js-item-name.item-name {
     transform: none;
   }
 }
-.hb-s:hover .hb-bt {
+@media (hover:hover) and (pointer:fine){.hb-s:hover .hb-bt{
   background: #1b1b1b;
   color: #fff;
-}
+}}
 .hb-ar {
   position: absolute;
   top: 50%;
@@ -2876,9 +2876,9 @@ body .js-item-name.item-name {
 .hb-n {
   right: 26px;
 }
-.hb-in:hover .hb-ar {
+@media (hover:hover) and (pointer:fine){.hb-in:hover .hb-ar{
   opacity: 1;
-}
+}}
 .hb-dt {
   display: flex;
   justify-content: center;
@@ -2994,11 +2994,11 @@ body .js-item-name.item-name {
   cursor: pointer;
   transition: all 0.2s;
 }
-.ab-nav button:hover {
+@media (hover:hover) and (pointer:fine){.ab-nav button:hover{
   background: #1f1f1f;
   border-color: #1f1f1f;
   color: #fff;
-}
+}}
 .ab-row {
   display: flex;
   gap: 16px;
@@ -3042,9 +3042,9 @@ body .js-item-name.item-name {
   display: block;
   transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.ab-c:hover .ab-ph > img {
+@media (hover:hover) and (pointer:fine){.ab-c:hover .ab-ph > img{
   transform: scale(1.045);
-}
+}}
 .ab-cap {
   margin: 0;
   padding: 14px 4px 0;
@@ -3094,13 +3094,13 @@ body .js-item-name.item-name {
   font-style: normal;
   transition: transform 0.2s;
 }
-.ab-cta:hover {
+@media (hover:hover) and (pointer:fine){.ab-cta:hover{
   background: #c79f6b;
   color: #fff !important;
-}
-.ab-cta:hover i {
+}}
+@media (hover:hover) and (pointer:fine){.ab-cta:hover i{
   transform: translateX(3px);
-}
+}}
 .ab-dot {
   position: absolute;
   width: 34px;
@@ -3130,10 +3130,12 @@ body .js-item-name.item-name {
   border: 2px solid #fff;
   animation: lkp 2s ease-out infinite;
 }
-.ab-dot:hover,
-.ab-dot.on {
+.ab-dot.on{
   transform: scale(1.15);
 }
+@media (hover:hover) and (pointer:fine){.ab-dot:hover{
+  transform: scale(1.15);
+}}
 .ab-dot.on i {
   background: #1f1f1f;
   box-shadow: 0 0 0 3px #fff;
@@ -3316,19 +3318,18 @@ body .js-item-name.item-name {
     background 0.2s,
     transform 0.2s;
 }
-.dz-bt:hover {
+@media (hover:hover) and (pointer:fine){.dz-bt:hover{
   background: #fff;
   color: #1f1f1f !important;
-}
+}}
 .dz-bt i,
 .dz-pill i {
   font-style: normal;
   transition: transform 0.2s;
 }
-.dz-bt:hover i,
-.dz-pill:hover i {
+@media (hover:hover) and (pointer:fine){.dz-bt:hover i,.dz-pill:hover i{
   transform: translateX(3px);
-}
+}}
 .dz-pill {
   display: inline-flex;
   align-items: center;
@@ -3345,9 +3346,9 @@ body .js-item-name.item-name {
     sans-serif;
   transition: border-color 0.2s;
 }
-.dz-pill:hover {
+@media (hover:hover) and (pointer:fine){.dz-pill:hover{
   border-color: #c79f6b;
-}
+}}
 @media (max-width: 767px) {
   .dz-in {
     flex-direction: column;
@@ -3485,9 +3486,9 @@ body .js-item-name.item-name {
   cursor: pointer;
   transition: background 0.2s;
 }
-.dsb-bt:hover {
+@media (hover:hover) and (pointer:fine){.dsb-bt:hover{
   background: #1f1f1f;
-}
+}}
 @media (max-width: 767px) {
   .dsb {
     display: none;
@@ -3685,17 +3686,17 @@ body.dsb-on .wa-fl {
     transform 0.2s,
     background 0.2s;
 }
-.dzh-bt:hover {
+@media (hover:hover) and (pointer:fine){.dzh-bt:hover{
   background: #bf935e;
   transform: translateY(-2px);
-}
+}}
 .dzh-bt i {
   font-style: normal;
   transition: transform 0.2s;
 }
-.dzh-bt:hover i {
+@media (hover:hover) and (pointer:fine){.dzh-bt:hover i{
   transform: translateX(4px);
-}
+}}
 .dzh-ph {
   position: relative;
   display: block;
@@ -3989,9 +3990,9 @@ ul.nav-list li:has(a[href*="cambios-y-devoluciones"]) {
     sans-serif;
   color: #7a6a5a;
 }
-.cmb-o:hover {
+@media (hover:hover) and (pointer:fine){.cmb-o:hover{
   border-color: #c79f6b;
-}
+}}
 .cmb-o.on {
   border-color: #1e1e1e;
   box-shadow: 0 0 0 1px #1e1e1e;
@@ -4191,10 +4192,10 @@ body.cmb-mod #compare_price_display {
   padding: 6px 12px;
   cursor: pointer;
 }
-.cmb-ch:hover {
+@media (hover:hover) and (pointer:fine){.cmb-ch:hover{
   background: #1e1e1e;
   color: #fff;
-}
+}}
 .cmb-c .cmb-os {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
@@ -4321,9 +4322,9 @@ body.cmb-mod #compare_price_display {
   text-decoration: none !important;
   transition: background 0.2s;
 }
-.cbh-all:hover {
+@media (hover:hover) and (pointer:fine){.cbh-all:hover{
   background: #bf935e;
-}
+}}
 .cbh-all i {
   font-style: normal;
 }
@@ -4361,9 +4362,9 @@ body.cmb-mod #compare_price_display {
   display: block;
   transition: transform 0.4s;
 }
-.cbh-c:hover .cbh-im img {
+@media (hover:hover) and (pointer:fine){.cbh-c:hover .cbh-im img{
   transform: scale(1.04);
-}
+}}
 .cbh-im em {
   position: absolute;
   left: 8px;
@@ -4470,9 +4471,9 @@ body.cmb-mod #compare_price_display {
   cursor: pointer;
   transition: background 0.2s;
 }
-.v3b:hover {
+@media (hover:hover) and (pointer:fine){.v3b:hover{
   background: #f6efe6;
-}
+}}
 .v3b svg {
   color: #a67c4e;
   flex: none;
@@ -4711,9 +4712,9 @@ footer.ftx > .ftn + .container {
   gap: 9px;
   transition: color 0.15s;
 }
-.ftn li a:hover {
+@media (hover:hover) and (pointer:fine){.ftn li a:hover{
   color: #c9a063 !important;
-}
+}}
 .ftn li svg {
   width: 15px;
   height: 15px;
@@ -4757,10 +4758,10 @@ footer.ftx > .ftn + .container {
   height: 18px;
   fill: #fff;
 }
-.ftn-s:hover {
+@media (hover:hover) and (pointer:fine){.ftn-s:hover{
   background: #bf935e;
   transform: translateY(-2px);
-}
+}}
 .ftn-nw {
   margin-top: 24px;
 }
@@ -4787,9 +4788,9 @@ footer.ftx > .ftn + .container {
   font-size: 12px;
   padding: 0 16px;
 }
-.ftn-nw .btn:hover {
+@media (hover:hover) and (pointer:fine){.ftn-nw .btn:hover{
   background: #a67c4e !important;
-}
+}}
 @media (max-width: 991px) {
   .ftn-g {
     grid-template-columns: 1fr 1fr;
@@ -5220,10 +5221,10 @@ footer.ftx > .ftn + .container {
     background 0.2s,
     color 0.2s;
 }
-.csr-ar2:hover {
+@media (hover:hover) and (pointer:fine){.csr-ar2:hover{
   background: #2b2a29;
   color: #fff;
-}
+}}
 .csr-ct {
   font-size: 15px;
   font-weight: 600;
@@ -5302,10 +5303,10 @@ footer.ftx > .ftn + .container {
   color: #2b2a29;
   text-decoration: none;
 }
-.ix-stars:hover {
+@media (hover:hover) and (pointer:fine){.ix-stars:hover{
   text-decoration: underline;
   color: #2b2a29;
-}
+}}
 .ix-stars-s {
   color: #f2a900;
   font-size: 15px;
@@ -5763,10 +5764,10 @@ footer.ftx > .ftn + .container {
     border-color 0.15s,
     transform 0.15s;
 }
-.qz-o button:hover {
+@media (hover:hover) and (pointer:fine){.qz-o button:hover{
   border-color: #bf935e;
   transform: translateY(-1px);
-}
+}}
 .qz-o b {
   font:
     700 15px Montserrat,
@@ -6354,10 +6355,12 @@ footer.ftx > .ftn + .container {
   padding: 6px;
   cursor: pointer;
 }
-.a3-pkg button.on,
-.a3-pkg button:hover {
+.a3-pkg button.on{
   border-color: #bf935e;
 }
+@media (hover:hover) and (pointer:fine){.a3-pkg button:hover{
+  border-color: #bf935e;
+}}
 .a3-pkg img,
 .a3-pkg .a3-ph {
   width: 100%;
@@ -6491,9 +6494,9 @@ footer.ftx > .ftn + .container {
   color: #a8834f;
   margin-top: 1px;
 }
-.a3-it .a3-nm:hover {
+@media (hover:hover) and (pointer:fine){.a3-it .a3-nm:hover{
   color: #a8834f !important;
-}
+}}
 
 .ixt {
   display: grid;
@@ -6515,10 +6518,10 @@ footer.ftx > .ftn + .container {
     border-color 0.15s,
     transform 0.15s;
 }
-.ixt-b:hover {
+@media (hover:hover) and (pointer:fine){.ixt-b:hover{
   border-color: #bf935e;
   transform: translateY(-1px);
-}
+}}
 .ixt-b b {
   font:
     700 14px Montserrat,
@@ -6627,8 +6630,8 @@ html body section.section-banners-home[data-store="home-banner-promotional"]::be
 .ixg.ixg-pc .ixg-t{overflow:visible;scroll-snap-type:none;transition:transform .35s ease;will-change:transform}
 .ixg.ixg-pc .ixg-s{scroll-snap-align:none}
 @media(prefers-reduced-motion:reduce){.ixg.ixg-pc .ixg-t{transition:none}}
-/* La tienda agranda y corre a la mitad TODAS las fotos de la tarjeta al pasar el mouse: a las de nuestra galería no */
-.item-image .ixg .ixg-s img,.item-image:hover .ixg .ixg-s img{transform:none!important;position:static!important;left:auto!important;top:auto!important;width:100%!important;height:100%!important;max-width:none!important;transition:none!important}
+.item-image .ixg .ixg-s img{transform:none!important;position:static!important;left:auto!important;top:auto!important;width:100%!important;height:100%!important;max-width:none!important;transition:none!important}
+@media (hover:hover) and (pointer:fine){.item-image:hover .ixg .ixg-s img{transform:none!important;position:static!important;left:auto!important;top:auto!important;width:100%!important;height:100%!important;max-width:none!important;transition:none!important}}
 
 /* ===== mejoras-1112.css ===== */
 /* ===== Videos 11/12/2026 (ver mejoras-1112.js) ===== */
@@ -6672,11 +6675,13 @@ html body section.section-banners-home[data-store="home-banner-promotional"]::be
 .ixv-el{font-size:12px;color:#999;margin-top:1px}
 .ixv-ed{font-size:12px;color:#666;margin-top:4px}
 .ixv-eb{margin-top:8px;display:block;text-align:center;background:#1b1b1b;color:#fff;border-radius:8px;font-size:12px;font-weight:700;padding:7px 0}
-.ixv-et:hover .ixv-eb{background:#a67c52}
+@media (hover:hover) and (pointer:fine){.ixv-et:hover .ixv-eb{background:#a67c52}}
 @media(max-width:767px){.ixv-ep{font-size:14px}}
 .ixv-fn .ixv-eb{margin-top:6px;white-space:normal;padding:7px 4px;line-height:1.15}
 .ixv-fn .ixv-eb:first-of-type{margin-top:8px}
-.ixv-fn{cursor:default}.ixv-fn:hover .ixv-eb{background:#1b1b1b}.ixv-fn .ixv-eb:hover{background:#a67c52!important}
+.ixv-fn{cursor:default}
+@media (hover:hover) and (pointer:fine){.ixv-fn:hover .ixv-eb{background:#1b1b1b}}
+@media (hover:hover) and (pointer:fine){.ixv-fn .ixv-eb:hover{background:#a67c52!important}}
 .ixv-eb{cursor:pointer}
 @media(max-width:767px){.ixv-et{padding:8px 8px 9px}.ixv-en{font-size:12px}.ixv-ep{font-size:14px;line-height:1.2}.ixv-ee{display:block;font-size:11px}.ixv-el{font-size:11px}.ixv-eb{font-size:11.5px}}
 
@@ -7011,7 +7016,8 @@ header svg.cart-icon{overflow:visible}
 .cbh-w{position:relative}
 .cbh-fl{display:none}
 @media(min-width:768px){.cbh-fl{display:grid;place-items:center;position:absolute;top:calc(50% - 60px);width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#1e1e1e;font:400 30px/1 Manrope,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.18);cursor:pointer;z-index:2;padding-bottom:4px}
-.cbh-fl[hidden]{display:none}.cbh-fl-i{left:-16px}.cbh-fl-d{right:-16px}.cbh-fl:hover{background:#1e1e1e;color:#fff}}
+.cbh-fl[hidden]{display:none}.cbh-fl-i{left:-16px}.cbh-fl-d{right:-16px}
+@media (hover:hover) and (pointer:fine){.cbh-fl:hover{background:#1e1e1e;color:#fff}}}
 
 /* 22/12/2026: buscador con el menú transparente (inicio, arriba de todo): los resultados van sobre fondo blanco, así que llevan sus colores de siempre y no el blanco del menú; y en compu la lista queda por encima de las categorías */
 html:not(.hx-sc) body.template-home header.js-head-main .ixs a{color:#1f1f1f!important}
@@ -7029,7 +7035,7 @@ html:not(.hx-sc) body.template-home header.js-head-main .ixs a,html:not(.hx-sc) 
 .mdm-b .on{border-color:#1d1915;background:#1d1915;color:#fff;cursor:default}
 .mdm-b a{position:relative}
 .mdm-b i{position:absolute;top:-9px;left:50%;transform:translateX(-50%);padding:2px 7px;border-radius:20px;background:#1f7a4d;color:#fff;font:700 10px/1.3 Manrope,sans-serif}
-.mdm-b a:hover,.mdm-b button:hover{border-color:#1d1915}
+@media (hover:hover) and (pointer:fine){.mdm-b a:hover,.mdm-b button:hover{border-color:#1d1915}}
 .mdm~.om{display:none}
 section.sub-cel{margin-left:-15px;margin-right:-15px;margin-bottom:28px}
 
@@ -7037,3 +7043,34 @@ section.sub-cel{margin-left:-15px;margin-right:-15px;margin-bottom:28px}
 .of-f{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px;font:500 14px/1.3 Manrope,sans-serif;color:#1f7a4d}
 .of-f b{padding:5px 11px;border-radius:20px;background:#1f7a4d;color:#fff;font-weight:700;font-size:13px}
 .of-c{position:absolute;top:8px;left:8px;z-index:5;padding:5px 10px;border-radius:20px;background:#1f7a4d;color:#fff;font:700 11px/1.2 Manrope,sans-serif;pointer-events:none}
+
+/* ===== mejoras-2312.css ===== */
+/* 23/12/2026: cómo responde la tienda al tocarla (reglas de diseño de Emil Kowalski).
+   1) Lo que se aprieta se achica apenas. 2) Los links y botones cambian en 0,16 s (el tema usa 0,4 s).
+   3) Las ventanas y preguntas se abren suave. Los efectos de mouse los limita a computadora armar.js.
+   Se usa "scale" y no "transform" para no pisar los botones que ya están centrados con transform. */
+:root{--ix-sal:cubic-bezier(.23,1,.32,1)}
+body a,body button,body .btn,body label.ad-o,body .nf-o,body .js-item-product,
+body .v3b,body .ix-share,body .cbh-all,body .ftn-s,body .dzh-bt,body .ixt-b,body .ixcol-it,body .cf-m,body .ab-cta,body .ab-nav button,body .tvg-ch button,body .btn-add-to-cart,body .ixofa,body .ix-stars{
+transition-property:color,background-color,border-color,box-shadow,opacity,transform,scale;transition-duration:.16s;transition-timing-function:var(--ix-sal);transition-delay:0s}
+body .wa-fl{transition:bottom .35s ease,transform .2s,opacity .2s,scale .16s var(--ix-sal)}
+body a,body button{-webkit-tap-highlight-color:transparent}
+
+/* apretar: botones */
+body button:active,body .btn:active,body .b1:active,body .b2:active,body .dzh-bt:active,body .cbh-all:active,body .ab-cta:active,body .ig2-bt:active,body .ig2-cta:active,body .prv-b:active,body .cf-wa:active,body .mvb:active,body .ix-stars:active,body .mdm-b a:active,body .ftn-s:active,body .btn-add-to-cart:active,body label.ad-o:active{scale:.97}
+body .wa-fl:active{scale:.93}
+/* apretar: tarjetas y botones de todo el ancho, más sutil */
+body .cbh-c:active,body .stk-c:active,body .ixofa:active,body .textbanner-link:active,body .dzh-ph:active,body .ig2-g:active,body .prv-g:active,body .prv-im:active,body .ixt-b:active,body .v3b:active,body .ix-share:active,body .ix-cmp-b:active,body .nf-o:active,body .js-item-product:has(a:active){scale:.985}
+/* estos no se achican: puntitos, fotos que pasan y botones ya elegidos */
+body .hx-dots button:active,body .ab-dot:active,body .csr-sl:active,body .mdm-b .on:active,body button:disabled:active{scale:none}
+
+/* abrir */
+@keyframes ixAbre{from{opacity:0}}
+@keyframes ixSube{from{opacity:0;scale:.97}}
+@keyframes ixBaja{from{opacity:0;translate:0 -6px}}
+.v3m,.prv-lb,.cx-ov,.qzm,.a3m{animation:ixAbre .2s ease-out}
+.v3m>*,.cx-ov>*,.qzm>*,.a3m>*{animation:ixSube .24s var(--ix-sal)}
+details[open]>*:not(summary){animation:ixBaja .22s var(--ix-sal)}
+@media(prefers-reduced-motion:reduce){
+body a:active,body button:active,body .btn:active,body .nf-o:active,body label.ad-o:active,body .js-item-product:has(a:active){scale:none!important}
+.v3m>*,.cx-ov>*,.qzm>*,.a3m>*,details[open]>*:not(summary){animation-name:ixAbre}}

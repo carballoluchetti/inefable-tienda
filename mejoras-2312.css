@@ -1,0 +1,29 @@
+/* 23/12/2026: cómo responde la tienda al tocarla (reglas de diseño de Emil Kowalski).
+   1) Lo que se aprieta se achica apenas. 2) Los links y botones cambian en 0,16 s (el tema usa 0,4 s).
+   3) Las ventanas y preguntas se abren suave. Los efectos de mouse los limita a computadora armar.js.
+   Se usa "scale" y no "transform" para no pisar los botones que ya están centrados con transform. */
+:root{--ix-sal:cubic-bezier(.23,1,.32,1)}
+body a,body button,body .btn,body label.ad-o,body .nf-o,body .js-item-product,
+body .v3b,body .ix-share,body .cbh-all,body .ftn-s,body .dzh-bt,body .ixt-b,body .ixcol-it,body .cf-m,body .ab-cta,body .ab-nav button,body .tvg-ch button,body .btn-add-to-cart,body .ixofa,body .ix-stars{
+transition-property:color,background-color,border-color,box-shadow,opacity,transform,scale;transition-duration:.16s;transition-timing-function:var(--ix-sal);transition-delay:0s}
+body .wa-fl{transition:bottom .35s ease,transform .2s,opacity .2s,scale .16s var(--ix-sal)}
+body a,body button{-webkit-tap-highlight-color:transparent}
+
+/* apretar: botones */
+body button:active,body .btn:active,body .b1:active,body .b2:active,body .dzh-bt:active,body .cbh-all:active,body .ab-cta:active,body .ig2-bt:active,body .ig2-cta:active,body .prv-b:active,body .cf-wa:active,body .mvb:active,body .ix-stars:active,body .mdm-b a:active,body .ftn-s:active,body .btn-add-to-cart:active,body label.ad-o:active{scale:.97}
+body .wa-fl:active{scale:.93}
+/* apretar: tarjetas y botones de todo el ancho, más sutil */
+body .cbh-c:active,body .stk-c:active,body .ixofa:active,body .textbanner-link:active,body .dzh-ph:active,body .ig2-g:active,body .prv-g:active,body .prv-im:active,body .ixt-b:active,body .v3b:active,body .ix-share:active,body .ix-cmp-b:active,body .nf-o:active,body .js-item-product:has(a:active){scale:.985}
+/* estos no se achican: puntitos, fotos que pasan y botones ya elegidos */
+body .hx-dots button:active,body .ab-dot:active,body .csr-sl:active,body .mdm-b .on:active,body button:disabled:active{scale:none}
+
+/* abrir */
+@keyframes ixAbre{from{opacity:0}}
+@keyframes ixSube{from{opacity:0;scale:.97}}
+@keyframes ixBaja{from{opacity:0;translate:0 -6px}}
+.v3m,.prv-lb,.cx-ov,.qzm,.a3m{animation:ixAbre .2s ease-out}
+.v3m>*,.cx-ov>*,.qzm>*,.a3m>*{animation:ixSube .24s var(--ix-sal)}
+details[open]>*:not(summary){animation:ixBaja .22s var(--ix-sal)}
+@media(prefers-reduced-motion:reduce){
+body a:active,body button:active,body .btn:active,body .nf-o:active,body label.ad-o:active,body .js-item-product:has(a:active){scale:none!important}
+.v3m>*,.cx-ov>*,.qzm>*,.a3m>*,details[open]>*:not(summary){animation-name:ixAbre}}
