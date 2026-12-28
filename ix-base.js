@@ -8943,7 +8943,7 @@
           n = function (E) {
             return E ? E.outerHTML.replace(/ class="[^"]*"/, "") : "";
           },
-          i = /como-comprar|preguntas-frecuentes|materiales|cambios-y-devoluciones/,
+          i = /como-comprar|preguntas-frecuentes|materiales|cambios-y-devoluciones|\/blog\/?$/,
           d = [],
           l = [];
         if (

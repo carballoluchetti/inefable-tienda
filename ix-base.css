@@ -3527,7 +3527,9 @@ html.rv-on .dzh,
   cursor: not-allowed;
 }
 .js-nav-desktop-list li:has(a[href*="cambios-y-devoluciones"]),
-ul.nav-list li:has(a[href*="cambios-y-devoluciones"]) {
+.js-nav-desktop-list li:has(a[href$="/blog/"]),
+ul.nav-list li:has(a[href*="cambios-y-devoluciones"]),
+ul.nav-list li:has(a[href$="/blog/"]) {
   display: none !important;
 }
 .cmb-inc {
