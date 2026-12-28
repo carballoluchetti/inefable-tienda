@@ -5775,6 +5775,14 @@
         ["rack-34", 1, "o2"],
         ["mesa-ratona-elevable", 1],
       ],
+      "combo-living-modulo-moderno-2-40-mesa-ratona-clasica": [
+        ["modulo-moderno-2-40", 1, "o2"],
+        ["mesa-ratona-clasica", 1],
+      ],
+      "combo-living-panel-9090-para-tv-65-modulo-moderno-1-80m": [
+        ["panel-9090", 1, '=TV 65"'],
+        ["modulo-moderno-chico", 1, "o2"],
+      ],
       "combo-dormitorio-comoda-6-cajones-1-60-mesas-de-luz-desayunador": [
         ["comoda-6-cajones-grande", 1],
         ["mesa-de-luz-desayunador", 2],
@@ -5843,6 +5851,18 @@
       ["mesa-de-luz-puerta", "Con puerta", "", "mesa-de-luz-con-puerta-blanco-negro-5f734ab90fc1e9715a17947597002725"],
       ["mesa-de-luz-botinero", "Botinero", "", "mesa-de-luz-botinero-macadam-macadam-59a020eccb8e6d7a2b17947596303569"],
       ["mesa-de-luz-flotante", "Flotante", "", "mesa-de-luz-flotante-cuerpo-blanco-frente-kendall-0ec88a6166792690a117951346868883"],
+    ];
+  // Modelos a elegir en los combos de living (28/12/2026)
+  var MOD = [
+      ["modulo-moderno-1-60", "1,60 m", "", "modulo-moderno-chico-r0-e731136659850f7de717979682789519-240-0.jpg"],
+      ["modulo-moderno-chico", "1,80 m", "", "modulo-moderno-chico-r0-cab8beebc2050fc60817950128564750-240-0.webp"],
+      ["modulo-moderno-2-00", "2 m", "", "1000434059-8958bfa1d4dadc9aee17979683475361-240-0.png"],
+      ["modulo-moderno-2-40", "2,40 m", "", "1000434059-243e6a755b54910f5c17950596957156-240-0.webp"],
+    ],
+    RAT = [
+      ["mesa-ratona-clasica", "Clásica", "", "mesa-ratona-clasica-negro-tapa-riviera-f55d0c3302d4f177b617951337703062"],
+      ["mesa-ratona-elevable", "Elevable", "La tapa se levanta", "mesa-ratona-elevable-blanco-tapa-riviera-f8c7083c752ad9481917951337891093"],
+      ["mesa-ratona-cubo", "Cubo", "", "mesa-ratona-cubo-blanco-3e06de8bbd47f15d1f17953040911034"],
     ];
   function so() {
     if ($t) return !0;
@@ -8204,8 +8224,8 @@
           o[0] +
           '"><img loading="lazy" src="' +
           Ha +
-          o[3] +
-          '-240-0.webp" alt=""><span>' +
+          (/\.\w+$/.test(o[3]) ? o[3] : o[3] + "-240-0.webp") +
+          '" alt=""><span>' +
           _(o[1]) +
           (o[2] ? "<small>" + _(o[2]) + "</small>" : "") +
           "</span></button>"
@@ -8223,17 +8243,21 @@
     var t = 0,
       a = !1,
       o = !1,
-      n = !1;
+      n = !1,
+      mo = !1,
+      ot = !1;
     e.forEach(function (l) {
       (at(ft, l[0]) && (t += l[1]),
         (at(Pn, l[0]) || at(On, l[0])) && (a = !0),
         l[0] === "rack-34" && (o = !0),
-        l[0] === "mesa-ratona-elevable" && (n = !0));
+        at(RAT, l[0]) && (n = !0),
+        at(MOD, l[0]) && (mo = !0),
+        (/^mesa-ratona-/.test(l[0]) || l[0] === "panel-9090") && (ot = !0));
     });
     var i = [];
     if (a) t >= 2 && i.push("h30");
     else for (var d = 0; d < Math.floor(t / 2); d++) i.push("h15");
-    return (o && n && i.push("l30"), i);
+    return (((o && n) || (mo && ot)) && i.push("l30"), i);
   }
   function Kn(e) {
     return e.reduce(function (t, a) {
@@ -8345,6 +8369,7 @@
       if (a) {
         var o = /^par-de-mesas/.test(e),
           n = o || /^combo-dormitorio/.test(e),
+          lv = /^combo-living/.test(e),
           i = t.map(function (S) {
             return S.slice();
           }),
@@ -8364,14 +8389,14 @@
           s = document.createElement("div");
         s.className = "cmb-inc cmb-c";
         var r = i.map(function (S, z) {
-            return n ? (z === c ? ft : z === 0 && !o ? (v ? On : Pn) : null) : null;
+            return n ? (z === c ? ft : z === 0 && !o ? (v ? On : Pn) : null) : at(MOD, S[0]) ? MOD : at(RAT, S[0]) ? RAT : null;
           }),
           m = function (S) {
-            return S === c ? "Mesas de luz" : v ? "Cama box" : /^comoda-/.test(i[S][0]) ? "Cómoda" : "";
+            return lv ? (at(MOD, i[S][0]) ? "Módulo" : at(RAT, i[S][0]) ? "Mesa ratona" : "") : S === c ? "Mesas de luz" : v ? "Cama box" : /^comoda-/.test(i[S][0]) ? "Cómoda" : "";
           };
         ((s.innerHTML =
           "<b>" +
-          (o ? "Elegí el modelo" : n ? "Armá tu combo" : "Incluye") +
+          (o ? "Elegí el modelo" : n || lv ? "Armá tu combo" : "Incluye") +
           "</b>" +
           i
             .map(function (S, z) {
@@ -8385,12 +8410,12 @@
                   ? '<div class="cmb-q"><button type="button" data-d="-1" aria-label="Menos">−</button><em></em><button type="button" data-d="1" aria-label="Más">+</button></div>'
                   : o && z === c
                     ? '<div class="cmb-q cmb-q2"><em>x 2</em></div>'
-                    : n || !r[z]
+                    : n || lv || !r[z]
                       ? ""
                       : '<div class="cmb-q cmb-q2"><em>x ' + S[1] + "</em></div>") +
                 (r[z] ? '<button type="button" class="cmb-ch">Cambiar</button>' : "") +
                 "</div>" +
-                (r[z] ? '<div class="cmb-os" data-k="' + z + '" hidden>' + So(r[z], S[0], z) + "</div>" : "")
+                (r[z] ? '<div class="cmb-os' + (r[z] === MOD ? " cmb-os4" : "") + '" data-k="' + z + '" hidden>' + So(r[z], S[0], z) + "</div>" : "")
               );
             })
             .join("") +
@@ -8438,6 +8463,12 @@
                     (A.style.display = ""))
                   : A && (A.style.display = "none")));
           },
+          h1 = u("h1.js-product-name") || u("h1"),
+          h0 = h1 && h1.textContent,
+          // el título sigue a lo elegido (solo combos de living)
+          tit = function (S, z) {
+            if (h1) h1.textContent = S ? "Combo Living: " + z.map(function (R) { return R.name; }).join(" + ") : h0;
+          },
           b = null,
           k = null,
           w = 0,
@@ -8464,15 +8495,16 @@
             }
             var C = ++w,
               L = d[i[0][0]],
-              P = d[i[c][0]];
+              kk = lv ? 1 : c,
+              P = d[i[kk][0]];
             if (!(!L || !P)) {
               var he = La(L, z, null, null, i[0][2]),
-                xe = La(P, z, null, null, i[c][2]),
+                xe = La(P, z, null, null, i[kk][2]),
                 Fe = o ? i[c][1] + " mesas de luz" : L.name.replace(/(\d)\.(\d+)\s?m$/i, "$1,$2 m"),
-                oe = o ? P.name.replace(/^Mesa de Luz\s*/i, "") : "+ " + i[c][1] + " " + (i[c][1] > 1 ? "mesas de luz" : "mesa de luz"),
+                oe = lv ? "+ " + P.name : o ? P.name.replace(/^Mesa de Luz\s*/i, "") : "+ " + i[c][1] + " " + (i[c][1] > 1 ? "mesas de luz" : "mesa de luz"),
                 G = B;
               ((B = !0),
-                Do(qn(he, L), qn(xe, P), i[c][1], Fe, oe).then(function (F) {
+                Do(qn(he, L), qn(xe, P), i[kk][1], Fe, oe).then(function (F) {
                   if (!(!F || C !== w)) {
                     var M = R ? U : [b];
                     M.forEach(function (te) {
@@ -8555,7 +8587,8 @@
                     F && M && M.getAttribute("src") !== F && M.setAttribute("src", F);
                   });
               }),
-              n && (W(P, S), x(P, z)));
+              (n || lv) && (W(P, S), x(P, z)),
+              lv && tit(P, z));
           },
           X = function (S) {
             return d[S]
@@ -8696,7 +8729,8 @@
           (A.classList.add("cx-ah"), d[w] ? f.push(b) : ((d[w] = b), (l[w] = n(A))));
           return;
         }
-        ((x === "rack-34" || x === "mesa-ratona-elevable") && !(/Riviera/.test(i(A)) && /Negro|Blanco/.test(i(A)))) || c.push([x, n(A)]);
+        var riv = /Riviera/.test(i(A)) && /Negro|Blanco/.test(i(A));
+        (x === "rack-34" && !riv) || (x === "panel-9090" && !/65/.test(i(A))) || c.push([at(RAT, x) && !riv ? "mesa-ratona-otro-color" : x, n(A)]);
       });
       var v = Yn(c),
         s = {};

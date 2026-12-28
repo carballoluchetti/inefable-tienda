@@ -30,3 +30,6 @@ body a:active,body button:active,body .btn:active,body .nf-o:active,body label.a
 
 /* Los muebles de las listas se ven de una, sin aparecer de a poco (había dos efectos encimados: el del tema y uno nuestro, sacado en sello-viejo.js) */
 body .js-item-product[data-transition]{opacity:1;transform:none;transition:scale .16s var(--ix-sal)}
+
+/* 28/12/2026: combos de living, las 4 medidas del Moderno en una fila */
+.cmb-os.cmb-os4:not([hidden]){grid-template-columns:repeat(4,1fr)}
