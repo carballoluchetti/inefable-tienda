@@ -18,7 +18,7 @@ function franja(){
 function ficha(){
   var b=q(".price-container .nf");if(!b||!sube(aca)||q(".av-p",b))return;
   var p=d.createElement("p");p.className="av-p";
-  p.innerHTML=(/^(combo-|comoda-nova|cama-2-plazas|cama-1-plaza-(4|con-6))/.test(aca)?"<b>Este precio es hasta el 10/1.</b> El 11 aumenta. ":"<b>Este precio es hasta el 10/1.</b> El 11 aumenta 5%. ")+"Con la seña lo mantenés.";
+  p.innerHTML="<b>Este precio es hasta el 10/1.</b> El 11 aumenta. Con la seña lo mantenés.";
   var a=q(".nf-a",b);a?a.insertAdjacentElement("afterend",p):b.appendChild(p);
 }
 function carrito(){
