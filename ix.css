@@ -7082,3 +7082,13 @@ body .js-item-product[data-transition]{opacity:1;transform:none;transition:scale
 
 /* 28/12/2026: combos de living, las 4 medidas del Moderno en una fila */
 .cmb-os.cmb-os4:not([hidden]){grid-template-columns:repeat(4,1fr)}
+
+/* ===== aviso-aumento.css ===== */
+/* aviso de aumento del 1 al 10/1/2027 (aviso-aumento.js) */
+.av-f{position:relative;z-index:5;background:#f6ede4;color:#1d1915;font:500 13px/1.4 Manrope,sans-serif;text-align:center;padding:8px 14px}
+.av-f b{font-weight:800}.av-c2{display:none}
+@media(max-width:767px){.av-f{font-size:min(13px,3.45vw);padding:8px 4px;white-space:nowrap}}
+@media(min-width:768px){.av-c1{display:none}.av-c2{display:inline}}
+.av-p{font:500 13px/1.45 Manrope,sans-serif;color:#1d1915;background:#f3e9dd;border-radius:10px;padding:9px 12px;margin:0 0 10px;max-width:520px}
+.av-p b{font-weight:800}
+.nf .av-p{margin-top:-4px}

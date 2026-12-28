@@ -11,14 +11,16 @@ var JS = [
   "mejoras-1012.js", "mejoras-1112.js", "mejoras-1312.js", "mejoras-1412.js", "mejoras-1512.js", "mejoras-1612.js",
   "fiestas.js",
   "cajones.js",       // inicio: "Mirá cómo abren sus cajones" (17/12/2026)
-  "mejoras-1712.js", "mejoras-2212.js", "mejoras-2312.js"
+  "mejoras-1712.js", "mejoras-2212.js", "mejoras-2312.js",
+  "aviso-aumento.js"   // aviso del 1 al 10/1/2027
 ];
 var CSS = [
   "sello-viejo.css", "ix-base.css",
   "mejoras-1012.css", "mejoras-1112.css", "mejoras-1312.css", "mejoras-1412.css", "mejoras-1512.css", "mejoras-1612.css",
   "fiestas.css",
   "cajones.css",
-  "mejoras-1712.css", "mejoras-2212.css", "mejoras-2312.css"
+  "mejoras-1712.css", "mejoras-2212.css", "mejoras-2312.css",
+  "aviso-aumento.css"
 ];
 function juntar(lista) {
   return lista.filter(function (f) { return fs.existsSync(f); }).map(function (f) {
