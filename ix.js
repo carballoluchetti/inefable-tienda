@@ -10038,7 +10038,7 @@ window.ixVigilar=function(fn,o){o=o||{};
           (A.classList.add("cx-ah"), d[w] ? f.push(b) : ((d[w] = b), (l[w] = n(A))));
           return;
         }
-        var riv = /Riviera/.test(i(A)) && /Negro|Blanco/.test(i(A));
+        var riv = /Riviera/.test(i(A));
         (x === "rack-34" && !riv) || (x === "panel-9090" && !/65/.test(i(A))) || c.push([at(RAT, x) && !riv ? "mesa-ratona-otro-color" : x, n(A)]);
       });
       var v = Yn(c),
@@ -11813,7 +11813,7 @@ function precioCombos(){
     var a=q('a[href*="/productos/"]',c),h=slug(a&&a.getAttribute("href"));if(!/^(combo-|par-de-mesas)/.test(h))return;
     var p=q(".js-payment-discount-price-product",c);if(!p||p.getAttribute("data-nc"))return;
     var r=(+p.getAttribute("data-priceraw-without-shipping")||0)/100||num(p.textContent),par=/^par-/.test(h),ah=par?15000:30000;if(r<=ah)return;
-    p.setAttribute("data-nc",1);if(!/^combo-living-(panel-9090-para-tv-65-modulo-moderno-1-80m|modulo-moderno-2-40-mesa-ratona-clasica)$/.test(h))p.textContent=pl(r-ah)+" ";/* esos 2 combos ya tienen el ahorro restado en Tiendanube */
+    p.setAttribute("data-nc",1);p.textContent=pl(r-ah)+" ";
     var t=d.createElement("div");t.className="nl-ah";t.textContent="Ya con "+pl(ah)+" de ahorro"+(par?"":" por combo");
     var b=p.closest(".js-payment-discount-price-product-container")||p;b.parentNode.insertBefore(t,b.nextSibling);
   });
@@ -12333,7 +12333,6 @@ if(!document.body||!document.body.classList.contains("template-home"))return;
 var pe=function(n){return "$"+Math.round(n).toLocaleString("es-AR")};
 var num=function(t){return +String(t||"").replace(/[^\d]/g,"")||0};
 function tipo(h){return /par-de-mesas/.test(h)?"m":/cama/.test(h)?"c":/living|rack/.test(h)?"l":"d"}
-var PF=/\/productos\/(combo-living-panel-9090-para-tv-65-modulo-moderno-1-80m|combo-living-modulo-moderno-2-40-mesa-ratona-clasica)\//;
 var FOTO={panel:"50% 12%"};function tipoFoto(h){return /combo-living-panel-9090/.test(h)?"panel":""}
 var NOM={d:"Cómoda + mesas de luz",c:"Cama + mesas de luz",l:"Living",m:"Mesas de luz"};
 function armar(){
@@ -12346,8 +12345,7 @@ function armar(){
  var cuenta={};
  cs.forEach(function(c){var t=tipo(c.getAttribute("href")||"");c.setAttribute("data-t",t);cuenta[t]=(cuenta[t]||0)+1;
   var ah=num((c.querySelector(".cbh-im em")||{}).textContent),pr=c.querySelector(".cbh-p"),ef=num(pr&&pr.firstChild&&pr.firstChild.textContent);
-  // Combos cargados con el precio final (el ahorro ya está restado en Tiendanube): ix-base les resta el ahorro otra vez, se corrige acá.
-  var hr=c.getAttribute("href")||"";if(ah&&ef&&pr&&PF.test(hr)&&!c.getAttribute("data-pf")){c.setAttribute("data-pf","1");ef+=ah;pr.firstChild.textContent=pr.firstChild.textContent.replace(/\$[\d.]+/,pe(ef))}
+  var hr=c.getAttribute("href")||"";
   var im=c.querySelector(".cbh-im img");if(im&&FOTO[tipoFoto(hr)])im.style.objectPosition=FOTO[tipoFoto(hr)];
   var tl=c.querySelector(".cbh-l"),li=num(tl&&tl.textContent);if(tl&&li&&!/cuotas/.test(tl.textContent))tl.textContent="o 3 cuotas de "+pe(li/3);
   if(ah&&ef&&pr&&!c.querySelector(".cbh-s")){var x=document.createElement("span");x.className="cbh-s";x.innerHTML="Separados <s>"+pe(ef+ah)+"</s>";pr.before(x)}});

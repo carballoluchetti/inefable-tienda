@@ -8729,7 +8729,7 @@
           (A.classList.add("cx-ah"), d[w] ? f.push(b) : ((d[w] = b), (l[w] = n(A))));
           return;
         }
-        var riv = /Riviera/.test(i(A)) && /Negro|Blanco/.test(i(A));
+        var riv = /Riviera/.test(i(A));
         (x === "rack-34" && !riv) || (x === "panel-9090" && !/65/.test(i(A))) || c.push([at(RAT, x) && !riv ? "mesa-ratona-otro-color" : x, n(A)]);
       });
       var v = Yn(c),
