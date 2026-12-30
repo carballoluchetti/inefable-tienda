@@ -2952,6 +2952,8 @@
     ["rack-34-1-60", "rack-34", "rack-34-2-00", "rack-34-2-20"],
   ];
   function En(e, t) {
+    /* El Rack 34 se hace a medida hasta 2,70 m desde cualquiera de sus medidas: sin tope */
+    if (/^rack-34/.test(e)) return 0;
     t = t || kn();
     var a = Jt.filter(function (i) {
       return i.indexOf(e) >= 0;
