@@ -7916,7 +7916,7 @@ window.ixVigilar=function(fn,o){o=o||{};
         U = function (F) {
           var M = a.cb,
             H = a.cf;
-          return F === "rack-34"
+          return /^rack-34(-|$)/.test(F)
             ? { c: { cb: H, ct: M, base: "z" }, o: [H, M] }
             : w(F) === "pan"
               ? { c: { cf: H, cb: M }, o: [H, M] }
@@ -9591,7 +9591,7 @@ window.ixVigilar=function(fn,o){o=o||{};
     e.forEach(function (l) {
       (at(ft, l[0]) && (t += l[1]),
         (at(Pn, l[0]) || at(On, l[0])) && (a = !0),
-        l[0] === "rack-34" && (o = !0),
+        /^rack-34(-|$)/.test(l[0]) && (o = !0),
         at(RAT, l[0]) && (n = !0),
         at(MOD, l[0]) && (mo = !0),
         (/^mesa-ratona-/.test(l[0]) || l[0] === "panel-9090") && (ot = !0));
@@ -10072,7 +10072,7 @@ window.ixVigilar=function(fn,o){o=o||{};
           return;
         }
         var riv = /Riviera/.test(i(A));
-        (x === "rack-34" && !riv) || (x === "panel-9090" && !/65/.test(i(A))) || c.push([at(RAT, x) && !riv ? "mesa-ratona-otro-color" : x, n(A)]);
+        (/^rack-34(-|$)/.test(x) && !riv) || (x === "panel-9090" && !/65/.test(i(A))) || c.push([at(RAT, x) && !riv ? "mesa-ratona-otro-color" : x, n(A)]);
       });
       var v = Yn(c),
         s = {};
