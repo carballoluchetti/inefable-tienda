@@ -1,4 +1,4 @@
-// 22/12/2026, pedido por Astor: Módulo Moderno.
+// 22/12/2026, pedido por Astor: Módulo Moderno. Desde el 30/12/2026 también el Rack 34.
 // 1) Botones de medida arriba de los colores: cada medida es un producto propio y al cambiar se conservan los colores y la forma de colocarlo.
 //    (No puede ser una variante: Tiendanube deja 3 opciones por producto y ya están las 3 usadas.)
 // 2) "Así quedan en casas reales" y "Opiniones de clientes" más arriba: en celular antes de las preguntas, en compu antes de "Productos similares".
@@ -16,8 +16,12 @@ function ofertas(){
 }
 ixVigilar(ofertas,{cada:600,seg:12});
 // Para sumar una medida: crear el producto en Tiendanube y agregarlo acá.
-var MED=[["1,60 m","modulo-moderno-1-60"],["1,80 m","modulo-moderno-chico"],["2 m","modulo-moderno-2-00"],["2,40 m","modulo-moderno-2-40"]],K="ixmoderno";
-if(!MED.some(function(m){return m[1]===h}))return;
+var FAM=[
+  ["ixmoderno",[["1,60 m","modulo-moderno-1-60"],["1,80 m","modulo-moderno-chico"],["2 m","modulo-moderno-2-00"],["2,40 m","modulo-moderno-2-40"]]],
+  ["ixrack34",[["1,60 m","rack-34-1-60"],["1,80 m","rack-34"],["2 m","rack-34-2-00"],["2,20 m","rack-34-2-20"]]]
+].filter(function(f){return f[1].some(function(m){return m[1]===h})})[0];
+if(!FAM)return;
+var K=FAM[0],MED=FAM[1];
 function q(s,r){return(r||d).querySelector(s)}
 function sel(){return[].slice.call(d.querySelectorAll("#product_form select.js-variation-option"))}
 function botones(){

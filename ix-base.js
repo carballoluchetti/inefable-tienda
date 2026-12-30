@@ -1161,6 +1161,9 @@
     "modulo-moderno-chico": [[65, "1,80 m"]],
     "modulo-moderno-1-60": [[55, "1,60 m"]],
     "modulo-moderno-2-00": [[75, "2 m"]],
+    "rack-34-1-60": [[55, "1,60 m"]],
+    "rack-34-2-00": [[75, "2 m"]],
+    "rack-34-2-20": [[85, "2,20 m"]],
   };
   function jr() {
     var e = location.pathname;
@@ -2680,6 +2683,21 @@
       /* 2 m: mismo precio y adicionales que el de 2,40 */
       var m24 = o["modulo-moderno-2-40"];
       if (m24) o["modulo-moderno-2-00"] = Object.assign({}, m24, { b: [200, 40, 30], o: m24.o.filter(function (x) { return x[0] !== 0; }) });
+      /* Rack 34 en otras medidas (Astor, 30/12/2026): precio = el de 1,80 m + el adicional por ancho; el de 1,60 vale lo mismo que el de 1,80 */
+      var r34 = o["rack-34"];
+      if (r34)
+        [160, 200, 220].forEach(function (w) {
+          var ad = w > r34.b[0] ? (r34.o.filter(function (x) { return x[0] === 0 && x[1] === w; })[0] || [0, 0, 0, 0])[3] : 0,
+            ef = Math.ceil((r34.e + ad) / 100) * 100;
+          o["rack-34-" + (w / 100).toFixed(2).replace(".", "-")] = Object.assign({}, r34, {
+            e: ef,
+            li: ad ? Math.floor(ef / 75) * 100 : r34.li,
+            b: [w, r34.b[1], r34.b[2]],
+            o: r34.o
+              .filter(function (x) { return x[0] !== 0 || x[1] > w; })
+              .map(function (x) { return x[0] === 0 ? [x[0], x[1], x[2], x[3] - ad] : x; }),
+          });
+        });
       return (o["mesa-king-mediana"] && o["mesa-king-grande"] && (o["mesa-king-mediana"].k2 = o["mesa-king-grande"]),
         Object.keys(PNL).forEach(function (k) { o[k] && (o[k].cv = PNL[k]); }), o);
     } catch (n) {
@@ -2931,6 +2949,7 @@
     ["vajillero-noa-mediano", "vajillero-noa-grande"],
     ["vajillero-ares", "vajillero-ares-xl"],
     ["modulo-moderno-1-60", "modulo-moderno-chico", "modulo-moderno-2-00", "modulo-moderno-2-40"],
+    ["rack-34-1-60", "rack-34", "rack-34-2-00", "rack-34-2-20"],
   ];
   function En(e, t) {
     t = t || kn();
@@ -3098,6 +3117,9 @@
       "rack-mesa": ["Rack Mesa", "rack-mesa-rack-1-1-5839cfaa5ba1a1a4c317407534882321"],
       "rack-2": ["Rack 2", "rack-2-04328a90335364cd0117407529370591"],
       "rack-34": ["Rack 34", "img_7565-9eec50984d4788bac517946005314655"],
+      "rack-34-1-60": ["Rack 34 1.60m", "img_7565-9eec50984d4788bac517946005314655"],
+      "rack-34-2-00": ["Rack 34 2.00m", "img_7565-9eec50984d4788bac517946005314655"],
+      "rack-34-2-20": ["Rack 34 2.20m", "img_7565-9eec50984d4788bac517946005314655"],
       "rack-venecia": ["Rack Venecia", "rack-venecia-76dd01819af618172917407525256154"],
       "rack-kenai": ["Rack Kenai", "whatsapp-image-2026-11-13-at-17-29-47-a3224d6d3d28d8468817946020322061"],
       "modulo-moderno-2-00": ["Módulo para TV Moderno 2.00m", "1000434059-8958bfa1d4dadc9aee17979683475361"],
@@ -3593,6 +3615,9 @@
       "rack-mesa": "Blanco,Blanco",
       "rack-2": "Wengue,Wengue",
       "rack-34": "Negro,,Riviera",
+      "rack-34-1-60": "Negro,,Riviera",
+      "rack-34-2-00": "Negro,,Riviera",
+      "rack-34-2-20": "Negro,,Riviera",
       "rack-venecia": "Wengue,Wengue",
       "rack-kenai": "Blanco,Blanco",
       "modulo-moderno-2-40": "Riviera,Riviera",
@@ -3664,6 +3689,9 @@
       "rack-mesa": { t: "c(f,r(n,n),f)", b: "z" },
       "rack-2": { t: "c(pl,2:r(n2,n2),pr)", b: "z", ht: 1, h: 55, d: 40, x: "wall2" },
       "rack-34": { t: "c(f,2:r(.8:n,1.2:fd),f)", b: "z", hb: 1 },
+      "rack-34-1-60": { t: "c(f,2:r(.8:n,1.2:fd),f)", b: "z", hb: 1 },
+      "rack-34-2-00": { t: "c(f,2:r(.8:n,1.2:fd),f)", b: "z", hb: 1 },
+      "rack-34-2-20": { t: "c(f,2:r(.8:n,1.2:fd),f)", b: "z", hb: 1 },
       "rack-venecia": { t: "c(d,d)", b: "n", zp: 3, h: 45, d: 40, x: "wallv" },
       "rack-kenai": { t: "c(pl,r(n,n),pr)", b: "n", zp: 3, ds: 1 },
       "modulo-moderno-2-40": { t: "c(f,f,f,f)", b: "n" },
@@ -4071,7 +4099,7 @@
         ]),
         n)
       : t === "rack"
-        ? (e === "rack-34"
+        ? (/^rack-34/.test(e)
             ? ((n.cols = [
                 { k: "cb", l: "Color del cuerpo", o: a },
                 { k: "ct", l: "Color de las bases", o: a },
@@ -4133,7 +4161,7 @@
         );
       },
       h = p(d),
-      E = t === "rack-34" || t === "comoda-z" ? h : p(l),
+      E = /^rack-34/.test(t) || t === "comoda-z" ? h : p(l),
       g = p(l),
       V = i.ct ? p(i.ct) : h,
       A = i.ce ? p(i.ce) : h,
@@ -4341,7 +4369,7 @@
         G = 0,
         F = o,
         M = 0;
-      t === "rack-34"
+      /^rack-34/.test(t)
         ? ((F = o - 7), xe === "z" ? ((oe = 7), (G = 7), (M = 1)) : xe === "f" ? (G = c.fy || 40) : ((oe = 10), (G = 10)))
         : xe === "z"
           ? ((oe = f === "rack" ? 7 : 3), (G = oe), (F = o - oe), (M = 1))
@@ -5333,7 +5361,7 @@
       });
       var C = W;
       (n.at.bases.length &&
-        (n.s === "rack-34" ? (C = n.col.base === "f" ? W - 7 : n.col.base === "l" ? W + 3 : W) : n.col.base === "l" && (C = W + 10)),
+        (/^rack-34/.test(n.s) ? (C = n.col.base === "f" ? W - 7 : n.col.base === "l" ? W + 3 : W) : n.col.base === "l" && (C = W + 10)),
         y(".cf-ds button", c).forEach(function (G) {
           var F = G.dataset.d === "1" ? T : !T;
           (G.classList.toggle("on", F), (G.disabled = Z && G.dataset.d === "0"));
@@ -5352,9 +5380,9 @@
             ? "Alto total con patas incluidas: " +
               C +
               " cm" +
-              (n.s === "rack-34" ? " (sin zócalo)" : "") +
+              (/^rack-34/.test(n.s) ? " (sin zócalo)" : "") +
               ". Patas de acero: +$40.000 en efectivo al recibir."
-            : n.s === "rack-34" && n.col.base === "f"
+            : /^rack-34/.test(n.s) && n.col.base === "f"
               ? "Flotante: alto " + C + " cm (sin zócalo)."
               : ""),
         setTimeout(function () {
@@ -5603,6 +5631,9 @@
       "modulo-moderno-chico",
       "modulo-moderno-1-60",
       "modulo-moderno-2-00",
+      "rack-34-2-00",
+      "rack-34-1-60",
+      "rack-34-2-20",
       "rack-moderno",
       "rack-venecia",
       "rack-kenai",
@@ -9087,7 +9118,7 @@
           .then(function (n) {
             if (!u(".prv")) {
               var i = tr(t),
-                her = t === "modulo-moderno-1-60" ? "modulo-moderno-chico" : t === "modulo-moderno-2-00" ? "modulo-moderno-2-40" : "",
+                her = t === "modulo-moderno-1-60" ? "modulo-moderno-chico" : t === "modulo-moderno-2-00" ? "modulo-moderno-2-40" : /^rack-34-/.test(t) ? "rack-34" : "",
                 d = function (E) {
                   return String(E).replace(/[&<>"]/g, function (g) {
                     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[g];

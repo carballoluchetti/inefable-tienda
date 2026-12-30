@@ -72,7 +72,7 @@ function etiqueta(p,clave){
 
 // Producto (lo que va después de /productos/) → videos
 var VAJ="vajilleros",PROD={
-  "comoda-4-cajones":["comoda-4-cajones"],"barra-mn":["barra-mn"],"rack-34":["rack-34"],
+  "comoda-4-cajones":["comoda-4-cajones"],"barra-mn":["barra-mn"],"rack-34":["rack-34"],"rack-34-1-60":["rack-34"],"rack-34-2-00":["rack-34"],"rack-34-2-20":["rack-34"],
   "mesa-ratona-elevable":["mesa-ratona-elevable"],"combo-living-rack-34-mesa-ratona-elevable":["rack-34","mesa-ratona-elevable"],
   "modulo-moderno-2-40":["modulo-moderno"],"modulo-moderno-2-00":["modulo-moderno"],"modulo-inferior-vigilante":["vigilante"],"biblioteca-venecia":["biblioteca-venecia"],
   "comoda-6-cajones-chico":["historias-comoda-6"],"comoda-6-cajones-mediano":["historias-comoda-6"],"comoda-6-cajones-grande":["historias-comoda-6"],
