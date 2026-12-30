@@ -11998,8 +11998,9 @@ var sec=document.querySelector('[data-store="home-banner-promotional"]');if(!sec
 // Portada: 2 muebles que pasan solos cada 6 segundos (se frena si el cliente la toca).
 var F="https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@c1b35a7/pt/";
 var PORTADA=[
- // 21/12/2026 muebles en stock: el precio "Desde" lo pone mejoras-1712.js (lista STOCK); si no queda ninguno, esta foto se saca sola.
- {stock:1,nombre:"Muebles en stock, a precio especial",etiqueta:"Stock · Oferta única",baja:1,cel:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@b464c6a11661/pt/stock-cel2.jpg",pc:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@20438e2c488b/pt/stock-pc2.jpg"},
+ // Muebles en stock: hoy no hay (30/12/2026). Cuando haya, sacar las barras del renglón de abajo y sumar el mueble en STOCK (mejoras-1712.js).
+ // Sin stock tiene que quedar comentado: si no, la foto se ve un momento al entrar.
+ // {stock:1,nombre:"Muebles en stock, a precio especial",etiqueta:"Stock · Oferta única",baja:1,cel:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@b464c6a11661/pt/stock-cel2.jpg",pc:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@20438e2c488b/pt/stock-pc2.jpg"},
  {slug:"modulo-moderno-2-40",nombre:"Módulo para TV Moderno 2.40m",etiqueta:"#1 más vendido",cel:F+"modulo-cel.jpg",pc:F+"modulo-pc.jpg"},
  {slug:"comoda-9-cajones-grande",nombre:"Cómoda 9 Cajones 1.80m",etiqueta:"#2 más vendido",cel:F+"comoda-cel.jpg",pc:F+"comoda-pc.jpg"},
 ];
@@ -12264,11 +12265,12 @@ paso();addEventListener("scroll",function(){if(!pend){pend=1;requestAnimationFra
 // El banner "Muebles en stock" de la portada (mejoras-1612.js) usa el precio más bajo de esta lista.
 (function(){
 var FO="https://acdn-us.mitiendanube.com/stores/005/222/383/products/";
-var STOCK=[
- {slug:"comoda-6-cajones-1-20m-en-stock-ledxx",n:"Cómoda 6 Cajones 1.20m",c:"Kendall con frente blanco",antes:311800,en:/c[oó]moda/i,f:FO+"comoda-6-cajones-kendall-frente-blanco-r2-e1d12dde0a6ade3b1117950120963904-640-0.webp"},
- {slug:"comoda-8-cajones-1-60m-en-stock-1oovj",n:"Cómoda 8 Cajones 1.60m",c:"Blanco",antes:417100,en:/c[oó]moda/i,f:FO+"comoda-8-cajones-blanca-r0-f741821389c36137b817950120775708-640-0.webp"},
- {slug:"placard-oxford-en-stock-pcqr8",n:"Placard Oxford",c:"Kendall con frente blanco",antes:384600,en:/placard/i,f:FO+"placard-oxford-kendall-frente-blanco-0bcd16f8167574e35e17960875328415-640-0.webp"}
-];
+// Vendidos (30/12/2026: no queda ninguno). Para volver a poner uno, pasarlo adentro de la lista:
+// {slug:"comoda-6-cajones-1-20m-en-stock-ledxx",n:"Cómoda 6 Cajones 1.20m",c:"Kendall con frente blanco",antes:311800,en:/c[oó]moda/i,f:FO+"comoda-6-cajones-kendall-frente-blanco-r2-e1d12dde0a6ade3b1117950120963904-640-0.webp"},
+// {slug:"comoda-8-cajones-1-60m-en-stock-1oovj",n:"Cómoda 8 Cajones 1.60m",c:"Blanco",antes:417100,en:/c[oó]moda/i,f:FO+"comoda-8-cajones-blanca-r0-f741821389c36137b817950120775708-640-0.webp"},
+// {slug:"placard-oxford-en-stock-pcqr8",n:"Placard Oxford",c:"Kendall con frente blanco",antes:384600,en:/placard/i,f:FO+"placard-oxford-kendall-frente-blanco-0bcd16f8167574e35e17960875328415-640-0.webp"}
+var STOCK=[];
+if(!STOCK.length)return;
 var P=location.pathname,pe=function(n){return "$"+Math.round(n).toLocaleString("es-AR")};
 // lee la ficha: devuelve el precio en efectivo, o 0 si ya no está a la venta
 function mirar(x){return fetch("/productos/"+x.slug+"/").then(function(r){return r.ok?r.text():""}).then(function(t){

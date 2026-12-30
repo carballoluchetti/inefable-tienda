@@ -16,11 +16,12 @@ paso();addEventListener("scroll",function(){if(!pend){pend=1;requestAnimationFra
 // El banner "Muebles en stock" de la portada (mejoras-1612.js) usa el precio más bajo de esta lista.
 (function(){
 var FO="https://acdn-us.mitiendanube.com/stores/005/222/383/products/";
-var STOCK=[
- {slug:"comoda-6-cajones-1-20m-en-stock-ledxx",n:"Cómoda 6 Cajones 1.20m",c:"Kendall con frente blanco",antes:311800,en:/c[oó]moda/i,f:FO+"comoda-6-cajones-kendall-frente-blanco-r2-e1d12dde0a6ade3b1117950120963904-640-0.webp"},
- {slug:"comoda-8-cajones-1-60m-en-stock-1oovj",n:"Cómoda 8 Cajones 1.60m",c:"Blanco",antes:417100,en:/c[oó]moda/i,f:FO+"comoda-8-cajones-blanca-r0-f741821389c36137b817950120775708-640-0.webp"},
- {slug:"placard-oxford-en-stock-pcqr8",n:"Placard Oxford",c:"Kendall con frente blanco",antes:384600,en:/placard/i,f:FO+"placard-oxford-kendall-frente-blanco-0bcd16f8167574e35e17960875328415-640-0.webp"}
-];
+// Vendidos (30/12/2026: no queda ninguno). Para volver a poner uno, pasarlo adentro de la lista:
+// {slug:"comoda-6-cajones-1-20m-en-stock-ledxx",n:"Cómoda 6 Cajones 1.20m",c:"Kendall con frente blanco",antes:311800,en:/c[oó]moda/i,f:FO+"comoda-6-cajones-kendall-frente-blanco-r2-e1d12dde0a6ade3b1117950120963904-640-0.webp"},
+// {slug:"comoda-8-cajones-1-60m-en-stock-1oovj",n:"Cómoda 8 Cajones 1.60m",c:"Blanco",antes:417100,en:/c[oó]moda/i,f:FO+"comoda-8-cajones-blanca-r0-f741821389c36137b817950120775708-640-0.webp"},
+// {slug:"placard-oxford-en-stock-pcqr8",n:"Placard Oxford",c:"Kendall con frente blanco",antes:384600,en:/placard/i,f:FO+"placard-oxford-kendall-frente-blanco-0bcd16f8167574e35e17960875328415-640-0.webp"}
+var STOCK=[];
+if(!STOCK.length)return;
 var P=location.pathname,pe=function(n){return "$"+Math.round(n).toLocaleString("es-AR")};
 // lee la ficha: devuelve el precio en efectivo, o 0 si ya no está a la venta
 function mirar(x){return fetch("/productos/"+x.slug+"/").then(function(r){return r.ok?r.text():""}).then(function(t){
