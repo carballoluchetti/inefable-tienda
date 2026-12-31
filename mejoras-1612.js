@@ -12,6 +12,11 @@ var PORTADA=[
  {slug:"modulo-moderno-2-40",nombre:"Módulo para TV Moderno 2.40m",etiqueta:"#1 más vendido",cel:F+"modulo-cel.jpg",pc:F+"modulo-pc.jpg"},
  {slug:"comoda-9-cajones-grande",nombre:"Cómoda 9 Cajones 1.80m",etiqueta:"#2 más vendido",cel:F+"comoda-cel.jpg",pc:F+"comoda-pc.jpg"},
 ];
+// Banner del aumento (Astor, 31/12/2026): del 1 al 10/1/2027 va primero; se prende y se apaga solo. Va último en la lista para no correr el encuadre por foto de los otros (data-i).
+var AH=Date.now(),LOC=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+if(LOC||(AH>=Date.parse("2027-01-01T00:00:00-03:00")&&AH<Date.parse("2027-01-11T00:00:00-03:00")))
+ PORTADA.push({aviso:1,link:"/linea-habitacion/",nombre:"Congelá el precio de tus muebles",etiqueta:"Hasta el 10 de enero",texto:"Señá hoy. El 11 de enero habrá aumentos.",cel:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@fddbf29/amb/habitacion.webp",pc:"https://cdn.jsdelivr.net/gh/carballoluchetti/inefable-tienda@fddbf29/amb/habitacion.webp"});
+var ORDEN=PORTADA.map(function(p,i){return i}).sort(function(a,b){return(PORTADA[b].aviso||0)-(PORTADA[a].aviso||0)||a-b});
 var TARJ=[
  {t:"Combos de dormitorio",d:"Cómoda + mesas de luz · ahorrás $30.000",l:"/combos-ltm0n/",f:"https://acdn-us.mitiendanube.com/stores/005/222/383/products/combo-portada-384285679-2-0ab8087ff4b559380717959061793402-640-0.webp"},
  {t:"Así quedaron en casa",d:"Fotos reales de clientes",l:"#resenas",f:"https://acdn-us.mitiendanube.com/stores/005/222/383/products/comoda-9-cajones-grande-real-2-f8f5eb21892c19157e17960618470078-640-0.webp"},
@@ -28,17 +33,17 @@ var pagina=function(u){return fetch(u).then(function(r){return r.text()}).then(f
 // los banners viejos se esconden (CSS)
 
 sec.insertAdjacentHTML("beforebegin",
- '<section class="hx"><div class="hx-r">'+PORTADA.map(function(p,i){var ir=p.stock?'#en-stock':'/productos/'+p.slug+'/';return '<div class="hx-s'+(p.baja?' hx-baja':'')+(p.stock?' hx-stk':'')+'" data-i="'+i+'"><a class="hx-f" href="'+ir+'" tabindex="-1"><picture><source media="(min-width:768px)" srcset="'+p.pc+'"><img src="'+p.cel+'" alt=""'+(i?' loading="lazy"':' fetchpriority="high"')+'></picture></a>'+
+ '<section class="hx"><div class="hx-r">'+ORDEN.map(function(i,pos){var p=PORTADA[i],ir=p.link?p.link:p.stock?'#en-stock':'/productos/'+p.slug+'/';return '<div class="hx-s'+(p.baja?' hx-baja':'')+(p.stock?' hx-stk':'')+(p.aviso?' hx-av':'')+'" data-i="'+i+'"><a class="hx-f" href="'+ir+'" tabindex="-1"><picture><source media="(min-width:768px)" srcset="'+p.pc+'"><img src="'+p.cel+'" alt=""'+(pos?' loading="lazy"':' fetchpriority="high"')+'></picture></a>'+
  '<div class="hx-x"><span class="hx-k">'+p.etiqueta+'</span><h2 class="hx-n">'+(p.nombre||"&nbsp;")+'</h2>'+
- '<p class="hx-p">'+(p.stock?'<span>Desde</span> ':'')+'<b class="hx-ef">&nbsp;</b> <span>en efectivo</span><span class="hx-a"></span></p>'+
- '<div class="hx-bs"><a class="b1" href="'+ir+'">'+(p.stock?'VER MUEBLES':'VER EL MUEBLE')+'</a><a class="b2" href="/productos/">VER TODOS</a></div></div></div>'}).join("")+
+ '<p class="hx-p">'+(p.aviso?'<span>'+p.texto+'</span>':(p.stock?'<span>Desde</span> ':'')+'<b class="hx-ef">&nbsp;</b> <span>en efectivo</span><span class="hx-a"></span>')+'</p>'+
+ '<div class="hx-bs"><a class="b1" href="'+ir+'">'+(p.stock||p.link?'VER MUEBLES':'VER EL MUEBLE')+'</a><a class="b2" href="/productos/">VER TODOS</a></div></div></div>'}).join("")+
  '</div>'+(PORTADA.length>1?'<div class="hx-dots">'+PORTADA.map(function(p,i){return '<button type="button" aria-label="Mueble '+(i+1)+'"'+(i?"":' class="on"')+'></button>'}).join("")+'</div>':"")+'</section>'+
  '<section class="tjc"><div class="tjc-r">'+TARJ.map(function(c,i){return '<a data-i="'+i+'" href="'+c.l+'" style="background-image:url('+c.f+')"><div><b>'+c.t+'</b><span>'+c.d+'</span><i>Ver →</i></div></a>'}).join("")+'</div></section>');
 
 // portada: nombre y precio desde la ficha de cada mueble
 // 22/12/2026: si el mueble ya está en "Más vendidos" (en esta misma página) se lee de ahí y no se baja su ficha entera (~160 KB cada una).
 function enInicio(slug){var a=$('.js-item-product a[href*="/productos/'+slug+'/"]'),c=a&&a.closest(".js-item-product");return c&&num(($(".js-payment-discount-price-product",c)||{}).textContent)&&$(".js-item-name",c)?Promise.resolve(c):pagina("/productos/"+slug+"/")}
-PORTADA.forEach(function(p,i){if(p.stock)return;var sl=$('.hx-s[data-i="'+i+'"]');enInicio(p.slug).then(function(d){
+PORTADA.forEach(function(p,i){if(p.stock||p.aviso)return;var sl=$('.hx-s[data-i="'+i+'"]');enInicio(p.slug).then(function(d){
   var n=($('[data-store^="product-name-"],.js-item-name',d)||{}).textContent,ef=num(($(".js-payment-discount-price-product",d)||{}).textContent),li=num(($(".js-price-display",d)||{}).textContent);
   if(n&&!p.antes)$(".hx-n",sl).textContent=n.trim();if(ef){$(".hx-ef",sl).textContent=pe(ef);if(p.antes)$(".hx-a",sl).innerHTML="Antes <s>"+pe(p.antes)+"</s>";else if(li>ef)$(".hx-a",sl).textContent="Ahorrás "+pe(li-ef)}}).catch(function(){})});
 var rr=$(".hx-r"),dots=$(".hx-dots");
