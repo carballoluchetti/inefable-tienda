@@ -12,6 +12,7 @@ var JS = [
   "fiestas.js",
   "cajones.js",       // inicio: "Mirá cómo abren sus cajones" (17/12/2026)
   "mejoras-1712.js", "mejoras-2212.js", "mejoras-2312.js",
+  "anio-nuevo.js",     // festejo del 1 y 2/1/2027
   "aviso-aumento.js"   // aviso del 1 al 10/1/2027
 ];
 var CSS = [
@@ -20,6 +21,7 @@ var CSS = [
   "fiestas.css",
   "cajones.css",
   "mejoras-1712.css", "mejoras-2212.css", "mejoras-2312.css",
+  "anio-nuevo.css",
   "aviso-aumento.css"
 ];
 function juntar(lista) {

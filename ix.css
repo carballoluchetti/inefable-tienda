@@ -7087,6 +7087,20 @@ body .js-item-product[data-transition]{opacity:1;transform:none;transition:scale
 /* 28/12/2026: combos de living, las 4 medidas del Moderno en una fila */
 .cmb-os.cmb-os4:not([hidden]){grid-template-columns:repeat(4,1fr)}
 
+/* ===== anio-nuevo.css ===== */
+/* festejo de Año Nuevo (anio-nuevo.js): 1 y 2/1/2027. Por encima de la página, con una sombra que se desvanece y sin frenar los toques */
+.an-w{position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:0;transition:opacity .35s ease}
+.an-w.an-on{opacity:1}
+.an-w::before{content:"";position:absolute;inset:0;background:rgba(18,11,6,.68);opacity:0}
+.an-on::before{animation:an-sombra 3.7s linear both}
+@keyframes an-sombra{0%{opacity:0}10%{opacity:1}35%{opacity:.9}100%{opacity:0}}
+.an-w canvas{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 2px rgba(40,22,8,.45))}
+.an-t{position:absolute;left:0;right:0;top:34%;margin:0;transform:translateY(-50%) scale(.9);text-align:center;color:#fff;font:700 clamp(30px,8vw,54px)/1 Manrope,sans-serif;letter-spacing:-.02em;text-shadow:0 2px 4px rgba(30,16,6,.55),0 4px 30px rgba(30,16,6,.7);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1) .15s,opacity .3s ease .15s}
+.an-on .an-t{transform:translateY(-50%);opacity:1}
+.an-t span{display:block}
+.an-t b{display:block;font:700 clamp(88px,25vw,180px)/1 Manrope,sans-serif;letter-spacing:-.05em;color:#ffd58a}
+@media(prefers-reduced-motion:reduce){.an-t{transform:translateY(-50%);transition:opacity .3s}}
+
 /* ===== aviso-aumento.css ===== */
 /* aviso de aumento del 1 al 10/1/2027 (aviso-aumento.js) */
 .av-p{font:500 13px/1.45 Manrope,sans-serif;color:#1d1915;background:#f3e9dd;border-radius:10px;padding:9px 12px;margin:0 0 10px;max-width:520px}
